@@ -952,11 +952,6 @@ body[dir="ltr"] .hero-hand-icon {
 }
 
 /* ========== SQUARE UI POLISH ========== */
-:root {
-  --radius: 8px;
-  --transition: all 0.28s cubic-bezier(0.2, 0.65, 0.25, 1);
-}
-
 .nav a,
 .lang-switcher,
 .lang-btn,
