@@ -1,4 +1,6 @@
 (function () {
+  'use strict';
+
   var panel = document.getElementById('gPanel');
   var stage = document.getElementById('gStage');
   var dotsBox = document.getElementById('gDots');
@@ -14,7 +16,8 @@
   var next = document.getElementById('gNext');
   var active = 0, timer = null, startX = null, swiped = false;
   var DELAY = 4000;
-  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var motionQuery = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+  var reduce = Boolean(motionQuery && motionQuery.matches);
 
   function rtl() { return document.documentElement.dir === 'rtl' ? -1 : 1; }
 
@@ -67,7 +70,7 @@
   }
   function play() {
     stop();
-    if (reduce || panel.matches(':hover') || panel.querySelector(':focus-visible')) return;
+    if (reduce || document.hidden || panel.matches(':hover') || panel.querySelector(':focus-visible')) return;
     timer = window.setInterval(function () {
       active = (active + 1) % total;
       render();
@@ -107,6 +110,25 @@
   panel.addEventListener('focusout', function () {
     window.setTimeout(play, 0);
   });
+
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) stop();
+    else play();
+  });
+
+  if (motionQuery) {
+    var handleMotionChange = function (event) {
+      reduce = event.matches;
+      if (reduce) stop();
+      else play();
+    };
+
+    if (typeof motionQuery.addEventListener === 'function') {
+      motionQuery.addEventListener('change', handleMotionChange);
+    } else if (typeof motionQuery.addListener === 'function') {
+      motionQuery.addListener(handleMotionChange);
+    }
+  }
   window.addEventListener('resize', render);
   new MutationObserver(render).observe(document.documentElement, {
     attributes: true,
