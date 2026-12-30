@@ -54,15 +54,17 @@ A static, multi-page clinic website built with semantic HTML, modular CSS and va
 
 ## Local validation
 
-Requires Node.js 20 or newer. From the repository root:
+Requires Node.js 22 or newer. From the repository root:
 
 ```bash
+npm install
 npm run check
+npm run test:e2e
 ```
 
-The dependency-free validator checks the nine pages, required metadata and main landmarks, duplicate IDs, local asset references, required shared-script wiring, CSS custom-property references, empty media-query blocks, CSS brace balance and JavaScript syntax.
+The dependency-free validator checks the nine pages, metadata, landmarks, duplicate IDs, local asset references, image formats and dimensions, shared header/footer consistency, translation key parity, script/style ownership, CSS custom properties and JavaScript syntax. Playwright then runs real Chromium checks for page loading, JavaScript errors, mobile navigation scrolling, keyboard dismissal, language accessibility labels, FAQ accordion behavior and gallery controls.
 
-GitHub Actions runs the same check on pushes to `main` and on pull requests.
+GitHub Actions runs the static checks and Chromium browser suite on pushes to `main` and on pull requests.
 
 ## Validation limits
 
