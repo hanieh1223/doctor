@@ -28,7 +28,7 @@
 .ft .ft-nav h4 {
   margin: 0;
   color: var(--white);
-  font-size: 1.2rem;
+  font-size: var(--text-heading-md);
 }
 .ft-nav h4::after {
   content: "";
@@ -53,7 +53,7 @@
 .ft .ft-nav a {
   color: var(--white-80);
   text-decoration: none;
-  font-size: .95rem;
+  font-size: var(--text-body-sm);
 }
 .ft .ft-nav a:hover { color: var(--primary-light); }
 .ft-loc {
