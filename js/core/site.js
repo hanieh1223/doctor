@@ -382,10 +382,34 @@
       btn.addEventListener('click', () => setLanguage(btn.dataset.lang));
     });
 
-    // Mobile menu
-    document.getElementById('mobileToggle')?.addEventListener('click', () => {
-      document.getElementById('nav').classList.toggle('open');
-    });
+    // Accessible responsive navigation
+    const menuToggle = document.getElementById('mobileToggle');
+    const nav = document.getElementById('nav');
+    if (menuToggle && nav) {
+      const closeMenu = () => {
+        nav.classList.remove('open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+        menuToggle.setAttribute('aria-label', 'باز کردن منو');
+      };
+      menuToggle.addEventListener('click', () => {
+        const isOpen = nav.classList.toggle('open');
+        menuToggle.setAttribute('aria-expanded', String(isOpen));
+        menuToggle.setAttribute('aria-label', isOpen ? 'بستن منو' : 'باز کردن منو');
+      });
+      nav.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMenu));
+      document.addEventListener('keydown', event => {
+        if (event.key === 'Escape') {
+          closeMenu();
+          menuToggle.focus();
+        }
+      });
+      document.addEventListener('click', event => {
+        if (!nav.contains(event.target) && !menuToggle.contains(event.target)) closeMenu();
+      });
+      window.addEventListener('resize', () => {
+        if (window.innerWidth > 1024) closeMenu();
+      });
+    }
 
     // Header scroll
     window.addEventListener('scroll', () => {
@@ -468,7 +492,7 @@
   var bar=document.querySelector('#siteBar.hd');
   if(!bar)return;
   var box=bar.querySelector('.hd-lang');
-  box.addEventListener('click',function(e){if(!e.target.closest('.lang-btn')){e.stopPropagation();box.querySelector('.lang-btn.active')?.click()}});
+  if(box)box.addEventListener('click',function(e){if(!e.target.closest('.lang-btn')){e.stopPropagation();box.querySelector('.lang-btn.active')?.click()}});
   function stick(){bar.classList.toggle('stuck',innerWidth>1024&&scrollY>140)}
   addEventListener('scroll',stick,{passive:true});addEventListener('resize',stick);stick();
 })();
