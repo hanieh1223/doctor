@@ -1,101 +1,25 @@
-/* Shared visual overrides. Color values are sourced from css/base/variables.css. */
-:is(.btn,.btn-pill,#about .about-more,.mc-btn,.cf button,.form button[type=submit],.g-btn,.fq-btn,.doc-btn,.face.back a){background:var(--primary-strong)!important;color:var(--white)!important;border-color:var(--primary-strong)!important}
-:is(.btn,.btn-pill,#about .about-more,.mc-btn,.cf button,.form button[type=submit],.g-btn,.fq-btn,.doc-btn,.face.back a):hover{background:var(--primary-dark)!important}
-
-.face.back a{align-self:center;padding:3px 16px;font-size:.8rem;line-height:2;border-radius:99px;text-decoration:none}
-
-
-@media(max-width:1024px){}
-
-
-/* کادر سرتیترها */
-
-/* اندازه یکسان هیرو در همه صفحه‌ها */
-
-
-/* محتوای بالاتر */
-
-
-/* منو و زبان: سفید بدون حالت شیشه‌ای */
-
-
-/* کادر سفید بزرگ‌تر در درباره ما */
-
-
-/* فلش نوبت‌دهی */
-
-/* تصویر بزرگ‌تر کارت‌های خدمات هنگام هاور */
-
-
-/* لوگوی هدر */
-
-
-/* هیرو صفحه اصلی */
-
-
-html[dir="ltr"] .hx-cta .chev{transform:scaleX(-1)}
-
-@media(min-width:1025px){
-
-
+/* Shared visual overrides. Color values are sourced from css/base/variables.css. */ :is(.btn,.btn-pill,#about .about-more,.mc-btn,.cf button,.form button[type=submit],.g-btn,.fq-btn,.doc-btn,.face.back a) {
+  background:var(--primary-strong)!important;
+  color:var(--white)!important;
+  border-color:var(--primary-strong)!important
 }
-@media(max-width:1024px){}
-/* آمار در هیرو */
-
-
-@media(max-width:560px){}
-/* جابه‌جایی رنگ بخش خدمات و تیم پزشکی */
-
-
-/* ===== بک‌گراند هیرو صفحه اصلی ===== */
-/* لایه‌ها از بالا: نور سفید پشت متن، هاله آبی پشت دکتر، طرح شش‌ضلعی، گرادیان پایه */
-
-@media (min-width:1025px){
-  
-  
+:is(.btn,.btn-pill,#about .about-more,.mc-btn,.cf button,.form button[type=submit],.g-btn,.fq-btn,.doc-btn,.face.back a):hover {
+  background:var(--primary-dark)!important
 }
-/* صفحه‌های کم‌عرض‌تر: عکس کوچک‌تر و چسبیده به پایین تا روی متن نیفتد */
-@media (min-width:1025px) and (max-aspect-ratio:16/10){
-  
+.face.back a {
+  align-self:center;
+  padding:3px 16px;
+  font-size:.8rem;
+  line-height:2;
+  border-radius:99px;
+  text-decoration:none
 }
-/* موبایل: متن وسط بماند و فاصله اضافه زیر عکس نیفتد */
-@media (max-width:1024px){
-  
-  
+/* کادر سرتیترها */ /* اندازه یکسان هیرو در همه صفحه‌ها */ /* محتوای بالاتر */ /* منو و زبان: سفید بدون حالت شیشه‌ای */ /* کادر سفید بزرگ‌تر در درباره ما */ /* فلش نوبت‌دهی */ /* تصویر بزرگ‌تر کارت‌های خدمات هنگام هاور */ /* لوگوی هدر */ /* هیرو صفحه اصلی */ /* آمار در هیرو */ /* جابه‌جایی رنگ بخش خدمات و تیم پزشکی */ /* ===== بک‌گراند هیرو صفحه اصلی ===== */ /* لایه‌ها از بالا: نور سفید پشت متن، هاله آبی پشت دکتر، طرح شش‌ضلعی، گرادیان پایه */ /* صفحه‌های کم‌عرض‌تر: عکس کوچک‌تر و چسبیده به پایین تا روی متن نیفتد */ @media (min-width:1025px) and (max-aspect-ratio:16/10) {
 }
-
-
-/* ===== مسیر درمان: خط زمان متحرک روی زمینه سفید ===== */
-
-
-/* خط کم‌رنگ و خط پرشونده روی آن */
-
-
-html[dir="ltr"] .tp-list li::before{transform-origin:left}
-
-
-html[lang="en"] .tp-num::before{content:counter(tp,decimal)}
-html[lang="ar"] .tp-num::before{content:counter(tp,arabic-indic)}
-
-@media(max-width:700px){
-  
-  
-  
-  
-  
-  
-  
+/* موبایل: متن وسط بماند و فاصله اضافه زیر عکس نیفتد */ /* ===== مسیر درمان: خط زمان متحرک روی زمینه سفید ===== */ /* خط کم‌رنگ و خط پرشونده روی آن */ html[lang="en"] .tp-num::before {
+  content:counter(tp,decimal)
 }
-/* انیمیشن: مرحله‌ها به ترتیب از ۱ تا ۴ روشن می‌شوند و توضیح هرکدام ظاهر می‌شود (هر دور ۱۴ ثانیه) */
-
-
-/* با نگه داشتن ماوس، انیمیشن متوقف می‌شود تا متن خوانده شود */
-
-@media(max-width:700px){}
-
-
-@media(max-width:700px){}
-@media(prefers-reduced-motion:reduce){}
-
-@media(max-width:700px){}
-@media(max-width:700px){}
+html[lang="ar"] .tp-num::before {
+  content:counter(tp,arabic-indic)
+}
+/* انیمیشن: مرحله‌ها به ترتیب از ۱ تا ۴ روشن می‌شوند و توضیح هرکدام ظاهر می‌شود (هر دور ۱۴ ثانیه) */ /* با نگه داشتن ماوس، انیمیشن متوقف می‌شود تا متن خوانده شود */
