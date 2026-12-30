@@ -19,6 +19,14 @@
     if (copy && copy[key]) menuToggle.setAttribute('aria-label', copy[key]);
   }
 
+  function setLanguageLabel() {
+    if (!languageBox) return;
+    var dictionaries = window.CLINIC_TRANSLATIONS;
+    var language = document.documentElement.lang || 'fa';
+    var copy = dictionaries && (dictionaries[language] || dictionaries.fa);
+    if (copy && copy.languageLabel) languageBox.setAttribute('aria-label', copy.languageLabel);
+  }
+
   function closeMenu(restoreFocus) {
     if (!nav || !menuToggle) return;
     nav.classList.remove('open');
@@ -83,8 +91,10 @@
   }
 
   setMenuLabel(false);
+  setLanguageLabel();
   document.addEventListener('clinic:languagechange', function () {
     setMenuLabel(Boolean(nav && nav.classList.contains('open')));
+    setLanguageLabel();
   });
 
   function setLanguageMenu(open) {
@@ -101,7 +111,7 @@
 
   if (languageBox) {
     languageBox.setAttribute('role', 'group');
-    languageBox.setAttribute('aria-label', 'تغییر زبان / Language');
+    setLanguageLabel();
 
     if (!languageBox.querySelector('.lang-arrow')) {
       var arrow = document.createElement('span');
