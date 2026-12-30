@@ -342,10 +342,7 @@
       }
     };
 
-    let currentLang = 'fa';
-
     function setLanguage(lang) {
-      currentLang = lang;
       try { localStorage.setItem('lang', lang); } catch (e) {}
       const t = translations[lang];
       const dir = (lang === 'en') ? 'ltr' : 'rtl';
