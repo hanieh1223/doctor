@@ -24,3 +24,8 @@
 #srv-hand,#srv-shoulder,#srv-sport,#doctors{scroll-margin-top:130px}
 @media(max-width:900px){.ft-grid{grid-template-columns:1fr}.ft-nav{grid-template-columns:1fr 1fr;width:100%}}
 @media(max-width:520px){.ft-nav{grid-template-columns:1fr}}
+
+/* بزرگ شدن ملایم نقشه فوتر با هاور */
+.ft-loc img{transition:transform .35s ease}
+.ft-loc:hover img,.ft-loc:focus-visible img{transform:scale(1.06)}
+@media(prefers-reduced-motion:reduce){.ft-loc img{transition:none}}
