@@ -77,8 +77,8 @@ body:not(:has(.fq-hero)) #siteBar.hd .hd-logo span{color:var(--navy)!important}
 .hx-stats span{display:block;font-size:clamp(.75rem,.95vw,1.1rem);line-height:1.8;color:var(--text)}
 @media(max-width:560px){#home .hx .hx-stats{grid-template-columns:1fr 1fr;row-gap:14px}.hx-stats li:nth-child(3){border:0}}
 /* جابه‌جایی رنگ بخش خدمات و تیم پزشکی */
-html body #services{background:#F7F9FC!important}
-html body #doctors{background:#F7F9FC!important}
+html body #services{background:var(--background)!important}
+html body #doctors{background:var(--background)!important}
 
 /* ===== بک‌گراند هیرو صفحه اصلی ===== */
 /* لایه‌ها از بالا: نور سفید پشت متن، هاله آبی پشت دکتر، طرح شش‌ضلعی، گرادیان پایه */
