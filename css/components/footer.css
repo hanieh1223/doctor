@@ -1,5 +1,5 @@
 /* فوتر */
-.ft{color:var(--white);padding:36px 5vw 20px;background:radial-gradient(circle at 15% 25%,var(--primary-dark)55,transparent 45%),radial-gradient(circle at 75% 100%,var(--primary)40,transparent 45%),var(--navy)}
+.ft{color:var(--white);padding:36px 5vw 20px;background:radial-gradient(circle at 15% 25%,var(--primary-dark-33),transparent 45%),radial-gradient(circle at 75% 100%,var(--primary-25),transparent 45%),var(--navy)}
 .ft-grid{display:grid;grid-template-columns:110px 1fr minmax(260px,420px);gap:32px;align-items:start;max-width:1300px;margin:0 auto}
 .ft-logo img{width:100%;height:auto}
 .ft-nav{text-align:center;padding-top:14px}
