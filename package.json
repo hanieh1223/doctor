@@ -1,0 +1,7 @@
+{
+  "name": "doctor-clinic-website",
+  "private": true,
+  "scripts": {
+    "check": "node scripts/validate-site.mjs"
+  }
+}
