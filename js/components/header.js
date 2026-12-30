@@ -31,7 +31,7 @@
   var bar=document.querySelector('#siteBar.hd');
   if(!bar)return;
   var box=bar.querySelector('.hd-lang');
-  box.addEventListener('click',function(e){if(!e.target.closest('.lang-btn')){e.stopPropagation();box.querySelector('.lang-btn.active')?.click()}});
+  if(box)box.addEventListener('click',function(e){if(!e.target.closest('.lang-btn')){e.stopPropagation();box.querySelector('.lang-btn.active')?.click()}});
   function stick(){bar.classList.toggle('stuck',innerWidth>1024&&scrollY>140)}
   addEventListener('scroll',stick,{passive:true});addEventListener('resize',stick);stick();
 })();
@@ -47,4 +47,29 @@
   box.appendChild(arrow);box.setAttribute('role','group');
   function paint(){var t=T[root.lang]||T.fa;box.title=t;box.setAttribute('aria-label',t)}
   new MutationObserver(paint).observe(root,{attributeFilter:['lang']});paint();
+})();
+
+// Accessible responsive navigation on pages using this header bundle.
+(function(){
+  var toggle=document.getElementById('mobileToggle');
+  var nav=document.getElementById('nav');
+  if(!toggle||!nav)return;
+  function close(){
+    nav.classList.remove('open');
+    toggle.setAttribute('aria-expanded','false');
+    toggle.setAttribute('aria-label','باز کردن منو');
+  }
+  toggle.addEventListener('click',function(){
+    var open=nav.classList.toggle('open');
+    toggle.setAttribute('aria-expanded',String(open));
+    toggle.setAttribute('aria-label',open?'بستن منو':'باز کردن منو');
+  });
+  nav.querySelectorAll('a').forEach(function(link){link.addEventListener('click',close)});
+  document.addEventListener('keydown',function(event){
+    if(event.key==='Escape'){close();toggle.focus()}
+  });
+  document.addEventListener('click',function(event){
+    if(!nav.contains(event.target)&&!toggle.contains(event.target))close();
+  });
+  window.addEventListener('resize',function(){if(window.innerWidth>1024)close()});
 })();
