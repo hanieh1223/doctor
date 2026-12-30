@@ -3,7 +3,7 @@
   border: none;
   background: transparent;
   padding: 0.35rem 0.7rem;
-  font-size: 0.8rem;
+  font-size: var(--text-2xs);
   font-weight: 600;
   border-radius: 8px;
   cursor: pointer;
@@ -13,7 +13,7 @@
 }
 .lang-btn.active {
   background: var(--primary);
-  color: white;
+  color: var(--white);
 }
 /* Header layout and language interactions consolidated from global stylesheets. */
 /* ===== HEADER ===== */
@@ -27,7 +27,7 @@
   gap: 16px;
   direction: rtl;
   padding: 1.6vw 4.73vw 0 5.2vw;
-  font-family: "Vazirmatn", Tahoma, sans-serif;
+  font-family: var(--font-body);
   color: var(--navy-950);
 }
 #siteBar.hd a {
@@ -53,9 +53,9 @@
   display: block;
 }
 #siteBar.hd nav, #siteBar.hd .hd-lang {
-  background: rgba(255, 255, 255, 0.55);
-  border: 1px solid rgba(255, 255, 255, 0.8);
-  box-shadow: 0 6px 20px -10px rgba(30, 80, 170, 0.25);
+  background: var(--white-55);
+  border: 1px solid var(--white-80);
+  box-shadow: 0 6px 20px -10px var(--shadow-blue-soft);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
 }
@@ -84,10 +84,10 @@
 #siteBar.hd .lang-btn {
   width: clamp(36px, 3.4vw, 72px);
   height: clamp(36px, 2.8vw, 60px);
-  border: 1px solid rgba(23, 75, 196, 0.08);
+  border: 1px solid var(--primary-dark-08);
   border-radius: 99px;
-  background: rgba(255, 255, 255, 0.45);
-  font: 500 clamp(12px, 0.96vw, 20px) "Inter", sans-serif;
+  background: var(--white-45);
+  font: 500 clamp(12px, 0.96vw, 20px) var(--font-latin);
   color: var(--navy-950);
   cursor: pointer;
 }
@@ -131,7 +131,7 @@
 #siteBar.hd nav a:hover, #siteBar.hd nav a[aria-current], #siteBar.hd .lang-btn:hover, #siteBar.hd .lang-btn.active {
   background: var(--primary-strong);
   color: var(--white);
-  box-shadow: 0 6px 14px -6px rgba(23, 75, 196, 0.6);
+  box-shadow: 0 6px 14px -6px var(--shadow-blue-strong);
 }
 #siteBar.hd nav a:focus-visible, #siteBar.hd .lang-btn:focus-visible {
   outline: 3px solid var(--blue-500);
@@ -349,7 +349,7 @@
 #siteBar.hd.stuck nav {
   background: var(--white);
   border-color: var(--border);
-  box-shadow: 0 10px 30px -12px rgba(15, 40, 100, 0.35);
+  box-shadow: 0 10px 30px -12px var(--shadow-navy);
 }
 #siteBar.hd nav {
   transition: background-color 0.3s, box-shadow 0.3s;
