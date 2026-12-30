@@ -1,31 +1,99 @@
-/* فوتر */
-.ft{color:var(--white);padding:36px 5vw 20px;background:radial-gradient(circle at 15% 25%,var(--primary-dark-33),transparent 45%),radial-gradient(circle at 75% 100%,var(--primary-25),transparent 45%),var(--navy)}
-.ft-grid{display:grid;grid-template-columns:110px 1fr minmax(260px,420px);gap:32px;align-items:start;max-width:1300px;margin:0 auto}
-.ft-logo img{width:100%;height:auto}
-.ft-nav{text-align:center;padding-top:14px}
-.ft .ft-nav h4{margin:0;color:var(--white);font-size:1.6rem}
-.ft-nav h4::after{content:"";display:block;width:64px;height:4px;margin:10px auto 30px;border-radius:4px;background:var(--primary)}
-.ft-nav ul{display:flex;flex-wrap:wrap;justify-content:center;gap:14px 34px;list-style:none;margin:0;padding:0}
-.ft .ft-nav a{color:var(--white);text-decoration:none;font-size:1.05rem}
-.ft .ft-nav a:hover{color:var(--primary-light)}
-.ft-loc{display:flex;flex-direction:column;gap:6px;color:var(--white);text-decoration:none;font-weight:600}
-.ft-addr{display:flex;align-items:center;gap:10px;align-self:flex-end}
-.ft-addr svg{width:28px;height:28px;flex:none}
-.ft-loc img{width:100%;height:auto}
-.ft-copy{max-width:1300px;margin:20px auto 0;padding-top:14px;border-top:1px solid var(--white-12);text-align:center;font-size:.82rem;color:var(--white-67)}
-@media(max-width:900px){.ft-grid{grid-template-columns:1fr;justify-items:center}.ft-logo{width:90px}.ft-loc{max-width:380px}.ft-addr{align-self:center}}
-/* لینک‌های عمودی فوتر */
-.ft-grid{grid-template-columns:90px 1fr minmax(240px,340px)}
-.ft-nav{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-around;gap:24px;text-align:start;padding-top:6px}
-.ft .ft-nav h4{font-size:1.2rem}
-.ft-nav h4::after{width:44px;height:3px;margin:8px 0 16px}
-.ft-nav ul{flex-direction:column;flex-wrap:nowrap;justify-content:flex-start;align-items:flex-start;gap:10px}
-.ft .ft-nav a{font-size:.95rem;color:var(--white-80)}
-#srv-hand,#srv-shoulder,#srv-sport,#doctors{scroll-margin-top:130px}
-@media(max-width:900px){.ft-grid{grid-template-columns:1fr}.ft-nav{grid-template-columns:1fr 1fr;width:100%}}
-@media(max-width:520px){.ft-nav{grid-template-columns:1fr}}
+/* Shared footer layout */
+.ft {
+  color: var(--white);
+  padding: 36px 5vw 20px;
+  background:
+    radial-gradient(circle at 15% 25%, var(--primary-dark-33), transparent 45%),
+    radial-gradient(circle at 75% 100%, var(--primary-25), transparent 45%),
+    var(--navy);
+}
+.ft-grid {
+  display: grid;
+  grid-template-columns: 90px 1fr minmax(240px, 340px);
+  gap: 32px;
+  align-items: start;
+  max-width: 1300px;
+  margin: 0 auto;
+}
+.ft-logo img,
+.ft-loc img { width: 100%; height: auto; }
+.ft-nav {
+  display: grid;
+  grid-template-columns: repeat(3, auto);
+  justify-content: space-around;
+  gap: 24px;
+  text-align: start;
+  padding-top: 6px;
+}
+.ft .ft-nav h4 {
+  margin: 0;
+  color: var(--white);
+  font-size: 1.2rem;
+}
+.ft-nav h4::after {
+  content: "";
+  display: block;
+  width: 44px;
+  height: 3px;
+  margin: 8px 0 16px;
+  border-radius: 4px;
+  background: var(--primary);
+}
+.ft-nav ul {
+  display: flex;
+  flex-direction: column;
+  flex-wrap: nowrap;
+  justify-content: flex-start;
+  align-items: flex-start;
+  gap: 10px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.ft .ft-nav a {
+  color: var(--white-80);
+  text-decoration: none;
+  font-size: .95rem;
+}
+.ft .ft-nav a:hover { color: var(--primary-light); }
+.ft-loc {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  color: var(--white);
+  text-decoration: none;
+  font-weight: 600;
+}
+.ft-addr {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  align-self: flex-end;
+}
+.ft-addr svg { width: 28px; height: 28px; flex: none; }
+.ft-copy {
+  max-width: 1300px;
+  margin: 20px auto 0;
+  padding-top: 14px;
+  border-top: 1px solid var(--white-12);
+  text-align: center;
+  font-size: .82rem;
+  color: var(--white-67);
+}
+#srv-hand, #srv-shoulder, #srv-sport, #doctors { scroll-margin-top: 130px; }
+.ft-loc img { transition: transform .35s ease; }
+.ft-loc:hover img, .ft-loc:focus-visible img { transform: scale(1.06); }
 
-/* بزرگ شدن ملایم نقشه فوتر با هاور */
-.ft-loc img{transition:transform .35s ease}
-.ft-loc:hover img,.ft-loc:focus-visible img{transform:scale(1.06)}
-@media(prefers-reduced-motion:reduce){.ft-loc img{transition:none}}
+@media (max-width: 900px) {
+  .ft-grid { grid-template-columns: 1fr; justify-items: center; }
+  .ft-logo { width: 90px; }
+  .ft-loc { max-width: 380px; }
+  .ft-addr { align-self: center; }
+  .ft-nav { grid-template-columns: 1fr 1fr; width: 100%; }
+}
+@media (max-width: 520px) {
+  .ft-nav { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ft-loc img { transition: none; }
+}
