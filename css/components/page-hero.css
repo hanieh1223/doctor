@@ -115,3 +115,8 @@ html body .fq-hero + .pg-wrap .tl-body {
 @media (max-width: 1024px) {
   html body .fq-hero { min-height: 270px; padding: 32px 20px 70px; }
 }
+
+html body .fq-hero h1,
+html body .fq-hero p { color: var(--white) !important; }
+.fq-hero .btn-pill,
+.fq-hero .doc-btn { border: 1px solid var(--white-92) !important; }
