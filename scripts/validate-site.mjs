@@ -120,6 +120,14 @@ for (const page of pages) {
     errors.push(`${page}: page module must load after the shared site runtime`);
   }
 
+  if (page === 'about.html' || page === 'contact.html') {
+    const infoDataIndex = html.indexOf('js/data/info-translations.js');
+    const infoModuleIndex = html.indexOf('js/pages/info.js');
+    if (infoDataIndex < 0 || infoModuleIndex < 0 || infoDataIndex > infoModuleIndex) {
+      errors.push(`${page}: info translation data must load before the info page module`);
+    }
+  }
+
   if ((html.match(/<main\b/gi) || []).length !== 1) {
     errors.push(`${page}: expected exactly one main landmark`);
   }
