@@ -81,26 +81,58 @@
     });
   }, { threshold: 0.15 });
 
-  function setInitialDirection(selector, desktopDirections, compactDirections) {
-    var directions = window.matchMedia('(max-width: 900px)').matches
-      ? compactDirections
-      : desktopDirections;
+  var revealGroups = [
+    {
+      elements: document.querySelectorAll('.section .section-header'),
+      desktop: ['90px 0'],
+      compact: ['0 60px']
+    },
+    {
+      elements: document.querySelectorAll('#about .about-content>*'),
+      desktop: ['90px 0'],
+      compact: ['0 60px']
+    },
+    {
+      elements: document.querySelectorAll('#about .about-image'),
+      desktop: ['-90px 0'],
+      compact: ['0 60px']
+    },
+    {
+      elements: document.querySelectorAll('.services-grid>.mc'),
+      desktop: ['90px 0', '0 60px', '-90px 0'],
+      compact: ['0 60px']
+    },
+    {
+      elements: document.querySelectorAll('.hang-row>.hang'),
+      desktop: ['90px 0', '0 60px', '0 60px', '-90px 0'],
+      compact: ['0 60px']
+    }
+  ];
 
-    document.querySelectorAll(selector).forEach(function (element, index) {
-      element.style.setProperty('--from', directions[index % directions.length]);
+  var compactViewport = typeof window.matchMedia === 'function'
+    ? window.matchMedia('(max-width: 900px)')
+    : null;
+
+  function updateRevealDirections() {
+    var compact = compactViewport ? compactViewport.matches : window.innerWidth <= 900;
+
+    revealGroups.forEach(function (group) {
+      var directions = compact ? group.compact : group.desktop;
+      group.elements.forEach(function (element, index) {
+        element.style.setProperty('--from', directions[index % directions.length]);
+      });
     });
   }
 
-  function updateRevealDirections() {
-    setInitialDirection('.section .section-header', ['90px 0'], ['0 60px']);
-    setInitialDirection('#about .about-content>*', ['90px 0'], ['0 60px']);
-    setInitialDirection('#about .about-image', ['-90px 0'], ['0 60px']);
-    setInitialDirection('.services-grid>.mc', ['90px 0', '0 60px', '-90px 0'], ['0 60px']);
-    setInitialDirection('.hang-row>.hang', ['90px 0', '0 60px', '0 60px', '-90px 0'], ['0 60px']);
-  }
-
   updateRevealDirections();
-  window.addEventListener('resize', updateRevealDirections, { passive: true });
+
+  if (compactViewport && typeof compactViewport.addEventListener === 'function') {
+    compactViewport.addEventListener('change', updateRevealDirections);
+  } else if (compactViewport && typeof compactViewport.addListener === 'function') {
+    compactViewport.addListener(updateRevealDirections);
+  } else {
+    window.addEventListener('resize', updateRevealDirections, { passive: true });
+  }
 
   elements.forEach(function (element) {
     element.classList.add('rv');
