@@ -39,7 +39,7 @@
   display: flex;
   align-items: center;
   gap: 1vw;
-  font-size: clamp(14px, 1.2vw, 26px);
+  font-size: var(--font-size-fluid-14px-1p2vw-26px);
   font-weight: 800;
   line-height: 1.4;
   white-space: nowrap;
@@ -67,7 +67,7 @@
   min-height: clamp(48px, 3.6vw, 76px);
   padding: 0 2.9vw;
   border-radius: clamp(12px, 1vw, 20px);
-  font-size: clamp(14px, 1.02vw, 22px);
+  font-size: var(--font-size-fluid-14px-1p02vw-22px);
   font-weight: 600;
   white-space: nowrap;
 }
@@ -161,7 +161,7 @@
   }
 #siteBar.hd .hd-logo {
     gap: 6px;
-    font-size: 12px;
+    font-size: var(--font-size-12px);
   }
 #siteBar.hd .hd-logo img {
     width: 32px;
@@ -277,7 +277,7 @@
   height: 34px;
   margin-left: 4px;
   border-width: 0;
-  font-size: 13px;
+  font-size: var(--font-size-13px);
   font-weight: 700;
   text-transform: uppercase;
 }
@@ -317,7 +317,7 @@
     width: 30px;
     height: 30px;
     margin-left: 2px;
-    font-size: 12px;
+    font-size: var(--font-size-12px);
   }
 #siteBar.hd .hd-lang:not(.open) .lang-btn.active {
     width: 22px;
@@ -396,7 +396,7 @@
 }
 #siteBar.hd .hd-sub a {
   white-space:nowrap;
-  font-size:14px;
+  font-size: var(--font-size-14px);
   color:var(--navy);
   height:40px;
   padding:0 16px
@@ -443,7 +443,7 @@
     white-space:nowrap
   }
 #siteBar.hd .hd-logo>span>span {
-    font-size:clamp(15px,1.2vw,23px)!important;
+    font-size: var(--font-size-fluid-15px-1p2vw-23px) !important;
     font-weight:800!important
   }
 }
@@ -570,7 +570,7 @@
     height: 44px;
   }
 #siteBar.hd .hd-logo > span {
-    font-size: 12px;
+    font-size: var(--font-size-12px);
     line-height: 1.45;
   }
 #siteBar.hd .hd-lang {
@@ -580,7 +580,7 @@
 #siteBar.hd .lang-btn {
     width: 30px;
     height: 32px;
-    font-size: 10px;
+    font-size: var(--font-size-10px);
   }
 #siteBar.hd .hd-menu-toggle {
     width: 40px;
