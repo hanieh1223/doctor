@@ -19,8 +19,6 @@
 /* ===== آکاردیون ===== */
 .fq-item {
   box-sizing: border-box;
-  background: var(--white);
-  border: 1px solid var(--border);
   border-radius: 14px;
   box-shadow: 0 18px 40px -28px var(--color-rgba-15-23-42-0p4);
   transition: border-color 0.3s;
@@ -130,12 +128,6 @@
   color: var(--white);
   border-color: transparent;
 }
-.fq-item summary:focus-visible,
-.fq-btn:focus-visible {
-  outline: 3px solid var(--accent-gold);
-  outline-offset: 3px;
-}
-
 /* ===== منو ===== */
 #siteBar a[aria-current="page"] {
   border-bottom: 0;
