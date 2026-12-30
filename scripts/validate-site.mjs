@@ -280,7 +280,7 @@ if (!/max-height\s*:\s*calc\(100vh\s*-\s*100px\)/i.test(headerStyles) ||
 }
 
 const sharedTranslations = read('js/data/translations.js');
-for (const key of ['menuOpenLabel', 'menuCloseLabel']) {
+for (const key of ['menuOpenLabel', 'menuCloseLabel', 'languageLabel']) {
   const count = (sharedTranslations.match(new RegExp(key + ':', 'g')) || []).length;
   if (count !== 3) errors.push(`Shared ${key} must be defined for Persian, English and Arabic`);
 }
