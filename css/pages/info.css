@@ -60,7 +60,7 @@ body{background:var(--white)}
 .form .full{grid-column:1/-1}
 .form label{display:flex;flex-direction:column;gap:6px;font-size:.9rem;font-weight:600;min-width:0}
 .form input,.form select,.form textarea{width:100%;font:inherit;font-weight:400;padding:11px 14px;border:1.5px solid var(--border);border-radius:12px;background:var(--slate-50);color:var(--navy)}
-.form input:focus,.form select:focus,.form textarea:focus{outline:0;border-color:var(--primary);background:var(--white);box-shadow:0 0 0 3px #2266ff26}
+.form input:focus,.form select:focus,.form textarea:focus{outline:0;border-color:var(--primary);background:var(--white);box-shadow:0 0 0 3px var(--focus-ring)}
 .form textarea{resize:vertical;min-height:120px}
 .form button[type=submit]{justify-self:start;border:0;cursor:pointer;background:var(--primary);color:var(--white);font:700 1rem inherit;font-family:inherit}
 .form output{font-size:.9rem;color:var(--primary-dark)}
