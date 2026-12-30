@@ -30,7 +30,10 @@
   });
   paintLanguage(document.documentElement.lang || 'fa');
 
-  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var motionQuery = typeof window.matchMedia === 'function'
+    ? window.matchMedia('(prefers-reduced-motion: reduce)')
+    : null;
+  var reduceMotion = Boolean(motionQuery && motionQuery.matches);
   var accordionItems = Array.prototype.map.call(
     document.querySelectorAll('.fq-item'),
     function (item) {
@@ -109,4 +112,16 @@
       };
     }
   );
+
+  if (motionQuery) {
+    var handleMotionChange = function (event) {
+      reduceMotion = event.matches;
+    };
+
+    if (typeof motionQuery.addEventListener === 'function') {
+      motionQuery.addEventListener('change', handleMotionChange);
+    } else if (typeof motionQuery.addListener === 'function') {
+      motionQuery.addListener(handleMotionChange);
+    }
+  }
 })();
