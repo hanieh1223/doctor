@@ -97,7 +97,7 @@ for (const page of pages) {
   }
 
   if (/id=["']siteBar["']/.test(html)) {
-    if (!/class=["'][^"']*\\bhd-drop-trigger\\b[^"']*["']/.test(html) ||
+    if (!/class=["'][^"']*hd-drop-trigger[^"']*["']/.test(html) ||
         !/aria-haspopup=["']true["']/.test(html) ||
         !/aria-expanded=["']false["']/.test(html) ||
         !/aria-controls=["']bookingSubmenu["']/.test(html) ||
