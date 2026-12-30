@@ -358,8 +358,6 @@
 #siteBar.hd a[aria-current="page"] {
   text-decoration: none;
 }
-#siteBar.hd nav {
-}
 @media(max-width:1024px) {
   #siteBar.hd nav {
     flex-wrap:wrap
