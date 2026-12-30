@@ -148,7 +148,6 @@
   --shadow-navy: rgba(15, 40, 100, 0.35);
   --shadow-ink: rgba(15, 23, 42, 0.35);
   --shadow-brand: rgba(30, 64, 175, 0.15);
-  --font-latin: "Inter", system-ui, sans-serif;
 
   /* Component-level type and color tokens; page rules reference these values. */
   --font-size-p82r: .82rem;
@@ -191,7 +190,6 @@
   --font-size-0p92em: 0.92em;
   --font-size-2p9em: 2.9em;
   --font-size-fluid-23px-6p4vw-34px: clamp(23px, 6.4vw, 34px);
-  --font-size-13px: 13px;
   --font-size-2p35vw: 2.35vw;
   --font-size-6p15vw: 6.15vw;
   --font-size-1p68vw: 1.68vw;
