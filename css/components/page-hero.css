@@ -61,3 +61,57 @@
 @media (max-width: 900px) {
   .fq-sq { display: none; }
 }
+
+/* High-specificity page layout and hero refinements. Kept here with the shared component, not in the global theme. */
+html body .fq-hero {
+  box-sizing: border-box;
+}
+html body .fq-hero h1,
+html body .fq-hero p {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+}
+html body .fq-hero p { margin: 4px 0 10px; }
+html body .fq-hero .btn-pill { padding: 7px 22px; }
+html body main:has(>.fq-hero),
+html body main#gallery:has(>.fq-hero) {
+  padding: 0 0 60px !important;
+  margin: 0 !important;
+  max-width: none !important;
+}
+html body main#gallery > .fq-hero + .g-panel {
+  margin-top: -60px;
+  padding-top: 20px;
+  position: relative;
+  z-index: 1;
+  width: calc(100% - 24px);
+}
+html body .fq-hero + .pg-wrap .tl-body {
+  margin: -60px auto 0;
+  max-width: 1100px;
+  position: relative;
+  z-index: 1;
+  background: var(--white);
+  border-radius: 24px;
+}
+html body .fq-hero + .pg-wrap .tl { padding-top: 0; }
+html body .fq-hero + .pg-wrap:has(.tl-body) { max-width: none; }
+html body .fq-hero + .pg-wrap .tl-body {
+  width: calc(100% - 32px);
+  max-width: 1360px;
+  padding: 28px 24px 36px;
+  box-shadow: 0 24px 50px -30px var(--navy-40);
+}
+@media (min-width: 1025px) {
+  html body .fq-hero {
+    min-height: calc(max(110px, 6.5vw) + 230px);
+    padding: max(110px, 6.5vw) 20px 70px;
+  }
+}
+@media (min-width: 1025px) and (max-width: 1200px) {
+  html body .fq-hero { min-height: 375px; padding-top: 145px; }
+}
+@media (max-width: 1024px) {
+  html body .fq-hero { min-height: 270px; padding: 32px 20px 70px; }
+}
