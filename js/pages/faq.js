@@ -17,9 +17,11 @@
     if (language !== 'en' && language !== 'ar') language = 'fa';
 
     translatedElements.forEach(function (element, index) {
-      element.innerHTML = language === 'fa'
+      var translated = language === 'fa'
         ? defaultContent[index]
         : translations[language][element.dataset.fq];
+
+      element.innerHTML = translated == null ? defaultContent[index] : translated;
     });
   }
 
