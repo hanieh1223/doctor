@@ -302,6 +302,11 @@ if (!galleryRuntime.includes('document.hidden') ||
   errors.push('Gallery autoplay must pause when the document is hidden or reduced motion is enabled');
 }
 
+const homeRuntime = read('js/pages/home.js');
+if (!homeRuntime.includes('clinic:languagechange') || homeRuntime.includes('new MutationObserver')) {
+  errors.push('Homepage language updates must subscribe to the shared language-change event');
+}
+
 const sharedRuntime = read('js/core/site.js');
 const faqRuntime = read('js/pages/faq.js');
 const infoRuntime = read('js/pages/info.js');
