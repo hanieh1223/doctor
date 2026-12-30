@@ -4,7 +4,7 @@
       var T={fa:"رزرو نوبت",en:"Book a visit",ar:"احجز موعداً"},root=document.documentElement,cards=document.querySelectorAll('.mc');
       cards.forEach(function(card){
         var imgs=card.querySelectorAll('img'),i=0;
-        imgs.forEach(function(m){m.onerror=function(){m.onerror=null;m.src='hero.png';m.style.objectPosition='center'};if(m.complete&&!m.naturalWidth&&m.loading!=='lazy')m.onerror()});
+        imgs.forEach(function(m){m.onerror=function(){m.onerror=null;m.src='image/protect1.png';m.style.objectPosition='center'};if(m.complete&&!m.naturalWidth&&m.loading!=='lazy')m.onerror()});
         card.querySelectorAll('[data-d]').forEach(function(b){b.onclick=function(){imgs[i].classList.remove('on');i=(i+ +b.dataset.d+imgs.length)%imgs.length;imgs[i].classList.add('on')}});
         card.addEventListener('pointerup',function(e){if(e.pointerType!=='mouse'&&!e.target.closest('button,a')){if(card.classList.toggle('open'))card.focus();else card.blur()}});
       });
