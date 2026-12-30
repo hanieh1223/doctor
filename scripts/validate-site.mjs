@@ -286,6 +286,59 @@ if (/ctForm|ctStatus|ENDPOINT/.test(infoRuntime)) {
   errors.push('Info page runtime contains unreachable contact form integration code');
 }
 
+const headers = pages.map(page => {
+  const html = read(page);
+  const match = html.match(/<header\b[\s\S]*?<\/header>/i);
+  return match ? match[0]
+    .replace(/\saria-current=["']page["']/g, '')
+    .replaceAll('href="#home"', 'href="index.html#home"') : '';
+});
+if (headers.some(header => !header) || headers.some(header => header !== headers[0])) {
+  errors.push('Shared header markup differs between pages beyond the active navigation state');
+}
+
+const footers = pages.map(page => {
+  const match = read(page).match(/<footer\b[\s\S]*?<\/footer>/i);
+  return match ? match[0] : '';
+});
+if (footers.some(footer => !footer) || footers.some(footer => footer !== footers[0])) {
+  errors.push('Shared footer markup is not identical across all pages');
+}
+
+function checkTranslationKeyParity(path) {
+  const source = read(path);
+  const start = source.indexOf('{');
+  const end = source.lastIndexOf('}');
+  if (start < 0 || end <= start) {
+    errors.push(`${path}: translation data object could not be located`);
+    return;
+  }
+
+  let data;
+  try {
+    data = JSON.parse(source.slice(start, end + 1));
+  } catch {
+    errors.push(`${path}: translation data must remain valid JSON-compatible content`);
+    return;
+  }
+
+  const languages = Object.keys(data);
+  if (languages.length < 2) {
+    errors.push(`${path}: expected at least two language dictionaries`);
+    return;
+  }
+
+  const referenceKeys = Object.keys(data[languages[0]]).sort().join('|');
+  for (const language of languages.slice(1)) {
+    if (Object.keys(data[language]).sort().join('|') !== referenceKeys) {
+      errors.push(`${path}: translation keys differ for language ${language}`);
+    }
+  }
+}
+
+checkTranslationKeyParity('js/data/info-translations.js');
+checkTranslationKeyParity('js/data/faq-translations.js');
+
 if (errors.length) {
   console.error('Site validation failed:');
   errors.forEach(error => console.error(`- ${error}`));
