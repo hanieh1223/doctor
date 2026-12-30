@@ -110,6 +110,21 @@ test('offscreen homepage and gallery images use deferred loading', async ({ page
   await expect(aboutImage).toHaveAttribute('loading', 'lazy');
   await expect(aboutImage).toHaveAttribute('decoding', 'async');
 
+  await page.goto('/about.html', { waitUntil: 'domcontentloaded' });
+  const timelineImages = page.locator('#tl .tl-card img');
+  await expect(timelineImages).toHaveCount(3);
+  const timelineSources = await timelineImages.evaluateAll(images =>
+    images.map(image => image.getAttribute('src'))
+  );
+  for (const source of timelineSources) {
+    expect(source).toContain('auto=format');
+    expect(source).not.toContain('fm=jpg');
+  }
+  for (let index = 0; index < 3; index += 1) {
+    await expect(timelineImages.nth(index)).toHaveAttribute('loading', 'lazy');
+    await expect(timelineImages.nth(index)).toHaveAttribute('decoding', 'async');
+  }
+
   await page.goto('/gallery.html', { waitUntil: 'domcontentloaded' });
   const galleryImages = page.locator('#gStage img');
   await expect(galleryImages).toHaveCount(10);
@@ -118,6 +133,17 @@ test('offscreen homepage and gallery images use deferred loading', async ({ page
   for (let index = 1; index < 10; index += 1) {
     await expect(galleryImages.nth(index)).toHaveAttribute('loading', 'lazy');
     await expect(galleryImages.nth(index)).toHaveAttribute('decoding', 'async');
+  }
+});
+
+test('all lazy-loaded images decode asynchronously', async ({ page }) => {
+  for (const path of pages) {
+    await page.goto('/' + path, { waitUntil: 'domcontentloaded' });
+    const images = page.locator('img[loading="lazy"]');
+
+    for (let index = 0; index < await images.count(); index += 1) {
+      await expect(images.nth(index)).toHaveAttribute('decoding', 'async');
+    }
   }
 });
 

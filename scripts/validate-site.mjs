@@ -155,6 +155,10 @@ for (const page of pages) {
 
   for (const imageMatch of html.matchAll(/<img\b[^>]*>/gi)) {
     const imageTag = imageMatch[0];
+    if (/\bloading=["']lazy["']/.test(imageTag) &&
+        !/\bdecoding=["']async["']/.test(imageTag)) {
+      errors.push(`${page}: lazy-loaded images must use asynchronous decoding`);
+    }
     if (!/\balt\s*=/.test(imageTag)) {
       errors.push(`${page}: image is missing an alt attribute: ${imageTag.slice(0, 100)}`);
     }
