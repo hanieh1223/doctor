@@ -595,3 +595,17 @@ html[dir="ltr"] .hx-cta .chev {
 html[dir="ltr"] .tp-list li::before {
   transform-origin: left;
 }
+
+/* Homepage doctor-card action link. */
+.face.back a {
+  align-self: center;
+  padding: 3px 16px;
+  font-size: .8rem;
+  line-height: 2;
+  border-radius: var(--radius-pill);
+  text-decoration: none;
+  background: var(--primary-strong);
+  color: var(--white);
+  border: 1px solid var(--primary-strong);
+}
+.face.back a:hover { background: var(--primary-dark); }
