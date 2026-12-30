@@ -3,6 +3,7 @@
   'use strict';
 
   var cards = document.querySelectorAll('.mc');
+
   cards.forEach(function (card) {
     var images = Array.prototype.slice.call(card.querySelectorAll('img'));
     if (!images.length) return;
@@ -11,6 +12,7 @@
       return image.classList.contains('on');
     });
     if (activeIndex < 0) activeIndex = 0;
+
     images[activeIndex].classList.add('on');
 
     images.forEach(function (image) {
@@ -29,6 +31,7 @@
       button.addEventListener('click', function () {
         var direction = Number.parseInt(button.dataset.d, 10);
         if (!Number.isInteger(direction) || direction === 0) return;
+
         images[activeIndex].classList.remove('on');
         activeIndex = (activeIndex + direction + images.length) % images.length;
         images[activeIndex].classList.add('on');
@@ -44,40 +47,72 @@
   });
 })();
 
-;(function(){
-  if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-  var els=document.querySelectorAll('.section .section-header,#about .about-image,#about .about-content>*,.services-grid>.mc,.hang-row>.hang');
-  var io=new IntersectionObserver(function(list){
-    list.filter(function(x){return x.isIntersecting}).forEach(function(x,i){
-      var el=x.target;io.unobserve(el);
-      setTimeout(function(){
-        el.classList.add('rv-on');el.classList.remove('rv');
-        setTimeout(function(){el.classList.remove('rv-on')},1000);
-      },i*150);
-    });
-  },{threshold:.15});
-  var R='90px 0',L='-90px 0',U='0 60px';
-  function set(q,dirs){document.querySelectorAll(q).forEach(function(el,i){el.style.setProperty('--from',dirs[i%dirs.length])})}
-  set('.section .section-header',[R]);
-  set('#about .about-content>*',[R]);
-  set('#about .about-image',[L]);
-  set('.services-grid>.mc',[R,U,L]);
-  set('.hang-row>.hang',[R,U,U,L]);
-  els.forEach(function(el){el.classList.add('rv');io.observe(el)});
-})();
-;
+(function () {
+  'use strict';
 
-// آمار هیرو: نمایش عدد متناسب با زبان
-(function(){
-  var root=document.documentElement,L={fa:'fa-IR',en:'en-US',ar:'ar-EG'};
-  function paint() {
-    var locale = L[root.lang] || 'fa-IR';
+  if (!('IntersectionObserver' in window) ||
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    return;
+  }
+
+  var elements = document.querySelectorAll(
+    '.section .section-header, #about .about-image, #about .about-content>*, ' +
+    '.services-grid>.mc, .hang-row>.hang'
+  );
+
+  if (!elements.length) return;
+
+  var observer = new window.IntersectionObserver(function (entries) {
+    entries.forEach(function (entry, index) {
+      if (!entry.isIntersecting) return;
+
+      var element = entry.target;
+      observer.unobserve(element);
+
+      window.setTimeout(function () {
+        element.classList.add('rv-on');
+        element.classList.remove('rv');
+
+        window.setTimeout(function () {
+          element.classList.remove('rv-on');
+        }, 1000);
+      }, index * 150);
+    });
+  }, { threshold: 0.15 });
+
+  function setInitialDirection(selector, directions) {
+    document.querySelectorAll(selector).forEach(function (element, index) {
+      element.style.setProperty('--from', directions[index % directions.length]);
+    });
+  }
+
+  setInitialDirection('.section .section-header', ['90px 0']);
+  setInitialDirection('#about .about-content>*', ['90px 0']);
+  setInitialDirection('#about .about-image', ['-90px 0']);
+  setInitialDirection('.services-grid>.mc', ['90px 0', '0 60px', '-90px 0']);
+  setInitialDirection('.hang-row>.hang', ['90px 0', '0 60px', '0 60px', '-90px 0']);
+
+  elements.forEach(function (element) {
+    element.classList.add('rv');
+    observer.observe(element);
+  });
+})();
+
+(function () {
+  'use strict';
+
+  var root = document.documentElement;
+  var locales = { fa: 'fa-IR', en: 'en-US', ar: 'ar-EG' };
+
+  function paintStatistics() {
+    var locale = locales[root.lang] || 'fa-IR';
+
     document.querySelectorAll('.hx-stats b[data-n]').forEach(function (value) {
       value.textContent = (value.dataset.p || '') +
         Number(value.dataset.n).toLocaleString(locale);
     });
   }
 
-  document.addEventListener('clinic:languagechange', paint);
-  paint();
+  document.addEventListener('clinic:languagechange', paintStatistics);
+  paintStatistics();
 })();
