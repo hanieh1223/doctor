@@ -169,6 +169,15 @@ for (const token of references) {
   if (!definitions.has(token)) errors.push(`Undefined CSS custom property: --${token}`);
 }
 
+const sharedRuntime = read('js/core/site.js');
+const faqRuntime = read('js/pages/faq.js');
+if (!sharedRuntime.includes('clinic:languagechange')) {
+  errors.push('Shared translation runtime does not publish language changes');
+}
+if (!faqRuntime.includes('clinic:languagechange')) {
+  errors.push('FAQ page does not subscribe to the shared language state');
+}
+
 if (errors.length) {
   console.error('Site validation failed:');
   errors.forEach(error => console.error(`- ${error}`));
