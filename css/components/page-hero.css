@@ -31,7 +31,7 @@
   max-width: none;
   margin: 4px 0 10px;
   color: var(--white);
-  font-size: 1.05rem;
+  font-size: var(--text-body-lg);
   line-height: 1.6;
 }
 .fq-sq {
