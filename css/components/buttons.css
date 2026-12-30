@@ -1,0 +1,36 @@
+/* Shared button foundation. Component/page selectors retain their own sizing and layout. */
+:where(.btn,.btn-pill,.mc-btn,.fq-btn,.g-btn,.doc-btn,.about-more,.hx-cta,.form button[type="submit"],.face.back a) {
+  font-family: inherit;
+  line-height: 1.4;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: var(--transition);
+}
+
+:where(.btn,.btn-pill,.mc-btn,.fq-btn,.g-btn,.doc-btn,.about-more,.hx-cta,.form button[type="submit"],.face.back a):focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+:where(.btn,.btn-pill,.mc-btn,.fq-btn,.g-btn,.doc-btn,.about-more,.hx-cta,.form button[type="submit"],.face.back a):disabled,
+:where(.btn,.btn-pill,.mc-btn,.fq-btn,.g-btn,.doc-btn,.about-more,.hx-cta,.form button[type="submit"],.face.back a)[aria-disabled="true"] {
+  cursor: not-allowed;
+  opacity: 0.62;
+  transform: none;
+  box-shadow: none;
+}
+
+/* Shared semantic variants for new markup; legacy classes remain supported. */
+.btn--primary { background: var(--primary-strong); color: var(--white); border-color: var(--primary-strong); }
+.btn--primary:hover { background: var(--primary-dark); border-color: var(--primary-dark); }
+.btn--outline { background: transparent; color: var(--primary-strong); border: 1px solid currentColor; }
+.btn--outline:hover { background: var(--primary-strong); color: var(--white); }
+.btn--white { background: var(--white); color: var(--primary-strong); }
+.btn--sm { padding: 0.45rem 0.85rem; font-size: var(--text-sm); }
+.btn--lg { padding: 0.85rem 1.5rem; font-size: var(--text-lg); }
+
+@media (prefers-reduced-motion: reduce) {
+  :where(.btn,.btn-pill,.mc-btn,.fq-btn,.g-btn,.doc-btn,.about-more,.hx-cta,.form button[type="submit"],.face.back a) {
+    transition: none;
+  }
+}
