@@ -104,7 +104,7 @@
 }
 
 
-/* Desktop layout, language control and dropdown styles moved from global stylesheets. */
+/* Header layout and language interactions consolidated from global stylesheets. */
 /* ===== HEADER ===== */
 #siteBar.hd {
   position: absolute;
