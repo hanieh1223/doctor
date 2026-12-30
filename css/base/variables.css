@@ -11,20 +11,20 @@
 
   /* Text and surfaces */
   --text: #687386;
-  --text-muted: #687386;
-  --text-strong: #111B3A;
+  --text-muted: var(--text);
+  --text-strong: var(--navy);
   --white: #FFFFFF;
   --background: #F7F9FC;
-  --bg: #F7F9FC;
-  --surface: #FFFFFF;
+  --bg: var(--background);
+  --surface: var(--white);
   --bg-soft: #E8ECF3;
-  --border: #E8ECF3;
+  --border: var(--bg-soft);
   --border-strong: #cbd9f5;
 
   /* Semantic states */
   --success: #166534;
   --success-bg: #dcfce7;
-  --focus: #c9a45c;
+  --focus: var(--accent-gold);
 
   /* Spacing scale (1 unit = 4px) */
   --space-1: 0.25rem;
@@ -71,7 +71,7 @@
   --navy-950: #0b1f4d;
   --navy-900: #0b2455;
   --navy-850: #06295c;
-  --green-soft: #dcfce7;
+  --green-soft: var(--success-bg);
   --purple-soft: #ede9fe;
   --yellow-soft: #fef9c3;
   --white-12: rgba(255, 255, 255, 0.12);
@@ -85,6 +85,13 @@
   --white-92: rgba(255, 255, 255, 0.92);
   --overlay-deep: rgba(10, 24, 70, 0.85);
   --black: #000000;
+  --hero-surface-bright: #f8fbff;
+  --hero-blue-soft: #b9ddfb;
+  --hero-blue-mid: #d2e8fc;
+  --hero-blue-pale: #eaf4fd;
+  --hero-blue-deep: #c4ddfb;
+  --hero-blue-light: #e3efff;
+  --focus-ring: rgba(34, 102, 255, 0.15);
 
   /* Shape, elevation and motion */
   --radius-sm: 5px;
