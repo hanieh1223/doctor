@@ -182,4 +182,24 @@
   --font-size-fluid-1p2r-1p9vw-2p4r: clamp(1.2rem,1.9vw,2.4rem);
   --font-size-fluid-p75r-p95vw-1p1r: clamp(.75rem,.95vw,1.1rem);
   --font-size-18px: 18px;
+
+  /* Remaining shared page type and shadow tokens. */
+  --font-size-fluid-1p6r-4vw-2p6r: clamp(1.6rem,4vw,2.6rem);
+  --font-size-fluid-1p75r-3p5vw-2p4r: clamp(1.75rem, 3.5vw, 2.4rem);
+  --font-size-2r: 2rem;
+  --font-size-1p35r: 1.35rem;
+  --font-size-0p92em: 0.92em;
+  --font-size-2p9em: 2.9em;
+  --font-size-fluid-23px-6p4vw-34px: clamp(23px, 6.4vw, 34px);
+  --font-size-13px: 13px;
+  --font-size-2p35vw: 2.35vw;
+  --font-size-6p15vw: 6.15vw;
+  --font-size-1p68vw: 1.68vw;
+  --font-size-4p2vw: 4.2vw;
+  --font-size-fluid-19px-4vw-34px: clamp(19px, 4vw, 34px);
+  --font-size-fluid-36px-9vw-72px: clamp(36px, 9vw, 72px);
+  --font-size-fluid-15px-2p4vw-19px: clamp(15px, 2.4vw, 19px);
+  --color-rgba-15-23-42-p35: rgba(15, 23, 42, .35);
+  --color-rgba-255-255-255-0: rgba(255, 255, 255, 0);
+  --color-rgba-255-255-255-0p25: rgba(255, 255, 255, 0.25);
 }
