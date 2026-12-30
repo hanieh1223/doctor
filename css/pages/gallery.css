@@ -14,9 +14,9 @@ body main#gallery.section{padding-top:100px!important;padding-bottom:56px!import
 .g-card img:not([src]){display:none}
 .g-empty{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:var(--primary);border:2px dashed var(--blue-300);border-radius:24px}
 .g-empty svg{width:56px;height:56px}
-.g-empty span{font:600 13px 'Inter',sans-serif;direction:ltr;color:var(--slate-600)}
+.g-empty span{font:600 13px var(--font-latin);direction:ltr;color:var(--slate-600)}
 .g-card figcaption{position:absolute;inset-inline:0;bottom:0;padding:48px 20px 18px;text-align:center;color:var(--white);background:linear-gradient(transparent,rgba(10,24,70,.85))}
-.g-card h3{font-size:1.1rem;font-weight:700}
+.g-card h3{font-size: var(--text-heading-sm);font-weight:700}
 
 .g-nav{display:flex;justify-content:center;align-items:center;gap:18px;margin-top:24px}
 .g-btn{width:44px;height:44px;flex:none;border:0;border-radius:50%;background:var(--primary);color:var(--white);display:grid;place-items:center;cursor:pointer;transition:transform .2s}
