@@ -8,7 +8,7 @@
   color: #fff;
   padding: 140px 20px 110px;
   border-radius: 0 0 32px 32px;
-  background: #2266FE
+  background: var(--primary)
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='168' height='97'%3E%3Cpath d='M0 48h28l28-48h56l28 48h28M28 48l28 49h56l28-49' fill='none' stroke='%23fff' stroke-opacity='.07'/%3E%3C/svg%3E");
 }
 .fq-hero h1 {
@@ -57,13 +57,13 @@
 .fq-item {
   box-sizing: border-box;
   background: #fff;
-  border: 1px solid #E8ECF3;
+  border: 1px solid var(--border);
   border-radius: 14px;
   box-shadow: 0 18px 40px -28px rgba(15, 23, 42, 0.4);
   transition: border-color 0.3s;
 }
 .fq-item[open]:not(.is-closing) {
-  border-color: #2266FE;
+  border-color: var(--primary);
 }
 .fq-item.is-animating {
   overflow: hidden;
@@ -98,7 +98,7 @@
     background-color 0.35s;
 }
 .fq-item[open]:not(.is-closing) summary::after {
-  background-color: #2266FE;
+  background-color: var(--primary);
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
   transform: rotate(180deg);
 }
@@ -114,7 +114,7 @@
   margin: 8px 0;
 }
 .fq-answer a {
-  color: #174bc4;
+  color: var(--primary-strong);
   font-weight: 600;
 }
 .fq-answer a[dir="ltr"] {
@@ -126,7 +126,7 @@
   background: #fff;
   border-radius: 14px;
   padding: 24px;
-  border: 1px solid #E8ECF3;
+  border: 1px solid var(--border);
   box-shadow: 0 18px 40px -22px rgba(15, 23, 42, 0.35);
   display: flex;
   flex-wrap: wrap;
@@ -146,7 +146,7 @@
   line-height: 2.1;
 }
 .fq-side p {
-  color: #687386;
+  color: var(--text);
   font-size: 0.95rem;
 }
 
@@ -157,8 +157,8 @@
   text-align: center;
   padding: 11px 20px;
   border-radius: 99px;
-  border: 1px solid #2266FE;
-  color: #174bc4;
+  border: 1px solid var(--primary);
+  color: var(--primary-strong);
   font-weight: 700;
   text-decoration: none;
 }
@@ -169,7 +169,7 @@
 }
 .fq-item summary:focus-visible,
 .fq-btn:focus-visible {
-  outline: 3px solid #c9a45c;
+  outline: 3px solid var(--accent-gold);
   outline-offset: 3px;
 }
 
