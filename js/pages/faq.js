@@ -66,18 +66,20 @@
     "a5": "<p>الطبيب المعالج اختصاصي جراحة عظام حاصل على زمالة جراحة اليد والكتف، والأطباء الاستشاريون حاصلون على شهادات التخصص الدقيق والبورد.</p>"
   }
 };
-  var els=document.querySelectorAll('[data-fq]'),fa=[].map.call(els,function(e){return e.innerHTML});
-  function setLang(l){
-    if(l!=='en'&&l!=='ar')l='fa';
-    try{localStorage.setItem('lang',l)}catch(e){}
-    var dir=l==='en'?'ltr':'rtl';
-    [document.documentElement,document.body].forEach(function(n){n.lang=l;n.dir=dir});
-    els.forEach(function(e,i){e.innerHTML=l==='fa'?fa[i]:T[l][e.dataset.fq]});
-    document.querySelectorAll('.lang-btn').forEach(function(b){b.classList.toggle('active',b.dataset.lang===l)});
+  var els=document.querySelectorAll('[data-fq]');
+  var fa=[].map.call(els,function(e){return e.innerHTML});
+
+  function paintLanguage(lang){
+    if(lang!=='en'&&lang!=='ar')lang='fa';
+    els.forEach(function(element,index){
+      element.innerHTML=lang==='fa'?fa[index]:T[lang][element.dataset.fq];
+    });
   }
-  document.querySelectorAll('.lang-btn').forEach(function(b){b.onclick=function(){setLang(b.dataset.lang)}});
-  var saved;try{saved=localStorage.getItem('lang')}catch(e){}
-  if(saved)setLang(saved);
+
+  document.addEventListener('clinic:languagechange',function(event){
+    paintLanguage(event.detail&&event.detail.lang);
+  });
+  paintLanguage(document.documentElement.lang||'fa');
 
   // انیمیشن باز و بسته شدن آکاردیون (در هر لحظه فقط یکی باز است)
   var reduce=window.matchMedia('(prefers-reduced-motion: reduce)');
