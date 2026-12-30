@@ -1,0 +1,38 @@
+/* Shared structural styles used by non-home pages. */
+.section {
+  padding: 5rem 1.5rem;
+}
+
+.lang-btn {
+  border: none;
+  background: transparent;
+  padding: 0.35rem 0.7rem;
+  font-size: var(--text-2xs);
+  font-weight: 600;
+  border-radius: 8px;
+  cursor: pointer;
+  color: var(--text);
+  transition: var(--transition);
+  font-family: inherit;
+}
+
+.lang-btn.active {
+  background: var(--primary);
+  color: var(--white);
+}
+
+body .section:not(#about) {
+  padding-top: 36px !important;
+  padding-bottom: 36px !important;
+}
+
+@media (max-width: 1024px) {
+  html body main.pg,
+  html body main#gallery.section {
+    padding-top: 24px !important;
+  }
+
+  html body .fq-hero {
+    padding-top: 40px;
+  }
+}
