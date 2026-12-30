@@ -81,17 +81,26 @@
     });
   }, { threshold: 0.15 });
 
-  function setInitialDirection(selector, directions) {
+  function setInitialDirection(selector, desktopDirections, compactDirections) {
+    var directions = window.matchMedia('(max-width: 900px)').matches
+      ? compactDirections
+      : desktopDirections;
+
     document.querySelectorAll(selector).forEach(function (element, index) {
       element.style.setProperty('--from', directions[index % directions.length]);
     });
   }
 
-  setInitialDirection('.section .section-header', ['90px 0']);
-  setInitialDirection('#about .about-content>*', ['90px 0']);
-  setInitialDirection('#about .about-image', ['-90px 0']);
-  setInitialDirection('.services-grid>.mc', ['90px 0', '0 60px', '-90px 0']);
-  setInitialDirection('.hang-row>.hang', ['90px 0', '0 60px', '0 60px', '-90px 0']);
+  function updateRevealDirections() {
+    setInitialDirection('.section .section-header', ['90px 0'], ['0 60px']);
+    setInitialDirection('#about .about-content>*', ['90px 0'], ['0 60px']);
+    setInitialDirection('#about .about-image', ['-90px 0'], ['0 60px']);
+    setInitialDirection('.services-grid>.mc', ['90px 0', '0 60px', '-90px 0'], ['0 60px']);
+    setInitialDirection('.hang-row>.hang', ['90px 0', '0 60px', '0 60px', '-90px 0'], ['0 60px']);
+  }
+
+  updateRevealDirections();
+  window.addEventListener('resize', updateRevealDirections, { passive: true });
 
   elements.forEach(function (element) {
     element.classList.add('rv');
