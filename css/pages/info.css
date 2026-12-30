@@ -52,7 +52,7 @@ body{background:var(--white)}
 .ct-tiles strong{display:block;font-size: var(--text-body-sm);overflow-wrap:anywhere}
 .ct-tiles a{color:var(--navy);text-decoration:none}
 .ct-tiles a:hover{color:var(--primary)}
-.copy{margin-top:10px;border:0;background:none;color:var(--primary);font:600 .8rem inherit;font-family:inherit;cursor:pointer;display:inline-flex;gap:6px;align-items:center}
+.copy{margin-top:10px;border:0;background:none;color:var(--primary);font-family:inherit;font-size:.8rem;font-weight:600;line-height:1.5;cursor:pointer;display:inline-flex;gap:6px;align-items:center}
 .copy svg{width:14px;height:14px}
 .ct-grid{display:grid;grid-template-columns:1.35fr 1fr;gap:24px;margin-top:40px;align-items:start;text-align:start}
 .ct-grid>*{min-width:0}
@@ -62,7 +62,7 @@ body{background:var(--white)}
 .form input,.form select,.form textarea{width:100%;font:inherit;font-weight:400;padding:11px 14px;border:1.5px solid var(--border);border-radius:12px;background:var(--slate-50);color:var(--navy)}
 .form input:focus,.form select:focus,.form textarea:focus{outline:0;border-color:var(--primary);background:var(--white);box-shadow:0 0 0 3px var(--focus-ring)}
 .form textarea{resize:vertical;min-height:120px}
-.form button[type=submit]{justify-self:start;border:0;cursor:pointer;background:var(--primary);color:var(--white);font:700 1rem inherit;font-family:inherit}
+.form button[type=submit]{justify-self:start;border:0;cursor:pointer;background:var(--primary);color:var(--white);font-family:inherit;font-size:1rem;font-weight:700;line-height:1.5}
 .form output{font-size: var(--text-small);color:var(--primary-dark)}
 .form output:empty{display:none}
 .side{display:grid;gap:20px}
