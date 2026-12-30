@@ -28,7 +28,7 @@ test.describe('page smoke checks', () => {
 });
 
 test('mobile navigation opens, scrolls and closes with Escape', async ({ page }) => {
-  await page.setViewportSize({ width: 390, height: 360 });
+  await page.setViewportSize({ width: 390, height: 240 });
   await page.goto('/', { waitUntil: 'domcontentloaded' });
 
   const toggle = page.locator('#mobileToggle');
