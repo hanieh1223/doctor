@@ -194,6 +194,17 @@ test('FAQ accordion responds to reduced-motion preference changes', async ({ pag
   await expect(item).not.toHaveAttribute('open', '', { timeout: 2000 });
 });
 
+test('about timeline responds to reduced-motion preference changes', async ({ page }) => {
+  await page.goto('/about.html', { waitUntil: 'domcontentloaded' });
+
+  const line = page.locator('#tl .tl-line i');
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await expect(line).toHaveAttribute('style', /scaleY\(1\)/);
+
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await expect(line).not.toHaveAttribute('style', /scaleY\(1\)/);
+});
+
 test('FAQ accordion opens and closes', async ({ page }) => {
   await page.goto('/faq.html', { waitUntil: 'domcontentloaded' });
 
