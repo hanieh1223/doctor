@@ -109,6 +109,17 @@ for (const page of pages) {
     }
   }
 
+  const pageModule = {
+    'index.html': 'js/pages/home.js',
+    'about.html': 'js/pages/info.js',
+    'contact.html': 'js/pages/info.js',
+    'faq.html': 'js/pages/faq.js',
+    'gallery.html': 'js/pages/gallery.js'
+  }[page];
+  if (pageModule && html.indexOf(pageModule) < html.indexOf('js/core/site.js')) {
+    errors.push(`${page}: page module must load after the shared site runtime`);
+  }
+
   if ((html.match(/<main\b/gi) || []).length !== 1) {
     errors.push(`${page}: expected exactly one main landmark`);
   }
