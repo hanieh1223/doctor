@@ -1115,7 +1115,7 @@ body .section .section-header{margin-bottom:20px!important}
 html,body{overflow-x:clip}
 .rv-on{transition:opacity .9s ease,translate .9s ease!important}
 /* ===== HERO ===== */
-#home { background: #f8fbff; }
+#home { background: var(--hero-surface-bright); }
 #home .hx {
   position: relative;
   direction: rtl;
@@ -1123,7 +1123,7 @@ html,body{overflow-x:clip}
   height: 100dvh;
   min-height: 600px;
   overflow: hidden;
-  background: linear-gradient(90deg, #b9ddfb 0%, #d2e8fc 30%, #eaf4fd 65%, var(--white) 100%);
+  background: linear-gradient(90deg, var(--hero-blue-soft) 0%, var(--hero-blue-mid) 30%, var(--hero-blue-pale) 65%, var(--white) 100%);
 }
 #home .hx-bg {
   position: absolute;
@@ -1262,7 +1262,7 @@ html[dir="ltr"] #home .hx h1 strong { font-size: 4.2vw; }
     position: static;
     grid-template-columns: 1fr auto;
     padding: 12px 16px;
-    background: #f8fbff;
+    background: var(--hero-surface-bright);
   }
   #siteBar.hd nav {
     grid-row: 2;
