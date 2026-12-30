@@ -291,7 +291,7 @@ const headers = pages.map(page => {
   const match = html.match(/<header\b[\s\S]*?<\/header>/i);
   return match ? match[0]
     .replace(/\saria-current=["']page["']/g, '')
-    .replace('href="#home"', 'href="index.html#home"') : '';
+    .replaceAll('href="#home"', 'href="index.html#home"') : '';
 });
 if (headers.some(header => !header) || headers.some(header => header !== headers[0])) {
   errors.push('Shared header markup differs between pages beyond the active navigation state');
