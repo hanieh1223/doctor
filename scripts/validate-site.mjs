@@ -96,6 +96,19 @@ for (const page of pages) {
     errors.push(`${page}: homepage-only bundle must not load on other pages`);
   }
 
+  if (/id=["']siteBar["']/.test(html)) {
+    if (!/class=["'][^"']*\\bhd-drop-trigger\\b[^"']*["']/.test(html) ||
+        !/aria-haspopup=["']true["']/.test(html) ||
+        !/aria-expanded=["']false["']/.test(html) ||
+        !/aria-controls=["']bookingSubmenu["']/.test(html) ||
+        !/id=["']bookingSubmenu["']/.test(html)) {
+      errors.push(`${page}: booking submenu must use a semantic, labelled button and controlled panel`);
+    }
+    if (/<a[^>]*tabindex=["']0["'][^>]*aria-haspopup/.test(html)) {
+      errors.push(`${page}: non-semantic focusable booking anchor remains`);
+    }
+  }
+
   if ((html.match(/<main\b/gi) || []).length !== 1) {
     errors.push(`${page}: expected exactly one main landmark`);
   }
