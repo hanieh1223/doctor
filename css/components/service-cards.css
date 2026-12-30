@@ -160,29 +160,24 @@
     transition:none!important
   }
 }
-/* Long descriptions fit without clipping. */ .services-grid .mc {
+/* Homepage service-card dimensions and content. */
+.services-grid .mc {
   height: 390px;
+}
+.services-grid .mc .mc-head {
+  top: 14px !important;
+  inset-inline: 12px !important;
+  width: auto !important;
+  text-align: center;
 }
 .services-grid .mc .mc-syn {
   -webkit-line-clamp: 12;
-  line-height: 1.9;
-}
-/* Homepage card sizing and content refinements. */ .services-grid .mc .mc-head {
-  top:14px!important;
-  inset-inline:12px!important;
-  width:auto!important;
-  text-align:center
-}
-.services-grid .mc {
-  height:390px
-}
-.services-grid .mc:is(:hover,:focus-within,.open) .mc-frame {
-  height:190px!important
-}
-.services-grid .mc:is(:hover,:focus-within,.open) .mc-syn {
-  top:232px!important
-}
-.services-grid .mc .mc-syn {
   font-size: var(--font-size-12p5px);
-  line-height:1.7
+  line-height: 1.7;
+}
+.services-grid .mc:is(:hover, :focus-within, .open) .mc-frame {
+  height: 190px !important;
+}
+.services-grid .mc:is(:hover, :focus-within, .open) .mc-syn {
+  top: 232px !important;
 }
