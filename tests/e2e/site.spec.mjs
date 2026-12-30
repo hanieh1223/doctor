@@ -28,7 +28,7 @@ test.describe('page smoke checks', () => {
 });
 
 test('mobile navigation opens, scrolls and closes with Escape', async ({ page }) => {
-  await page.setViewportSize({ width: 390, height: 300 });
+  await page.setViewportSize({ width: 390, height: 360 });
   await page.goto('/', { waitUntil: 'domcontentloaded' });
 
   const toggle = page.locator('#mobileToggle');
@@ -38,6 +38,10 @@ test('mobile navigation opens, scrolls and closes with Escape', async ({ page })
   await expect(toggle).toHaveAttribute('aria-expanded', 'true');
   await expect(navigation).toBeVisible();
 
+  const dropdownTrigger = navigation.locator('.hd-drop-trigger');
+  await dropdownTrigger.click();
+  await expect(dropdownTrigger).toHaveAttribute('aria-expanded', 'true');
+
   const metrics = await navigation.evaluate(element => ({
     overflowY: getComputedStyle(element).overflowY,
     scrollHeight: element.scrollHeight,
@@ -46,6 +50,11 @@ test('mobile navigation opens, scrolls and closes with Escape', async ({ page })
 
   expect(metrics.overflowY).toBe('auto');
   expect(metrics.scrollHeight).toBeGreaterThan(metrics.clientHeight);
+
+  await page.keyboard.press('Escape');
+  await expect(dropdownTrigger).toHaveAttribute('aria-expanded', 'false');
+  await expect(dropdownTrigger).toBeFocused();
+  await expect(navigation).toBeVisible();
 
   await page.keyboard.press('Escape');
   await expect(toggle).toHaveAttribute('aria-expanded', 'false');
