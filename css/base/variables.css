@@ -49,6 +49,45 @@
   --text-2xl: 1.5rem;
   --text-3xl: 1.875rem;
 
+  /* Extended palette for page-specific surfaces and overlays */
+  --hero-surface: #d3dffa;
+  --hero-surface-soft: #dfe8fb;
+  --hero-surface-light: #eef4ff;
+  --blue-50: #eaf1ff;
+  --blue-100: #dbeafe;
+  --blue-200: #bfdbfe;
+  --blue-300: #9dbbff;
+  --blue-400: #a8c2ff;
+  --blue-500: #7aa7ff;
+  --blue-600: #1a5cf5;
+  --blue-700: #4a86ff;
+  --slate-50: #f8fafc;
+  --slate-100: #f1f5f9;
+  --slate-200: #eef2f7;
+  --slate-500: #94a3b8;
+  --slate-600: #56627e;
+  --slate-700: #46526f;
+  --navy-deep: #101b3d;
+  --navy-950: #0b1f4d;
+  --navy-900: #0b2455;
+  --navy-850: #06295c;
+  --green-soft: #dcfce7;
+  --purple-soft: #ede9fe;
+  --yellow-soft: #fef9c3;
+  --white-12: rgba(255, 255, 255, 0.12);
+  --white-13: rgba(255, 255, 255, 0.13);
+  --white-21: rgba(255, 255, 255, 0.13);
+  --white-50: rgba(255, 255, 255, 0.5);
+  --white-60: rgba(255, 255, 255, 0.6);
+  --white-67: rgba(255, 255, 255, 0.67);
+  --white-80: rgba(255, 255, 255, 0.8);
+  --white-92: rgba(255, 255, 255, 0.92);
+  --white-92-strong: rgba(255, 255, 255, 0.92);
+  --white-94: rgba(255, 255, 255, 0.92);
+  --white-13: rgba(255, 255, 255, 0.13);
+  --overlay-deep: rgba(10, 24, 70, 0.85);
+  --black: #000000;
+
   /* Shape, elevation and motion */
   --radius-sm: 5px;
   --radius: 8px;
