@@ -28,3 +28,12 @@
 /* longer service descriptions */
 .services-grid .mc{height:420px}
 .services-grid .mc .mc-syn{-webkit-line-clamp:12;line-height:1.9}
+
+/* Homepage card sizing and content refinements. */
+.services-grid .mc .mc-head {top:14px!important;inset-inline:12px!important;width:auto!important;text-align:center}
+.services-grid .mc:is(:hover,:focus-within,.open) .mc-head {top:198px!important}
+.services-grid .mc {height:390px}
+.services-grid .mc:is(:hover,:focus-within,.open) .mc-frame {height:190px!important}
+.services-grid .mc:is(:hover,:focus-within,.open) .mc-head {top:198px!important}
+.services-grid .mc:is(:hover,:focus-within,.open) .mc-syn {top:232px!important}
+.services-grid .mc .mc-syn {font-size:12.5px;line-height:1.7}
