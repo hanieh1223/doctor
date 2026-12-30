@@ -38,7 +38,7 @@
 
 /* کادر سفید بزرگ‌تر در درباره ما */
 
-html body .fq-hero+.pg-wrap .tl-body{width:calc(100% - 32px);max-width:1360px;padding:28px 24px 36px;box-shadow:0 24px 50px -30px var(--navy-40)}
+
 /* فلش نوبت‌دهی */
 #siteBar.hd nav .hd-drop>a::after{content:"";display:inline-block;position:static;width:6px;height:6px;margin-inline-start:8px;margin-top:-4px;background:none;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);opacity:1}
 /* تصویر بزرگ‌تر کارت‌های خدمات هنگام هاور */
