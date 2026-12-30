@@ -62,6 +62,18 @@ test('mobile navigation opens, scrolls and closes with Escape', async ({ page })
   await expect(navigation).toBeHidden();
 });
 
+test('sticky header updates when scrolling', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto('/', { waitUntil: 'domcontentloaded' });
+
+  const header = page.locator('#siteBar');
+  await page.evaluate(() => window.scrollTo(0, 300));
+  await expect(header).toHaveClass(/stuck/);
+
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await expect(header).not.toHaveClass(/stuck/);
+});
+
 test('booking submenu supports keyboard dismissal', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto('/', { waitUntil: 'domcontentloaded' });
