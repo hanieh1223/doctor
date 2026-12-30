@@ -51,7 +51,7 @@
   'use strict';
 
   if (!('IntersectionObserver' in window) ||
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) {
     return;
   }
 
@@ -63,8 +63,9 @@
   if (!elements.length) return;
 
   var observer = new window.IntersectionObserver(function (entries) {
-    entries.forEach(function (entry, index) {
-      if (!entry.isIntersecting) return;
+    entries.filter(function (entry) {
+      return entry.isIntersecting;
+    }).forEach(function (entry, index) {
 
       var element = entry.target;
       observer.unobserve(element);
