@@ -1,4 +1,4 @@
-/* Global typography: all pages inherit the same font and type scale. */
+/* Global typography foundation. Components may opt into the shared display font token. */
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 90px;
@@ -18,17 +18,15 @@ html[dir="ltr"] body {
   font-family: var(--font-latin);
 }
 
-h1, h2, h3, h4, h5, h6 {
-  font-family: var(--font-display);
-  color: var(--text-strong);
-  line-height: 1.7;
-}
-
+/* Headings inherit the global body font unless a component explicitly uses --font-display. */
+h1, h2, h3, h4, h5, h6,
 p, li, label, input, select, textarea, button {
   font-family: inherit;
 }
 
-img, svg { max-width: 100%; }
+@media (max-width: 1150px) {
+  html { scroll-padding-top: 130px; }
+}
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
