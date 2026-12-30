@@ -249,7 +249,6 @@
     --ink: var(--navy-deep);
     --ink-muted: var(--slate-700);
     --ink-subtle: var(--slate-600);
-    --accent-gold: var(--accent-gold);
     --border-light: var(--border);
     --ease: cubic-bezier(0.22, 1, 0.36, 1);
   }
