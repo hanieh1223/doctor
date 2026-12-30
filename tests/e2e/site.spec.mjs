@@ -27,6 +27,47 @@ test.describe('page smoke checks', () => {
   }
 });
 
+test('all pages fit mobile and tablet widths without horizontal overflow', async ({ page }) => {
+  for (const width of [390, 768]) {
+    await page.setViewportSize({ width, height: 844 });
+
+    for (const path of pages) {
+      await page.goto('/' + path, { waitUntil: 'domcontentloaded' });
+
+      const dimensions = await page.evaluate(() => {
+        const offenders = Array.from(document.querySelectorAll('body *'))
+          .map(element => {
+            const rect = element.getBoundingClientRect();
+            return {
+              tag: element.tagName.toLowerCase(),
+              id: element.id,
+              className: typeof element.className === 'string' ? element.className : '',
+              left: Math.round(rect.left),
+              right: Math.round(rect.right),
+              width: Math.round(rect.width),
+              scrollWidth: element.scrollWidth,
+              clientWidth: element.clientWidth
+            };
+          })
+          .filter(element => element.width > 0 && (element.left < -1 || element.right > window.innerWidth + 1))
+          .sort((a, b) => b.right - a.right)
+          .slice(0, 12);
+
+        return {
+          viewport: document.documentElement.clientWidth,
+          content: document.documentElement.scrollWidth,
+          offenders
+        };
+      });
+
+      expect(
+        dimensions.content,
+        `${path} overflows horizontally at ${width}px: ${dimensions.content}px content in ${dimensions.viewport}px viewport. Offenders: ${JSON.stringify(dimensions.offenders)}`
+      ).toBeLessThanOrEqual(dimensions.viewport + 1);
+    }
+  }
+});
+
 test('mobile navigation opens, scrolls and closes with Escape', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 240 });
   await page.goto('/', { waitUntil: 'domcontentloaded' });
