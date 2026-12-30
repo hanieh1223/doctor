@@ -27,6 +27,26 @@ test.describe('page smoke checks', () => {
   }
 });
 
+test('all pages fit mobile and tablet widths without horizontal overflow', async ({ page }) => {
+  for (const width of [390, 768]) {
+    await page.setViewportSize({ width, height: 844 });
+
+    for (const path of pages) {
+      await page.goto('/' + path, { waitUntil: 'domcontentloaded' });
+
+      const dimensions = await page.evaluate(() => ({
+        viewport: document.documentElement.clientWidth,
+        content: document.documentElement.scrollWidth
+      }));
+
+      expect(
+        dimensions.content,
+        `${path} overflows horizontally at ${width}px: ${dimensions.content}px content in ${dimensions.viewport}px viewport`
+      ).toBeLessThanOrEqual(dimensions.viewport + 1);
+    }
+  }
+});
+
 test('mobile navigation opens, scrolls and closes with Escape', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 240 });
   await page.goto('/', { waitUntil: 'domcontentloaded' });
