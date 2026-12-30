@@ -1,44 +1,137 @@
-(function(){
-  var T = window.CLINIC_INFO_TRANSLATIONS;
-  if (!T) return;;
-  var html=document.documentElement;
-  function L(){return T[html.lang]||T.fa}
-  var badge=document.getElementById('ctState');
-  function hours(){
-    if(!badge)return;
-    var p={};new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Tehran',weekday:'short',hour:'2-digit',hourCycle:'h23'}).formatToParts(new Date()).forEach(function(x){p[x.type]=x.value});
-    var open=['Sat','Sun','Mon','Tue','Wed'].indexOf(p.weekday)>-1&&+p.hour>=9&&+p.hour<19;
-    badge.hidden=false;badge.classList.toggle('open',open);badge.textContent=L()[open?'open':'closed'];
-  }
-  function paint(){
-    document.querySelectorAll('[data-t]').forEach(function(e){var v=L()[e.dataset.t];if(v)e.textContent=v});
-    hours();
-  }
-  document.addEventListener('clinic:languagechange',paint);
-  paint();
-  if(badge)window.setInterval(hours,60000);
-  
-  document.querySelectorAll('img[data-fallback]').forEach(function(m){
-    function swap(){m.onerror=null;m.src=m.dataset.fallback}
-    m.onerror=swap;if(m.complete&&!m.naturalWidth&&m.loading!=='lazy')swap();
-  });
-  
-  document.querySelectorAll('[data-copy]').forEach(function(b){b.onclick=function(){
-    if(!navigator.clipboard)return;
-    navigator.clipboard.writeText(b.dataset.copy).then(function(){var s=b.querySelector('span');s.textContent=L().copied;setTimeout(function(){s.textContent=L().copy},1500)});
-  }});
-  
-  var tl=document.getElementById('tl');
-  if(tl){
-    var fill=tl.querySelector('.tl-line i'),items=tl.querySelectorAll('.tl-item'),still=matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var draw=function(){
-      var r=tl.getBoundingClientRect(),y=innerHeight*.6,p=still?1:Math.max(0,Math.min(1,(y-r.top)/r.height));
-      if(innerHeight+scrollY>=document.documentElement.scrollHeight-2)p=1;
-      fill.style.transform='scaleY('+p+')';
-      items.forEach(function(el){var d=el.querySelector('.tl-dot').getBoundingClientRect();el.classList.toggle('on',d.top+9<=r.top+r.height*p)});
-    };
-    addEventListener('scroll',draw,{passive:true});addEventListener('resize',draw);addEventListener('load',draw);draw();
-  }
-  
+/* About and contact page interactions. */
+(function () {
+  'use strict';
 
-  })();
+  var translations = window.CLINIC_INFO_TRANSLATIONS;
+  if (!translations) {
+    console.error('Info-page translations were not loaded.');
+    return;
+  }
+
+  var root = document.documentElement;
+  var statusBadge = document.getElementById('ctState');
+  var timeline = document.getElementById('tl');
+
+  function getCopy() {
+    return translations[root.lang] || translations.fa;
+  }
+
+  function updateOpeningStatus() {
+    if (!statusBadge) return;
+
+    var parts = new Intl.DateTimeFormat('en-US', {
+      timeZone: 'Asia/Tehran',
+      weekday: 'short',
+      hour: '2-digit',
+      hourCycle: 'h23'
+    }).formatToParts(new Date());
+
+    var current = {};
+    parts.forEach(function (part) {
+      current[part.type] = part.value;
+    });
+
+    var isOpen = ['Sat', 'Sun', 'Mon', 'Tue', 'Wed'].indexOf(current.weekday) !== -1 &&
+      Number(current.hour) >= 9 &&
+      Number(current.hour) < 19;
+
+    statusBadge.hidden = false;
+    statusBadge.classList.toggle('open', isOpen);
+    statusBadge.textContent = getCopy()[isOpen ? 'open' : 'closed'];
+  }
+
+  function paintTranslations() {
+    var copy = getCopy();
+
+    document.querySelectorAll('[data-t]').forEach(function (element) {
+      var value = copy[element.dataset.t];
+      if (value) element.textContent = value;
+    });
+
+    updateOpeningStatus();
+  }
+
+  document.addEventListener('clinic:languagechange', paintTranslations);
+  paintTranslations();
+
+  if (statusBadge) {
+    window.setInterval(updateOpeningStatus, 60000);
+  }
+
+  document.querySelectorAll('img[data-fallback]').forEach(function (image) {
+    function useFallback() {
+      image.onerror = null;
+      image.src = image.dataset.fallback;
+    }
+
+    image.addEventListener('error', useFallback, { once: true });
+    if (image.complete && !image.naturalWidth && image.loading !== 'lazy') {
+      useFallback();
+    }
+  });
+
+  document.querySelectorAll('[data-copy]').forEach(function (button) {
+    button.addEventListener('click', async function () {
+      if (!navigator.clipboard || !navigator.clipboard.writeText) return;
+
+      try {
+        await navigator.clipboard.writeText(button.dataset.copy);
+        var label = button.querySelector('span');
+        if (!label) return;
+
+        label.textContent = getCopy().copied;
+        window.setTimeout(function () {
+          label.textContent = getCopy().copy;
+        }, 1500);
+      } catch (error) {
+        // Clipboard access may be unavailable outside a secure browser context.
+      }
+    });
+  });
+
+  if (timeline) {
+    var lineFill = timeline.querySelector('.tl-line i');
+    var timelineItems = Array.prototype.slice.call(timeline.querySelectorAll('.tl-item'));
+    var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (lineFill) {
+      function drawTimeline() {
+        var rect = timeline.getBoundingClientRect();
+        var viewportPoint = window.innerHeight * 0.6;
+        var progress = reduceMotion
+          ? 1
+          : Math.max(0, Math.min(1, (viewportPoint - rect.top) / rect.height));
+
+        if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) {
+          progress = 1;
+        }
+
+        lineFill.style.transform = 'scaleY(' + progress + ')';
+
+        timelineItems.forEach(function (item) {
+          var dot = item.querySelector('.tl-dot');
+          if (!dot) return;
+
+          var dotTop = dot.getBoundingClientRect().top;
+          item.classList.toggle('on', dotTop + 9 <= rect.top + rect.height * progress);
+        });
+      }
+
+      var framePending = false;
+      function scheduleTimelineUpdate() {
+        if (framePending) return;
+        framePending = true;
+
+        window.requestAnimationFrame(function () {
+          framePending = false;
+          drawTimeline();
+        });
+      }
+
+      window.addEventListener('scroll', scheduleTimelineUpdate, { passive: true });
+      window.addEventListener('resize', scheduleTimelineUpdate);
+      window.addEventListener('load', scheduleTimelineUpdate);
+      drawTimeline();
+    }
+  }
+})();
