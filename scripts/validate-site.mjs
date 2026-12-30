@@ -75,6 +75,15 @@ for (const page of pages) {
     }
   }
 
+  const homeStyles = html.includes('css/pages/home-layout.css');
+  const sharedStyles = html.includes('css/shared.css');
+  if (page === 'index.html' && (!homeStyles || sharedStyles)) {
+    errors.push('index.html: homepage must load its dedicated layout stylesheet');
+  }
+  if (page !== 'index.html' && (!sharedStyles || homeStyles)) {
+    errors.push(`${page}: internal page must load only the shared structural stylesheet`);
+  }
+
   const translationDataIndex = html.indexOf('js/data/translations.js');
   const translationRuntimeIndex = html.indexOf('js/core/site.js');
   if (translationRuntimeIndex >= 0 &&
