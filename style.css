@@ -1,18 +1,3 @@
-:root {
-  --primary: #2266FE;
-  --primary-dark: #1D55E8;
-  --primary-light: #4B82FF;
-  --accent: #4B82FF;
-  --bg: #F7F9FC;
-  --bg-soft: #E8ECF3;
-  --text: #111B3A;
-  --text-muted: #687386;
-  --white: #ffffff;
-  --shadow: 0 10px 40px -10px rgba(30, 64, 175, 0.15);
-  --radius: 16px;
-  --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
 * {
   margin: 0;
   padding: 0;
