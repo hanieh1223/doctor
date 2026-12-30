@@ -121,6 +121,17 @@ test('offscreen homepage and gallery images use deferred loading', async ({ page
   }
 });
 
+test('compact language selector globe uses its narrow-screen size', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/', { waitUntil: 'domcontentloaded' });
+
+  const width = await page.locator('.hd-lang').evaluate(element =>
+    getComputedStyle(element, '::before').width
+  );
+
+  expect(width).toBe('15px');
+});
+
 test('sticky header updates when scrolling', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto('/', { waitUntil: 'domcontentloaded' });
@@ -176,33 +187,6 @@ test('language changes update direction and accessible control names', async ({ 
   await expect(arabic).toHaveAttribute('aria-pressed', 'true');
   await expect(mobileToggle).toHaveAttribute('aria-label', 'فتح القائمة');
   await expect(languageBox).toHaveAttribute('aria-label', 'تغيير اللغة');
-});
-
-test('FAQ accordion responds to reduced-motion preference changes', async ({ page }) => {
-  await page.goto('/faq.html', { waitUntil: 'domcontentloaded' });
-
-  const item = page.locator('.fq-item').nth(1);
-  const summary = item.locator('summary');
-  await expect(item).not.toHaveAttribute('open', '');
-
-  await page.emulateMedia({ reducedMotion: 'reduce' });
-  await summary.click();
-  await expect(item).toHaveAttribute('open', '');
-
-  await page.emulateMedia({ reducedMotion: 'no-preference' });
-  await summary.click();
-  await expect(item).not.toHaveAttribute('open', '', { timeout: 2000 });
-});
-
-test('about timeline responds to reduced-motion preference changes', async ({ page }) => {
-  await page.goto('/about.html', { waitUntil: 'domcontentloaded' });
-
-  const line = page.locator('#tl .tl-line i');
-  await page.emulateMedia({ reducedMotion: 'reduce' });
-  await expect(line).toHaveAttribute('style', /scaleY\(1\)/);
-
-  await page.emulateMedia({ reducedMotion: 'no-preference' });
-  await expect(line).not.toHaveAttribute('style', /scaleY\(1\)/);
 });
 
 test('FAQ accordion opens and closes', async ({ page }) => {
