@@ -201,6 +201,12 @@ for (const page of pages) {
     }
   }
 
+  if (html.includes('fonts.googleapis.com/css2') &&
+      (!html.includes('rel="preconnect" href="https://fonts.googleapis.com"') ||
+       !html.includes('href="https://fonts.gstatic.com" crossorigin'))) {
+    errors.push(`${page}: Google Fonts origins should be preconnected before the font stylesheet`);
+  }
+
   const ids = [...html.matchAll(/\bid=["']([^"']+)["']/gi)].map(match => match[1]);
   const seen = new Set();
   for (const id of ids) {
