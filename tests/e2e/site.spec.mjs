@@ -103,6 +103,24 @@ test('mobile navigation opens, scrolls and closes with Escape', async ({ page })
   await expect(navigation).toBeHidden();
 });
 
+test('offscreen homepage and gallery images use deferred loading', async ({ page }) => {
+  await page.goto('/', { waitUntil: 'domcontentloaded' });
+
+  const aboutImage = page.locator('img[src="./image/about.png"]');
+  await expect(aboutImage).toHaveAttribute('loading', 'lazy');
+  await expect(aboutImage).toHaveAttribute('decoding', 'async');
+
+  await page.goto('/gallery.html', { waitUntil: 'domcontentloaded' });
+  const galleryImages = page.locator('#gStage img');
+  await expect(galleryImages).toHaveCount(10);
+  await expect(galleryImages.nth(0)).not.toHaveAttribute('loading', 'lazy');
+  await expect(galleryImages.nth(0)).toHaveAttribute('decoding', 'async');
+  for (let index = 1; index < 10; index += 1) {
+    await expect(galleryImages.nth(index)).toHaveAttribute('loading', 'lazy');
+    await expect(galleryImages.nth(index)).toHaveAttribute('decoding', 'async');
+  }
+});
+
 test('sticky header updates when scrolling', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto('/', { waitUntil: 'domcontentloaded' });
