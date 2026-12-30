@@ -274,7 +274,7 @@ const headerStyles = read('css/components/header.css');
 if (/overflow\s*:\s*visible\s*!important/i.test(headerStyles)) {
   errors.push('Header CSS must not override mobile navigation scrolling with overflow:visible!important');
 }
-if (!/max-height\s*:\s*calc\\(100vh\s*-\s*100px\\)/i.test(headerStyles) ||
+if (!/max-height\s*:\s*calc\(100vh\s*-\s*100px\)/i.test(headerStyles) ||
     !/overflow-y\s*:\s*auto/i.test(headerStyles)) {
   errors.push('Mobile navigation must retain a bounded, vertically scrollable panel');
 }
