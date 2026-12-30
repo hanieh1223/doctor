@@ -1,4 +1,4 @@
-  .mc{position:relative;width:min(320px,100%);height:340px;margin:0 auto;border-radius:22px;overflow:hidden;background:#fff;box-shadow:0 28px 60px -24px rgba(15,23,42,.45);color:#fff;text-align:start}
+  .mc{position:relative;width:min(320px,100%);height:340px;margin:0 auto;border-radius:22px;overflow:hidden;background:var(--white);box-shadow:0 28px 60px -24px rgba(15,23,42,.45);color:var(--white);text-align:start}
   .mc *{box-sizing:border-box}
   .mc>*{position:absolute;transition:all 1.3s cubic-bezier(.22,.8,.2,1)}
   .mc-frame{inset:0 0 auto;height:100%;overflow:hidden;background:var(--navy)}
@@ -6,14 +6,14 @@
   .mc-frame img.on{opacity:1}
   .mc-frame:after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(8,15,30,.75),transparent 40%,transparent 55%,rgba(8,15,30,.85));transition:opacity .9s}
   .mc-ctl{position:absolute;bottom:10px;left:0;right:0;z-index:1;display:flex;justify-content:center;gap:8px;opacity:0;visibility:hidden;transition:.3s}
-  .mc-ctl button{width:30px;height:30px;border:0;border-radius:99px;background:rgba(15,23,42,.6);color:#fff;cursor:pointer;font-size:18px}
+  .mc-ctl button{width:30px;height:30px;border:0;border-radius:99px;background:rgba(15,23,42,.6);color:var(--white);cursor:pointer;font-size:18px}
   .mc-head{top:22px;inset-inline-start:22px;width:calc(100% - 44px)}
   .mc h3{margin:0;font-size:19px;line-height:1.6;color:inherit}
   .mc small{font-size:12px;opacity:.75}
   .mc-syn{top:204px;inset-inline:19px;margin:0;font-size:13px;line-height:1.7;color:var(--text);opacity:0;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
   .mc-stats{bottom:22px;inset-inline:22px;display:flex;justify-content:space-between;margin:0}
   .mc-stats b{display:block;font-size:16px}
-  .mc-btn{top:280px;inset-inline-end:20px;width:116px;height:36px;display:grid;place-items:center;border-radius:99px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.4);color:#fff;font-size:13px;text-decoration:none}
+  .mc-btn{top:280px;inset-inline-end:20px;width:116px;height:36px;display:grid;place-items:center;border-radius:99px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.4);color:var(--white);font-size:13px;text-decoration:none}
   .mc:is(:hover,:focus-within,.open){color:var(--navy)}
   .mc:is(:hover,:focus-within,.open) .mc-frame{top:7px;left:7px;right:7px;height:130px;border-radius:15px}
   .mc:is(:hover,:focus-within,.open) .mc-frame:after{opacity:0}
