@@ -69,7 +69,7 @@
 
     window.addEventListener('resize', function () {
       if (window.innerWidth > 1024) closeMenu(false);
-      updateStickyState();
+      scheduleStickyUpdate();
     });
 
     document.addEventListener('keydown', function (event) {
@@ -142,7 +142,18 @@
     header.classList.toggle('stuck', window.innerWidth > 1024 && window.scrollY > 140);
   }
 
-  window.addEventListener('scroll', updateStickyState, { passive: true });
+  var stickyFrame = 0;
+
+  function scheduleStickyUpdate() {
+    if (stickyFrame) return;
+
+    stickyFrame = window.requestAnimationFrame(function () {
+      stickyFrame = 0;
+      updateStickyState();
+    });
+  }
+
+  window.addEventListener('scroll', scheduleStickyUpdate, { passive: true });
   updateStickyState();
   setLanguageMenu(false);
 })();

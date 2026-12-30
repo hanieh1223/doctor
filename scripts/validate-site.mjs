@@ -295,6 +295,11 @@ for (const page of pages) {
   }
 }
 
+const headerInteractionsRuntime = read('js/components/header-interactions.js');
+if (!headerInteractionsRuntime.includes('requestAnimationFrame')) {
+  errors.push('Sticky header scroll updates should be frame-scheduled');
+}
+
 const galleryRuntime = read('js/pages/gallery.js');
 if (!galleryRuntime.includes('document.hidden') ||
     !galleryRuntime.includes('visibilitychange') ||
