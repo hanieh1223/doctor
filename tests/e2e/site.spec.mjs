@@ -110,6 +110,14 @@ test('offscreen homepage and gallery images use deferred loading', async ({ page
   await expect(aboutImage).toHaveAttribute('loading', 'lazy');
   await expect(aboutImage).toHaveAttribute('decoding', 'async');
 
+  await page.goto('/about.html', { waitUntil: 'domcontentloaded' });
+  const timelineImages = page.locator('#tl .tl-card img');
+  await expect(timelineImages).toHaveCount(3);
+  for (let index = 0; index < 3; index += 1) {
+    await expect(timelineImages.nth(index)).toHaveAttribute('loading', 'lazy');
+    await expect(timelineImages.nth(index)).toHaveAttribute('decoding', 'async');
+  }
+
   await page.goto('/gallery.html', { waitUntil: 'domcontentloaded' });
   const galleryImages = page.locator('#gStage img');
   await expect(galleryImages).toHaveCount(10);
