@@ -1,0 +1,147 @@
+#!/usr/bin/env node
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
+import { dirname, join, normalize, resolve, sep } from 'node:path';
+import { spawnSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+
+const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+const pages = [
+  'index.html',
+  'about.html',
+  'contact.html',
+  'doctor1.html',
+  'doctor2.html',
+  'doctor3.html',
+  'doctor4.html',
+  'faq.html',
+  'gallery.html'
+];
+
+const errors = [];
+const warnings = [];
+const checked = { pages: 0, localReferences: 0, stylesheets: 0, scripts: 0 };
+
+function read(relativePath) {
+  const absolutePath = resolve(root, relativePath);
+  if (!absolutePath.startsWith(root + sep) && absolutePath !== root) {
+    errors.push(`Path escapes project root: ${relativePath}`);
+    return '';
+  }
+  try {
+    return readFileSync(absolutePath, 'utf8');
+  } catch {
+    errors.push(`Missing or unreadable file: ${relativePath}`);
+    return '';
+  }
+}
+
+function isExternal(reference) {
+  return /^(?:[a-z][a-z0-9+.-]*:|\/\/|#)/i.test(reference.trim());
+}
+
+function resolveLocal(reference, fromFile) {
+  const clean = decodeURIComponent(reference.trim().split(/[?#]/, 1)[0]);
+  if (!clean || isExternal(clean)) return null;
+  const normalized = clean.startsWith('/')
+    ? clean.slice(1)
+    : join(dirname(fromFile), clean);
+  return normalize(normalized).replaceAll('\\', '/');
+}
+
+function checkReference(reference, fromFile, kind) {
+  const target = resolveLocal(reference, fromFile);
+  if (target === null) return;
+  checked.localReferences += 1;
+  if (!existsSync(resolve(root, target))) {
+    errors.push(`Broken ${kind} reference in ${fromFile}: ${reference}`);
+  }
+}
+
+for (const page of pages) {
+  const html = read(page);
+  if (!html) continue;
+  checked.pages += 1;
+
+  if (!/<title\b[^>]*>\s*[^<]+/i.test(html)) errors.push(`${page}: missing or empty title`);
+  if (!/<meta\s+name=["']description["']\s+content=["'][^"']+["']/i.test(html)) {
+    errors.push(`${page}: missing meta description`);
+  }
+  if ((html.match(/<main\b/gi) || []).length !== 1) {
+    errors.push(`${page}: expected exactly one main landmark`);
+  }
+
+  const ids = [...html.matchAll(/\bid=["']([^"']+)["']/gi)].map(match => match[1]);
+  const seen = new Set();
+  for (const id of ids) {
+    if (seen.has(id)) errors.push(`${page}: duplicate id "${id}"`);
+    seen.add(id);
+  }
+
+  for (const match of html.matchAll(/\b(?:src|href)=["']([^"']+)["']/gi)) {
+    checkReference(match[1], page, 'HTML');
+  }
+  for (const match of html.matchAll(/\bsrcset=["']([^"']+)["']/gi)) {
+    for (const candidate of match[1].split(',')) {
+      const url = candidate.trim().split(/\s+/, 1)[0];
+      checkReference(url, page, 'srcset');
+    }
+  }
+}
+
+const cssFiles = [];
+const jsFiles = [];
+function walk(directory) {
+  for (const entry of readdirSync(resolve(root, directory), { withFileTypes: true })) {
+    const relative = join(directory, entry.name).replaceAll('\\', '/');
+    if (entry.isDirectory()) walk(relative);
+    else if (entry.isFile() && relative.endsWith('.css')) cssFiles.push(relative);
+    else if (entry.isFile() && relative.endsWith('.js')) jsFiles.push(relative);
+  }
+}
+walk('css');
+walk('js');
+
+const definitions = new Set();
+const references = new Set();
+for (const cssFile of cssFiles) {
+  const css = read(cssFile);
+  checked.stylesheets += 1;
+  for (const match of css.matchAll(/--([\w-]+)\s*:/g)) definitions.add(match[1]);
+  for (const match of css.matchAll(/var\(\s*--([\w-]+)/g)) references.add(match[1]);
+  for (const match of css.matchAll(/url\(\s*["']?([^"')]+)["']?\s*\)/gi)) {
+    checkReference(match[1], cssFile, 'CSS asset');
+  }
+  const withoutComments = css.replace(/\/\*[\s\S]*?\*\//g, '');
+  if ((withoutComments.match(/\{/g) || []).length !== (withoutComments.match(/\}/g) || []).length) {
+    errors.push(`${cssFile}: unbalanced CSS braces`);
+  }
+}
+
+for (const jsFile of jsFiles) {
+  const source = read(jsFile);
+  checked.scripts += 1;
+  for (const match of source.matchAll(/setProperty\(\s*["']--([\w-]+)/g)) definitions.add(match[1]);
+  const result = spawnSync(process.execPath, ['--check', resolve(root, jsFile)], { encoding: 'utf8' });
+  if (result.status !== 0) {
+    errors.push(`${jsFile}: JavaScript syntax check failed\n${result.stderr || result.stdout}`);
+  }
+}
+
+for (const page of pages) {
+  const html = read(page);
+  for (const match of html.matchAll(/--([\w-]+)\s*:/g)) definitions.add(match[1]);
+  for (const match of html.matchAll(/var\(\s*--([\w-]+)/g)) references.add(match[1]);
+}
+for (const token of references) {
+  if (!definitions.has(token)) errors.push(`Undefined CSS custom property: --${token}`);
+}
+
+if (errors.length) {
+  console.error('Site validation failed:');
+  errors.forEach(error => console.error(`- ${error}`));
+} else {
+  console.log('Site validation passed.');
+}
+console.log(`Checked: ${checked.pages} pages, ${checked.stylesheets} stylesheets, ${checked.scripts} scripts, ${checked.localReferences} local references.`);
+if (warnings.length) warnings.forEach(warning => console.warn(`Warning: ${warning}`));
+process.exitCode = errors.length ? 1 : 0;
