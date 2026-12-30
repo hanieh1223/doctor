@@ -1050,7 +1050,8 @@ body[dir="ltr"] .hero-hand-icon {
   }
 
   
-  @media (max-width: 1180px) 
+  @media (max-width: 1180px) {
+  }
 
   
   @media (max-width: 900px) {
@@ -1073,7 +1074,8 @@ body[dir="ltr"] .hero-hand-icon {
   }
 
   
-  @media (min-width: 901px) 
+  @media (min-width: 901px) {
+  }
 
 @media(min-width:901px){#home .sh-info{padding-top:0}}
 @media(max-width:900px){#home .sh-tools a,#home .sh-tools .lang-btn{width:42px;height:42px}#home .sh-tools{justify-content:center}}
@@ -1162,18 +1164,8 @@ html,body{overflow-x:clip}
   color: var(--slate-600);
 }
 /* ===== HEADER ===== */
-#siteBar.hd 
-#siteBar.hd a 
-#siteBar.hd .hd-logo 
-#siteBar.hd .hd-logo img 
-#siteBar.hd .hd-logo > span > span 
-#siteBar.hd nav,
-#siteBar.hd .hd-lang 
-#siteBar.hd nav 
-#siteBar.hd nav a:hover 
-#siteBar.hd .hd-lang 
-#siteBar.hd .lang-btn 
-#siteBar.hd .lang-btn.active 
+
+
 /* English reads left to right */
 html[dir="ltr"] #home .hx-body p { direction: ltr; }
 html[dir="ltr"] #home .hx h1 span,
@@ -1195,8 +1187,8 @@ html[dir="ltr"] #home .hx h1 strong { font-size: 4.2vw; }
   #siteBar.hd .hd-lang { grid-row: 1; grid-column: 2; }
 }
 @media (max-width: 1024px) {
-  #siteBar.hd 
-  #siteBar.hd nav 
+  
+  
   #home .hx { height: auto; min-height: 0; }
   #home .hx-bg {
     position: static;
@@ -1217,47 +1209,36 @@ html[dir="ltr"] #home .hx h1 strong { font-size: 4.2vw; }
 }
 
 /* ===== MENU & LANGUAGE PILLS ===== */
-#siteBar.hd nav 
-#siteBar.hd nav a 
-#siteBar.hd .lang-btn 
-#siteBar.hd nav a:hover,
-#siteBar.hd nav a[aria-current],
-#siteBar.hd .lang-btn:hover,
-#siteBar.hd .lang-btn.active 
-#siteBar.hd nav a:focus-visible,
-#siteBar.hd .lang-btn:focus-visible 
+
+
 @media (max-width: 1024px) {
-  #siteBar.hd nav 
-  #siteBar.hd nav a 
+  
+  
 }
 
 /* logo title on one line */
-#siteBar.hd .hd-logo > span 
+
 @media (max-width: 420px) {
-  #siteBar.hd 
-  #siteBar.hd .hd-logo 
-  #siteBar.hd .hd-logo img 
-  #siteBar.hd .lang-btn 
+  
+  
+  
+  
 }
 
 /* ===== collapsible language switcher ===== */
-#siteBar.hd .hd-lang 
-#siteBar.hd .lang-btn 
+
+
 /* the selected language always stays first; the others open to its right */
-#siteBar.hd .lang-btn.active 
-#siteBar.hd .hd-lang:not(.open) .lang-btn:not(.active) 
+
+
 @media (prefers-reduced-motion: reduce) {
-  #siteBar.hd .lang-btn 
+  
 }
 
 /* ===== polish ===== */
 /* globe next to the language */
-#siteBar.hd .hd-lang 
-#siteBar.hd .hd-lang::before 
-#siteBar.hd .hd-lang.open .lang-btn:not(.active) 
-#siteBar.hd .hd-lang.open .lang-btn:not(.active) ~ .lang-btn:not(.active) 
-#siteBar.hd .hd-logo img 
-#siteBar.hd .hd-logo:hover img 
+
+
 /* only the menu follows the scroll; the logo and language button stay at the top (desktop) */
 @media (min-width: 1025px) {
   #siteBar.hd nav {
@@ -1269,10 +1250,10 @@ html[dir="ltr"] #home .hx h1 strong { font-size: 4.2vw; }
   }
 }
 @media (min-width: 1201px) {
-  #siteBar.hd .hd-lang 
+  
 }
 @media (min-width: 1025px) and (max-width: 1200px) {
-  #siteBar.hd nav 
+  
 }
 /* hero text fades up on load */
 #home .hx h1 span,
@@ -1282,46 +1263,37 @@ html[dir="ltr"] #home .hx h1 strong { font-size: 4.2vw; }
 #home .hx p { animation-delay: 0.24s; }
 @keyframes hx-up { from { opacity: 0; translate: 0 24px; } }
 @media (max-width: 420px) {
-  #siteBar.hd .hd-lang::before 
+  
 }
 @media (prefers-reduced-motion: reduce) {
-  #siteBar.hd,
-  #home .hx h1 span,
-  #home .hx h1 strong,
-  #home .hx p 
+  
 }
-#siteBar.hd .hd-lang::before 
+
 
 /* no border on mouse click or tap; keyboard users still see the focus ring */
-#siteBar.hd .lang-btn 
-#siteBar.hd .lang-btn:focus:not(:focus-visible) 
+
 
 /* ===== compact language switcher: globe, code, arrow ===== */
-#siteBar.hd .hd-lang 
-#siteBar.hd .hd-lang::before 
-#siteBar.hd .lang-btn 
-#siteBar.hd .lang-btn.active 
-#siteBar.hd .hd-lang:not(.open) .lang-btn.active 
-#siteBar.hd .lang-arrow 
-#siteBar.hd .hd-lang.open .lang-arrow 
+
+
 @media (max-width: 420px) {
-  #siteBar.hd .hd-lang 
-  #siteBar.hd .hd-lang::before 
-  #siteBar.hd .lang-btn 
-  #siteBar.hd .hd-lang:not(.open) .lang-btn.active 
-  #siteBar.hd .lang-arrow 
+  
+  
+  
+  
+  
 }
 
 /* a little more room around the arrow while the list is open */
-#siteBar.hd .lang-arrow 
-#siteBar.hd .hd-lang.open .lang-arrow 
+
+
 @media (max-width: 420px) {
-  #siteBar.hd .hd-lang.open .lang-arrow 
+  
 }
 
 /* lighter text and arrow in the language box */
-#siteBar.hd .hd-lang .lang-btn 
-#siteBar.hd .hd-lang .lang-arrow 
+
+
 /* ===== محو شدن پایین هیرو ===== */
 #home .hx::after {
   content: "";
@@ -1354,8 +1326,7 @@ html[dir="ltr"] #home .hx h1 strong { font-size: 4.2vw; }
 }
 
 /* منو بعد از اسکرول سفید می‌شه (کلاس stuck رو script.js اضافه می‌کنه) */
-#siteBar.hd.stuck nav 
-#siteBar.hd nav 
+
 
 /* about image position */
 #about .about-image{margin-top:64px}
@@ -1373,7 +1344,7 @@ html[dir="ltr"] #home .hx h1 strong { font-size: 4.2vw; }
 #about .about-content p{line-height:2.4;margin-bottom:26px}
 
 /* ===== هدر در صفحه‌های داخلی ===== */
-#siteBar.hd a[aria-current="page"] 
+
 @media (max-width: 1024px) {
   html body main.pg,
   html body main#gallery.section { padding-top: 24px !important; }
