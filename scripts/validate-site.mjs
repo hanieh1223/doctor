@@ -272,7 +272,7 @@ for (const token of references) {
 
 const headerStyles = read('css/components/header.css');
 const compactHeaderStyles = headerStyles.slice(headerStyles.lastIndexOf('@media (max-width: 420px)'));
-if (!/\\.hd-lang::before\s*\{[^}]*width:\s*15px/.test(compactHeaderStyles)) {
+if (!/\.hd-lang::before\s*\{[^}]*width:\s*15px/.test(compactHeaderStyles)) {
   errors.push('Narrow-screen language globe must retain its compact 15px width');
 }
 if (/overflow\s*:\s*visible\s*!important/i.test(headerStyles)) {
