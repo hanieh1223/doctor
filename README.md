@@ -53,3 +53,13 @@ The CSS and JavaScript files have been moved into their first-level responsibili
 ## Validation
 
 Syntax checks for the migrated JavaScript files and static checks of stylesheet/script references should be run after each structural change. Browser checks at desktop and mobile widths are still required before treating the migration as visually verified.
+
+## Static validation
+
+This is a dependency-free static site. With Node.js installed, run the checks from the repository root:
+
+```bash
+npm run check
+```
+
+The validator checks the nine HTML pages, required page metadata and main landmarks, duplicate IDs, local HTML/CSS asset references, CSS custom-property references, CSS brace balance, and JavaScript syntax. It does not replace browser-based visual, responsive, accessibility, or interaction testing.
