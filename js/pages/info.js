@@ -92,7 +92,10 @@
   if (timeline) {
     var lineFill = timeline.querySelector('.tl-line i');
     var timelineItems = Array.prototype.slice.call(timeline.querySelectorAll('.tl-item'));
-    var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var motionQuery = typeof window.matchMedia === 'function'
+      ? window.matchMedia('(prefers-reduced-motion: reduce)')
+      : null;
+    var reduceMotion = Boolean(motionQuery && motionQuery.matches);
 
     if (lineFill) {
       function drawTimeline() {
@@ -126,6 +129,19 @@
           framePending = false;
           drawTimeline();
         });
+      }
+
+      if (motionQuery) {
+        var handleMotionChange = function (event) {
+          reduceMotion = event.matches;
+          scheduleTimelineUpdate();
+        };
+
+        if (typeof motionQuery.addEventListener === 'function') {
+          motionQuery.addEventListener('change', handleMotionChange);
+        } else if (typeof motionQuery.addListener === 'function') {
+          motionQuery.addListener(handleMotionChange);
+        }
       }
 
       window.addEventListener('scroll', scheduleTimelineUpdate, { passive: true });
