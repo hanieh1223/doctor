@@ -109,6 +109,33 @@ for (const page of pages) {
     }
   }
 
+  const pageModule = {
+    'index.html': 'js/pages/home.js',
+    'about.html': 'js/pages/info.js',
+    'contact.html': 'js/pages/info.js',
+    'faq.html': 'js/pages/faq.js',
+    'gallery.html': 'js/pages/gallery.js'
+  }[page];
+  if (pageModule && html.indexOf(pageModule) < html.indexOf('js/core/site.js')) {
+    errors.push(`${page}: page module must load after the shared site runtime`);
+  }
+
+  if (page === 'about.html' || page === 'contact.html') {
+    const infoDataIndex = html.indexOf('js/data/info-translations.js');
+    const infoModuleIndex = html.indexOf('js/pages/info.js');
+    if (infoDataIndex < 0 || infoModuleIndex < 0 || infoDataIndex > infoModuleIndex) {
+      errors.push(`${page}: info translation data must load before the info page module`);
+    }
+  }
+
+  if (page === 'faq.html') {
+    const faqDataIndex = html.indexOf('js/data/faq-translations.js');
+    const faqModuleIndex = html.indexOf('js/pages/faq.js');
+    if (faqDataIndex < 0 || faqModuleIndex < 0 || faqDataIndex > faqModuleIndex) {
+      errors.push('faq.html: FAQ translation data must load before its page module');
+    }
+  }
+
   if ((html.match(/<main\b/gi) || []).length !== 1) {
     errors.push(`${page}: expected exactly one main landmark`);
   }
@@ -184,11 +211,18 @@ for (const token of references) {
 
 const sharedRuntime = read('js/core/site.js');
 const faqRuntime = read('js/pages/faq.js');
+const infoRuntime = read('js/pages/info.js');
 if (!sharedRuntime.includes('clinic:languagechange')) {
   errors.push('Shared translation runtime does not publish language changes');
 }
 if (!faqRuntime.includes('clinic:languagechange')) {
   errors.push('FAQ page does not subscribe to the shared language state');
+}
+if (!infoRuntime.includes('clinic:languagechange')) {
+  errors.push('Info pages do not subscribe to the shared language state');
+}
+if (/ctForm|ctStatus|ENDPOINT/.test(infoRuntime)) {
+  errors.push('Info page runtime contains unreachable contact form integration code');
 }
 
 if (errors.length) {
