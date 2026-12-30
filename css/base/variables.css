@@ -1,19 +1,64 @@
-/* Shared design tokens — loaded before page and component styles. */
+/* Design system: single source of truth for shared visual values. */
 :root {
+  /* Brand */
   --primary: #2266FE;
   --primary-dark: #1D55E8;
   --primary-strong: #174bc4;
   --primary-light: #4B82FF;
-  --accent: #4B82FF;
+  --accent: var(--primary-light);
+  --accent-gold: #c9a45c;
   --navy: #111B3A;
+
+  /* Text and surfaces */
   --text: #687386;
   --text-muted: #687386;
+  --text-strong: #111B3A;
   --white: #FFFFFF;
   --background: #F7F9FC;
   --bg: #F7F9FC;
+  --surface: #FFFFFF;
   --bg-soft: #E8ECF3;
   --border: #E8ECF3;
-  --shadow: 0 10px 40px -10px rgba(30, 64, 175, 0.15);
+  --border-strong: #cbd9f5;
+
+  /* Semantic states */
+  --success: #166534;
+  --success-bg: #dcfce7;
+  --focus: #c9a45c;
+
+  /* Spacing scale (1 unit = 4px) */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+
+  /* Typography */
+  --font-body: "Vazirmatn", "Inter", sans-serif;
+  --font-display: "Gulzar", var(--font-body);
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.25rem;
+  --text-2xl: 1.5rem;
+  --text-3xl: 1.875rem;
+
+  /* Shape, elevation and motion */
+  --radius-sm: 5px;
   --radius: 8px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 20px;
+  --radius-pill: 999px;
+  --shadow-sm: 0 4px 15px rgba(0, 0, 0, 0.04);
+  --shadow: 0 10px 40px -10px rgba(30, 64, 175, 0.15);
+  --shadow-lg: 0 18px 40px -22px rgba(15, 23, 42, 0.35);
   --transition: all 0.28s cubic-bezier(0.2, 0.65, 0.25, 1);
+  --transition-fast: 180ms ease;
 }
