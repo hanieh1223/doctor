@@ -1,5 +1,5 @@
-/* Shared button foundation. Component/page selectors retain their own sizing and layout. */
-:where(.btn,.btn-pill,.mc-btn,.fq-btn,.g-btn,.doc-btn,.about-more,.hx-cta,.form button[type="submit"],.face.back a) {
+/* Single source of truth for shared interactive button behavior and default variants. */
+:where(.btn,.btn-pill,.mc-btn,.fq-btn,.g-btn,.doc-btn,.about-more,.hx-cta,.form button[type="submit"],.cf button,.copy,.face.back a) {
   font-family: inherit;
   line-height: 1.4;
   text-decoration: none;
@@ -7,39 +7,49 @@
   transition: var(--transition);
 }
 
-:where(.btn,.btn-pill,.mc-btn,.fq-btn,.g-btn,.doc-btn,.about-more,.hx-cta,.form button[type="submit"],.face.back a):focus-visible {
+:where(.btn,.btn-pill,.mc-btn,.fq-btn,.g-btn,.doc-btn,.about-more,.hx-cta,.form button[type="submit"],.cf button,.copy,.face.back a):focus-visible {
   outline: 3px solid var(--focus);
   outline-offset: 3px;
 }
 
-:where(.btn,.btn-pill,.mc-btn,.fq-btn,.g-btn,.doc-btn,.about-more,.hx-cta,.form button[type="submit"],.face.back a):disabled,
-:where(.btn,.btn-pill,.mc-btn,.fq-btn,.g-btn,.doc-btn,.about-more,.hx-cta,.form button[type="submit"],.face.back a)[aria-disabled="true"] {
+:where(.btn,.btn-pill,.mc-btn,.fq-btn,.g-btn,.doc-btn,.about-more,.hx-cta,.form button[type="submit"],.cf button,.copy,.face.back a):disabled,
+:where(.btn,.btn-pill,.mc-btn,.fq-btn,.g-btn,.doc-btn,.about-more,.hx-cta,.form button[type="submit"],.cf button,.copy,.face.back a)[aria-disabled="true"] {
   cursor: not-allowed;
   opacity: 0.62;
   transform: none;
   box-shadow: none;
 }
 
-/* Shared semantic variants for new markup; legacy classes remain supported. */
-:is(.btn,.btn-pill,.mc-btn,.fq-btn,.g-btn,.doc-btn,.about-more,.hx-cta,.form button[type="submit"],.face.back a).btn--primary { background: var(--primary-strong) !important; color: var(--white) !important; border-color: var(--primary-strong) !important; }
-:is(.btn,.btn-pill,.mc-btn,.fq-btn,.g-btn,.doc-btn,.about-more,.hx-cta,.form button[type="submit"],.face.back a).btn--primary:hover { background: var(--primary-dark) !important; border-color: var(--primary-dark) !important; }
-:is(.btn,.btn-pill,.mc-btn,.fq-btn,.g-btn,.doc-btn,.about-more,.hx-cta,.form button[type="submit"],.face.back a).btn--outline { background: transparent !important; color: var(--primary-strong) !important; border: 1px solid currentColor !important; }
-:is(.btn,.btn-pill,.mc-btn,.fq-btn,.g-btn,.doc-btn,.about-more,.hx-cta,.form button[type="submit"],.face.back a).btn--outline:hover { background: var(--primary-strong) !important; color: var(--white) !important; }
-:is(.btn,.btn-pill,.mc-btn,.fq-btn,.g-btn,.doc-btn,.about-more,.hx-cta,.form button[type="submit"],.face.back a).btn--white { background: var(--white) !important; color: var(--primary-strong) !important; }
-.btn--sm { padding: 0.45rem 0.85rem; font-size: var(--text-sm); }
-.btn--lg { padding: 0.85rem 1.5rem; font-size: var(--text-lg); }
-
-@media (prefers-reduced-motion: reduce) {
-  :where(.btn,.btn-pill,.mc-btn,.fq-btn,.g-btn,.doc-btn,.about-more,.hx-cta,.form button[type="submit"],.face.back a) {
-    transition: none;
-  }
-}
-/* Legacy button color defaults moved here from theme.css: one owner for button styling. */
-:is(.btn, .btn-pill, #about .about-more, .mc-btn, .cf button, .form button[type="submit"], .g-btn, .fq-btn, .doc-btn) {
+/* Legacy primary appearance is intentionally retained in one shared rule. */
+:is(.btn,.btn-pill,#about .about-more,.mc-btn,.cf button,.form button[type="submit"],.g-btn,.fq-btn,.doc-btn) {
   background: var(--primary-strong) !important;
   color: var(--white) !important;
   border-color: var(--primary-strong) !important;
 }
-:is(.btn, .btn-pill, #about .about-more, .mc-btn, .cf button, .form button[type="submit"], .g-btn, .fq-btn, .doc-btn):hover {
+:is(.btn,.btn-pill,#about .about-more,.mc-btn,.cf button,.form button[type="submit"],.g-btn,.fq-btn,.doc-btn):hover {
   background: var(--primary-dark) !important;
+  border-color: var(--primary-dark) !important;
+}
+
+/* Semantic variants for new markup; legacy classes remain supported. */
+:is(.btn,.btn-pill,.mc-btn,.fq-btn,.g-btn,.doc-btn,.about-more,.hx-cta,.form button[type="submit"],.cf button,.face.back a).btn--outline {
+  background: transparent !important;
+  color: var(--primary-strong) !important;
+  border: 1px solid currentColor !important;
+}
+:is(.btn,.btn-pill,.mc-btn,.fq-btn,.g-btn,.doc-btn,.about-more,.hx-cta,.form button[type="submit"],.cf button,.face.back a).btn--outline:hover {
+  background: var(--primary-strong) !important;
+  color: var(--white) !important;
+}
+:is(.btn,.btn-pill,.mc-btn,.fq-btn,.g-btn,.doc-btn,.about-more,.hx-cta,.form button[type="submit"],.cf button,.face.back a).btn--white {
+  background: var(--white) !important;
+  color: var(--primary-strong) !important;
+}
+.btn--sm { padding: 0.45rem 0.85rem; font-size: var(--text-sm); }
+.btn--lg { padding: 0.85rem 1.5rem; font-size: var(--text-lg); }
+
+@media (prefers-reduced-motion: reduce) {
+  :where(.btn,.btn-pill,.mc-btn,.fq-btn,.g-btn,.doc-btn,.about-more,.hx-cta,.form button[type="submit"],.cf button,.copy,.face.back a) {
+    transition: none;
+  }
 }
