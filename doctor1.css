@@ -1,8 +1,0 @@
-/* استایل اختصاصی صفحه دکتر 1 */
-.doc-page{display:grid;grid-template-columns:320px 1fr;gap:32px;max-width:1100px;margin:40px auto 0;padding:0 20px;align-items:start}
-.doc-photo{width:100%;border:1px solid var(--border);border-radius:22px;background:var(--background)}
-.doc-info section{padding:0 0 20px;margin-bottom:20px;border-bottom:1px solid var(--border)}
-.doc-info h2{color:var(--navy);font-size:20px;margin:0 0 8px}
-.doc-info p,.doc-info li{color:var(--text);line-height:2.2}
-.doc-btn{display:inline-block;padding:12px 28px;border-radius:99px;text-decoration:none;font-weight:700}
-@media(max-width:800px){.doc-page{grid-template-columns:1fr}.doc-photo{max-width:320px;margin:auto}}
