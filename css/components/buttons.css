@@ -34,3 +34,12 @@
     transition: none;
   }
 }
+/* Legacy button color defaults moved here from theme.css: one owner for button styling. */
+:is(.btn, .btn-pill, #about .about-more, .mc-btn, .cf button, .form button[type="submit"], .g-btn, .fq-btn, .doc-btn) {
+  background: var(--primary-strong) !important;
+  color: var(--white) !important;
+  border-color: var(--primary-strong) !important;
+}
+:is(.btn, .btn-pill, #about .about-more, .mc-btn, .cf button, .form button[type="submit"], .g-btn, .fq-btn, .doc-btn):hover {
+  background: var(--primary-dark) !important;
+}

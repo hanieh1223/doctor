@@ -22,7 +22,7 @@
   max-width: none;
   margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  font-size: var(--font-size-fluid-1p6r-3vw-2p2r);
   font-weight: 400;
   line-height: 1.5;
 }
@@ -31,7 +31,7 @@
   max-width: none;
   margin: 4px 0 10px;
   color: var(--white);
-  font-size: 1.05rem;
+  font-size: var(--text-body-lg);
   line-height: 1.6;
 }
 .fq-sq {

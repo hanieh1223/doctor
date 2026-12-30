@@ -39,7 +39,8 @@
   --space-16: 4rem;
 
   /* Typography */
-  --font-body: "Vazirmatn", "Inter", sans-serif;
+  --font-body: "Vazirmatn", system-ui, sans-serif;
+  --font-latin: "Inter", system-ui, sans-serif;
   --font-display: "Gulzar", var(--font-body);
   --text-xs: 0.75rem;
   --text-sm: 0.875rem;
@@ -48,6 +49,25 @@
   --text-xl: 1.25rem;
   --text-2xl: 1.5rem;
   --text-3xl: 1.875rem;
+  --text-2xs: 0.8rem;
+  --text-caption: 0.85rem;
+  --text-small: 0.9rem;
+  --text-body-sm: 0.95rem;
+  --text-body-lg: 1.05rem;
+  --text-heading-sm: 1.1rem;
+  --text-heading-md: 1.2rem;
+  --text-heading-lg: 1.3rem;
+  --text-display-sm: 1.6rem;
+  --text-display-md: 1.8rem;
+  --text-display-lg: 2.2rem;
+
+  /* Shared layout dimensions */
+  --content-width: 1200px;
+  --content-width-wide: 1300px;
+  --control-height: 44px;
+  --icon-size-sm: 18px;
+  --icon-size: 24px;
+  --icon-size-lg: 28px;
 
   /* Extended palette for page-specific surfaces and overlays */
   --hero-surface: #d3dffa;
@@ -116,4 +136,68 @@
   --shadow-lg: 0 18px 40px -22px rgba(15, 23, 42, 0.35);
   --transition: all 0.28s cubic-bezier(0.2, 0.65, 0.25, 1);
   --transition-fast: 180ms ease;
+
+  /* Additional shared translucent brand and surface colors. */
+  --white-45: rgba(255, 255, 255, 0.45);
+  --white-55: rgba(255, 255, 255, 0.55);
+  --white-16: rgba(255, 255, 255, 0.16);
+  --white-08: rgba(255, 255, 255, 0.08);
+  --shadow-blue-soft: rgba(30, 80, 170, 0.25);
+  --primary-dark-08: rgba(23, 75, 196, 0.08);
+  --shadow-blue-strong: rgba(23, 75, 196, 0.6);
+  --shadow-navy: rgba(15, 40, 100, 0.35);
+  --shadow-ink: rgba(15, 23, 42, 0.35);
+  --shadow-brand: rgba(30, 64, 175, 0.15);
+
+  /* Component-level type and color tokens; page rules reference these values. */
+  --font-size-p82r: .82rem;
+  --font-size-fluid-14px-1p2vw-26px: clamp(14px, 1.2vw, 26px);
+  --font-size-fluid-14px-1p02vw-22px: clamp(14px, 1.02vw, 22px);
+  --font-size-12px: 12px;
+  --font-size-13px: 13px;
+  --font-size-14px: 14px;
+  --font-size-fluid-15px-1p2vw-23px: clamp(15px,1.2vw,23px);
+  --font-size-10px: 10px;
+  --font-size-fluid-1p6r-3vw-2p2r: clamp(1.6rem, 3vw, 2.2rem);
+  --font-size-19px: 19px;
+  --font-size-12p5px: 12.5px;
+  --color-rgba-15-23-42-p45: rgba(15, 23, 42, .45);
+  --color-rgba-8-15-30-p75: rgba(8, 15, 30, .75);
+  --color-rgba-8-15-30-p85: rgba(8, 15, 30, .85);
+  --color-rgba-15-23-42-p6: rgba(15, 23, 42, .6);
+  --color-rgba-255-255-255-p16: rgba(255, 255, 255, .16);
+  --color-rgba-255-255-255-p4: rgba(255, 255, 255, .4);
+
+  /* Page-level responsive type and color tokens. */
+  --font-size-20px: 20px;
+  --color-rgba-15-23-42-0p4: rgba(15, 23, 42, 0.4);
+  --color-rgba-6-20-70-p6: rgba(6, 20, 70, .6);
+  --color-rgba-10-24-70-p85: rgba(10, 24, 70, .85);
+  --font-size-fluid-1p7r-2p8vw-3p6r: clamp(1.7rem,2.8vw,3.6rem);
+  --font-size-fluid-1r-1p32vw-1p6r: clamp(1rem,1.32vw,1.6rem);
+  --font-size-fluid-p85r-1p08vw-1p3r: clamp(.85rem,1.08vw,1.3rem);
+  --font-size-fluid-p9r-1p15vw-1p35r: clamp(.9rem,1.15vw,1.35rem);
+  --font-size-fluid-p85r-1p05vw-1p25r: clamp(.85rem,1.05vw,1.25rem);
+  --font-size-fluid-1p2r-1p9vw-2p4r: clamp(1.2rem,1.9vw,2.4rem);
+  --font-size-fluid-p75r-p95vw-1p1r: clamp(.75rem,.95vw,1.1rem);
+  --font-size-18px: 18px;
+
+  /* Remaining shared page type and shadow tokens. */
+  --font-size-fluid-1p6r-4vw-2p6r: clamp(1.6rem,4vw,2.6rem);
+  --font-size-fluid-1p75r-3p5vw-2p4r: clamp(1.75rem, 3.5vw, 2.4rem);
+  --font-size-2r: 2rem;
+  --font-size-1p35r: 1.35rem;
+  --font-size-0p92em: 0.92em;
+  --font-size-2p9em: 2.9em;
+  --font-size-fluid-23px-6p4vw-34px: clamp(23px, 6.4vw, 34px);
+  --font-size-2p35vw: 2.35vw;
+  --font-size-6p15vw: 6.15vw;
+  --font-size-1p68vw: 1.68vw;
+  --font-size-4p2vw: 4.2vw;
+  --font-size-fluid-19px-4vw-34px: clamp(19px, 4vw, 34px);
+  --font-size-fluid-36px-9vw-72px: clamp(36px, 9vw, 72px);
+  --font-size-fluid-15px-2p4vw-19px: clamp(15px, 2.4vw, 19px);
+  --color-rgba-15-23-42-p35: rgba(15, 23, 42, .35);
+  --color-rgba-255-255-255-0: rgba(255, 255, 255, 0);
+  --color-rgba-255-255-255-0p25: rgba(255, 255, 255, 0.25);
 }

@@ -28,7 +28,7 @@
 .ft .ft-nav h4 {
   margin: 0;
   color: var(--white);
-  font-size: 1.2rem;
+  font-size: var(--text-heading-md);
 }
 .ft-nav h4::after {
   content: "";
@@ -53,7 +53,7 @@
 .ft .ft-nav a {
   color: var(--white-80);
   text-decoration: none;
-  font-size: .95rem;
+  font-size: var(--text-body-sm);
 }
 .ft .ft-nav a:hover { color: var(--primary-light); }
 .ft-loc {
@@ -77,7 +77,7 @@
   padding-top: 14px;
   border-top: 1px solid var(--white-12);
   text-align: center;
-  font-size: .82rem;
+  font-size: var(--font-size-p82r);
   color: var(--white-67);
 }
 #srv-hand, #srv-shoulder, #srv-sport, #doctors { scroll-margin-top: 130px; }

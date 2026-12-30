@@ -1,17 +1,33 @@
-/* Global document typography and direction-aware font stack. */
+/* Global typography foundation. Components may opt into the shared display font token. */
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 90px;
 }
 
 body {
-  font-family: 'Vazirmatn', 'Inter', system-ui, sans-serif;
-  background: var(--bg);
-  color: var(--navy);
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  background: var(--background);
+  color: var(--text-strong);
   line-height: 1.7;
-  overflow-x: hidden;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
 }
 
-body[dir="ltr"] {
-  font-family: 'Inter', 'Vazirmatn', system-ui, sans-serif;
+html[dir="ltr"] body {
+  font-family: var(--font-latin);
 }
 
+/* Headings inherit the global body font unless a component explicitly uses --font-display. */
+h1, h2, h3, h4, h5, h6,
+p, li, label, input, select, textarea, button {
+  font-family: inherit;
+}
+
+@media (max-width: 1150px) {
+  html { scroll-padding-top: 130px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
