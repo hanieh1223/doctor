@@ -75,6 +75,13 @@ for (const page of pages) {
     }
   }
 
+  const translationDataIndex = html.indexOf('js/data/translations.js');
+  const translationRuntimeIndex = html.indexOf('js/core/site.js');
+  if (translationRuntimeIndex >= 0 &&
+      (translationDataIndex < 0 || translationDataIndex > translationRuntimeIndex)) {
+    errors.push(`${page}: translation data must load before the shared runtime`);
+  }
+
   if (page === 'faq.html' && !/js\/core\/site\.js/.test(html)) {
     errors.push('faq.html: shared translation runtime is missing');
   }
