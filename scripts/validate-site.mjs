@@ -75,6 +75,13 @@ for (const page of pages) {
     }
   }
 
+  if (page === 'faq.html' && !/js\/core\/site\.js/.test(html)) {
+    errors.push('faq.html: shared translation runtime is missing');
+  }
+  if (page === 'faq.html' && /js\/components\/header\.js/.test(html)) {
+    errors.push('faq.html: obsolete duplicate header translation module is still loaded');
+  }
+
   if (page === 'index.html' && !/js\/pages\/home\.js/.test(html)) {
     errors.push('index.html: homepage interaction bundle is missing');
   }
