@@ -70,6 +70,14 @@
 // آمار هیرو: نمایش عدد متناسب با زبان
 (function(){
   var root=document.documentElement,L={fa:'fa-IR',en:'en-US',ar:'ar-EG'};
-  function paint(){document.querySelectorAll('.hx-stats b[data-n]').forEach(function(b){b.textContent=(b.dataset.p||'')+Number(b.dataset.n).toLocaleString(L[root.lang]||'fa-IR')})}
-  new MutationObserver(paint).observe(root,{attributeFilter:['lang']});paint();
+  function paint() {
+    var locale = L[root.lang] || 'fa-IR';
+    document.querySelectorAll('.hx-stats b[data-n]').forEach(function (value) {
+      value.textContent = (value.dataset.p || '') +
+        Number(value.dataset.n).toLocaleString(locale);
+    });
+  }
+
+  document.addEventListener('clinic:languagechange', paint);
+  paint();
 })();
