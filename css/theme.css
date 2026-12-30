@@ -164,10 +164,6 @@ html[lang="ar"] .tp-num::before{content:counter(tp,arabic-indic)}
 @media(max-width:700px){.tp-list li:nth-child(1)::before{animation-name:tp-line1v}.tp-list li:nth-child(2)::before{animation-name:tp-line2v}.tp-list li:nth-child(3)::before{animation-name:tp-line3v}}
 @media(prefers-reduced-motion:reduce){.tp-list li .tp-num{animation:none;background-color:var(--primary-strong);color:#fff;border-color:var(--primary-strong);box-shadow:0 0 0 7px var(--primary-light)33}.tp-list li p,.tp-list li::before{animation:none!important}}
 
-/* بزرگ شدن ملایم نقشه فوتر با هاور */
-.ft-loc img{transition:transform .35s ease}
-.ft-loc:hover img,.ft-loc:focus-visible img{transform:scale(1.06)}
-@media(prefers-reduced-motion:reduce){.ft-loc img{transition:none}}
 @media(max-width:700px){.tp-list{width:auto;max-width:420px}.tp-list li{display:grid;grid-template-columns:44px 1fr;column-gap:16px;align-content:start}.tp-list .tp-num{grid-row:1 / span 2}.tp-list li p{max-width:none}}
 @media(max-width:700px){.tp-list li h3{line-height:1.6;padding-top:9px}}
 .services-grid .mc .mc-syn{font-size:12.5px;line-height:1.7}
