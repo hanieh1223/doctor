@@ -1,5 +1,5 @@
 /* Shared surface foundation. Keep component-specific radius, spacing and elevation local. */
-:where(.fq-item,.fq-side,.card,.face) {
+:where(.fq-item,.fq-side,.card,.face,.tl-card) {
   background: var(--white);
   border: 1px solid var(--border);
 }
