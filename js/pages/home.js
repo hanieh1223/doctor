@@ -7,9 +7,11 @@
     var images = Array.prototype.slice.call(card.querySelectorAll('img'));
     if (!images.length) return;
 
-    var activeIndex = Math.max(0, images.findIndex(function (image) {
+    var activeIndex = images.findIndex(function (image) {
       return image.classList.contains('on');
-    }));
+    });
+    if (activeIndex < 0) activeIndex = 0;
+    images[activeIndex].classList.add('on');
 
     images.forEach(function (image) {
       image.addEventListener('error', function () {
@@ -25,8 +27,8 @@
 
     card.querySelectorAll('[data-d]').forEach(function (button) {
       button.addEventListener('click', function () {
-        var direction = Number(button.dataset.d);
-        if (!Number.isFinite(direction) || direction === 0) return;
+        var direction = Number.parseInt(button.dataset.d, 10);
+        if (!Number.isInteger(direction) || direction === 0) return;
         images[activeIndex].classList.remove('on');
         activeIndex = (activeIndex + direction + images.length) % images.length;
         images[activeIndex].classList.add('on');
@@ -35,7 +37,8 @@
 
     card.addEventListener('pointerup', function (event) {
       if (event.pointerType !== 'mouse' && !event.target.closest('button,a')) {
-        card.classList.toggle('open');
+        if (card.classList.toggle('open')) card.focus();
+        else card.blur();
       }
     });
   });
@@ -43,7 +46,7 @@
 
 ;(function(){
   if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-  var els=document.querySelectorAll('.section .section-header,#about .about-image,#about .about-content>*,.services-grid>.mc,.hang-row>.hang,.cf>div,.cf-card,.footer>*');
+  var els=document.querySelectorAll('.section .section-header,#about .about-image,#about .about-content>*,.services-grid>.mc,.hang-row>.hang');
   var io=new IntersectionObserver(function(list){
     list.filter(function(x){return x.isIntersecting}).forEach(function(x,i){
       var el=x.target;io.unobserve(el);
@@ -60,8 +63,6 @@
   set('#about .about-image',[L]);
   set('.services-grid>.mc',[R,U,L]);
   set('.hang-row>.hang',[R,U,U,L]);
-  set('.cf>div',[R,L]);
-  set('.footer>*',[U]);
   els.forEach(function(el){el.classList.add('rv');io.observe(el)});
 })();
 ;
