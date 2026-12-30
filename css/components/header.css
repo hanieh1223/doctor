@@ -240,13 +240,6 @@
     translate: -50% 0;
   }
 }
-@media (max-width: 420px) {
-  #siteBar.hd .hd-lang::before {
-    width: 14px;
-    height: 14px;
-    margin: 0 4px 0 2px;
-  }
-}
 @media (prefers-reduced-motion: reduce) {
   #siteBar.hd, #home .hx h1 span, #home .hx h1 strong, #home .hx p {
     animation: none !important;
@@ -272,6 +265,14 @@
   height: 18px;
   margin: 0 8px 0 8px;
 }
+
+@media (max-width: 420px) {
+  #siteBar.hd .hd-lang::before {
+    width: 14px;
+    height: 14px;
+    margin: 0 4px 0 2px;
+  }
+}
 #siteBar.hd .lang-btn {
   width: 40px;
   height: 34px;
@@ -280,9 +281,6 @@
   font-size: var(--font-size-13px);
   font-weight: 700;
   text-transform: uppercase;
-}
-#siteBar.hd .lang-btn.active {
-  margin-left: 0;
 }
 #siteBar.hd .hd-lang:not(.open) .lang-btn.active {
   width: 26px;
@@ -435,10 +433,6 @@
   transform:rotate(45deg);
   opacity:1
 }
-/* لوگوی هدر */
-#siteBar.hd .hd-logo img {
-  object-fit:contain
-}
 @media(min-width:1025px) {
   #siteBar.hd .hd-logo>span {
     display:flex;
@@ -542,7 +536,7 @@
     flex-direction: column;
     align-items: stretch;
     justify-content: flex-start;
-    gap: 4px;
+    
     padding: 12px;
     white-space: normal;
     border-radius: 16px;
