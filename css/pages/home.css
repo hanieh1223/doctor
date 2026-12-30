@@ -285,9 +285,6 @@ html body .section.tp .section-header h2 {
 .tp-list li {
     flex-wrap:nowrap
   }
-.tp-list h3 {
-    line-height:44px
-  }
 }
 .tp-list li:nth-child(1) .tp-num {
   animation-name:tp-dot1
