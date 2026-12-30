@@ -1,11 +1,11 @@
 /* Shared visual overrides. Color values are sourced from css/base/variables.css. */
 :is(.btn,.btn-pill,#about .about-more,.mc-btn,.cf button,.form button[type=submit],.g-btn,.fq-btn,.doc-btn,.face.back a){background:var(--primary-strong)!important;color:var(--white)!important;border-color:var(--primary-strong)!important}
 :is(.btn,.btn-pill,#about .about-more,.mc-btn,.cf button,.form button[type=submit],.g-btn,.fq-btn,.doc-btn,.face.back a):hover{background:var(--primary-dark)!important}
-.fq-hero .btn-pill,.fq-hero .doc-btn{border:1px solid var(--white-92)!important}
+
 .face.back a{align-self:center;padding:3px 16px;font-size:.8rem;line-height:2;border-radius:99px;text-decoration:none}
-html body .fq-hero{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='168' height='97'%3E%3Cpath d='M0 48h28l28-48h56l28 48h28M28 48l28 49h56l28-49' fill='none' stroke='%23fff' stroke-opacity='.07'/%3E%3C/svg%3E"),linear-gradient(105deg,var(--primary-dark) 0%,var(--primary) 55%,var(--primary-light) 100%)}
-html body .fq-hero h1,html body .fq-hero p{color:var(--white)!important}
-html body main:has(>.fq-hero),html body main#gallery:has(>.fq-hero){padding:0 0 60px!important;margin:0!important;max-width:none!important}
+
+
+
 .services-grid .mc .mc-head{top:14px!important;inset-inline:12px!important;width:auto!important;text-align:center}
 .services-grid .mc:is(:hover,:focus-within,.open) .mc-head{top:198px!important}
 #siteBar.hd nav{overflow:visible!important}
@@ -21,23 +21,23 @@ html body main:has(>.fq-hero),html body main#gallery:has(>.fq-hero){padding:0 0 
 /* کادر سرتیترها */
 #about .section-label,#services .section-label,#doctors .section-label{background:var(--white)!important;color:var(--primary-strong)!important;border:1px solid var(--border)!important;border-radius:999px!important;padding:2px 14px!important;box-shadow:0 8px 20px -12px var(--navy-33)}
 /* اندازه یکسان هیرو در همه صفحه‌ها */
-html body .fq-hero{box-sizing:border-box;display:flex;flex-flow:row wrap;justify-content:center;align-content:center;align-items:center;gap:0 10px}
-html body .fq-hero h1,html body .fq-hero p{width:100%;max-width:none;margin:0}
-html body .fq-hero p{margin:6px 0 14px}
-@media(min-width:1025px){html body .fq-hero{min-height:calc(max(110px,6.5vw) + 230px);padding:max(110px,6.5vw) 20px 70px}}
-@media(min-width:1025px) and (max-width:1200px){html body .fq-hero{min-height:375px;padding-top:145px}}
-@media(max-width:1024px){html body .fq-hero{min-height:270px;padding:32px 20px 70px}}
+
+
+
+
+
+
 /* محتوای بالاتر */
-html body main#gallery>.fq-hero+.g-panel{margin-top:-60px;padding-top:20px;position:relative;z-index:1;width:calc(100% - 24px)}
-html body .fq-hero+.pg-wrap .tl-body{margin:-60px auto 0;max-width:1100px;position:relative;z-index:1;background:var(--white);border-radius:24px}
-html body .fq-hero+.pg-wrap .tl{padding-top:0}
+
+
+
 /* منو و زبان: سفید بدون حالت شیشه‌ای */
 #siteBar.hd nav,#siteBar.hd .hd-lang{background:var(--white)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;border:1px solid var(--border)!important;box-shadow:0 10px 30px -14px var(--navy-33)!important}
-html body .fq-hero h1{font-size:clamp(1.6rem,3vw,2.2rem);line-height:1.5}
-html body .fq-hero p{line-height:1.6;margin:4px 0 10px}
-html body .fq-hero .btn-pill{padding:7px 22px}
+
+
+
 /* کادر سفید بزرگ‌تر در درباره ما */
-html body .fq-hero+.pg-wrap:has(.tl-body){max-width:none}
+
 html body .fq-hero+.pg-wrap .tl-body{width:calc(100% - 32px);max-width:1360px;padding:28px 24px 36px;box-shadow:0 24px 50px -30px var(--navy-40)}
 /* فلش نوبت‌دهی */
 #siteBar.hd nav .hd-drop>a::after{content:"";display:inline-block;position:static;width:6px;height:6px;margin-inline-start:8px;margin-top:-4px;background:none;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);opacity:1}
@@ -48,10 +48,7 @@ html body .fq-hero+.pg-wrap .tl-body{width:calc(100% - 32px);max-width:1360px;pa
 .services-grid .mc:is(:hover,:focus-within,.open) .mc-syn{top:232px!important}
 /* لوگوی هدر */
 #siteBar.hd .hd-logo img{object-fit:contain}
-@media(min-width:1025px){
-body:has(.fq-hero) #siteBar.hd .hd-logo{background:none!important;box-shadow:none!important}
-body:has(.fq-hero) #siteBar.hd .hd-logo span{color:var(--white)!important;-webkit-text-fill-color:var(--white)}
-}
+
 /* هیرو صفحه اصلی */
 #home .hx h1{font-family:'Gulzar',serif;font-size:clamp(1.7rem,2.8vw,3.6rem);font-weight:400;line-height:2;color:var(--navy);margin:0;animation:hx-up .8s both}
 #home .hx .hx-sub{font-size:clamp(1rem,1.32vw,1.6rem);font-weight:700;line-height:1.9;color:var(--navy);margin:0;padding:0}
@@ -66,7 +63,7 @@ html[dir="ltr"] .hx-cta .chev{transform:scaleX(-1)}
 #home .hx .hx-body{top:13.5vw;right:6vw;width:42vw}
 #siteBar.hd .hd-logo>span{display:flex;flex-direction:row;gap:.3em;white-space:nowrap}
 #siteBar.hd .hd-logo>span>span{font-size:clamp(15px,1.2vw,23px)!important;font-weight:800!important}
-body:not(:has(.fq-hero)) #siteBar.hd .hd-logo span{color:var(--navy)!important}
+
 }
 @media(max-width:1024px){#home .hx .hx-body{align-items:center;text-align:center}}
 /* آمار در هیرو */
