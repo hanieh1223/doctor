@@ -288,17 +288,17 @@ if (/ctForm|ctStatus|ENDPOINT/.test(infoRuntime)) {
 
 const headers = pages.map(page => {
   const html = read(page);
-  const match = html.match(/<header\\b[\\s\\S]*?<\\/header>/i);
+  const match = html.match(/<header\b[\s\S]*?<\/header>/i);
   return match ? match[0]
-    .replace(/\\saria-current=["']page["']/g, '')
-    .replace('href="#home"', 'href="index.html#home') : '';
+    .replace(/\saria-current=["']page["']/g, '')
+    .replace('href="#home"', 'href="index.html#home"') : '';
 });
 if (headers.some(header => !header) || headers.some(header => header !== headers[0])) {
   errors.push('Shared header markup differs between pages beyond the active navigation state');
 }
 
 const footers = pages.map(page => {
-  const match = read(page).match(/<footer\\b[\\s\\S]*?<\\/footer>/i);
+  const match = read(page).match(/<footer\b[\s\S]*?<\/footer>/i);
   return match ? match[0] : '';
 });
 if (footers.some(footer => !footer) || footers.some(footer => footer !== footers[0])) {
