@@ -252,6 +252,9 @@ for (const cssFile of cssFiles) {
   for (const match of css.matchAll(/url\(\s*["']?([^"')]+)["']?\s*\)/gi)) {
     checkReference(match[1], cssFile, 'CSS asset');
   }
+  if (/font\s*:\s*(?:\d{3}\s+)?(?:\d*\.?\d+(?:px|rem|em|%)?)\s+inherit\b/i.test(css)) {
+    errors.push(`${cssFile}: invalid font shorthand ends with inherit; use separate font properties or a valid font-family`);
+  }
   if (/@media[^{]+\{\s*\}/.test(css.replace(/\/\*[\s\S]*?\*\//g, ''))) {
     errors.push(cssFile + ': empty media query block');
   }
