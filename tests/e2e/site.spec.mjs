@@ -1,0 +1,135 @@
+import { test, expect } from '@playwright/test';
+
+const pages = [
+  'index.html',
+  'about.html',
+  'contact.html',
+  'doctor1.html',
+  'doctor2.html',
+  'doctor3.html',
+  'doctor4.html',
+  'faq.html',
+  'gallery.html'
+];
+
+test.describe('page smoke checks', () => {
+  for (const path of pages) {
+    test(`${path} loads without runtime errors`, async ({ page }) => {
+      const pageErrors = [];
+      page.on('pageerror', error => pageErrors.push(error.message));
+
+      const response = await page.goto('/' + path, { waitUntil: 'domcontentloaded' });
+      expect(response && response.ok()).toBeTruthy();
+      await expect(page.locator('main h1')).toHaveCount(1);
+      await expect(page.locator('main h1')).toBeVisible();
+      expect(pageErrors).toEqual([]);
+    });
+  }
+});
+
+test('mobile navigation opens, scrolls and closes with Escape', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 240 });
+  await page.goto('/', { waitUntil: 'domcontentloaded' });
+
+  const toggle = page.locator('#mobileToggle');
+  const navigation = page.locator('#nav');
+
+  await toggle.click();
+  await expect(toggle).toHaveAttribute('aria-expanded', 'true');
+  await expect(navigation).toBeVisible();
+
+  const dropdownTrigger = navigation.locator('.hd-drop-trigger');
+  await dropdownTrigger.click();
+  await expect(dropdownTrigger).toHaveAttribute('aria-expanded', 'true');
+
+  const metrics = await navigation.evaluate(element => ({
+    overflowY: getComputedStyle(element).overflowY,
+    scrollHeight: element.scrollHeight,
+    clientHeight: element.clientHeight
+  }));
+
+  expect(metrics.overflowY).toBe('auto');
+  expect(metrics.scrollHeight).toBeGreaterThan(metrics.clientHeight);
+
+  await page.keyboard.press('Escape');
+  await expect(dropdownTrigger).toHaveAttribute('aria-expanded', 'false');
+  await expect(dropdownTrigger).toBeFocused();
+  await expect(navigation).toBeVisible();
+
+  await page.keyboard.press('Escape');
+  await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+  await expect(toggle).toBeFocused();
+  await expect(navigation).toBeHidden();
+});
+
+test('booking submenu supports keyboard dismissal', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto('/', { waitUntil: 'domcontentloaded' });
+
+  const trigger = page.locator('.hd-drop-trigger');
+  const submenu = page.locator('#bookingSubmenu');
+
+  await trigger.click();
+  await expect(trigger).toHaveAttribute('aria-expanded', 'true');
+  await expect(submenu).toBeVisible();
+
+  await page.keyboard.press('Escape');
+  await expect(trigger).toHaveAttribute('aria-expanded', 'false');
+  await expect(trigger).toBeFocused();
+  await expect(submenu).toBeHidden();
+});
+
+test('language changes update direction and accessible control names', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto('/', { waitUntil: 'domcontentloaded' });
+
+  const languageBox = page.locator('.hd-lang');
+  const mobileToggle = page.locator('#mobileToggle');
+
+  await languageBox.locator('.lang-btn.active').click();
+  const english = languageBox.locator('.lang-btn[data-lang="en"]');
+  await english.click();
+
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+  await expect(page.locator('html')).toHaveAttribute('dir', 'ltr');
+  await expect(english).toHaveAttribute('aria-pressed', 'true');
+  await expect(mobileToggle).toHaveAttribute('aria-label', 'Open navigation');
+  await expect(languageBox).toHaveAttribute('aria-label', 'Change language');
+
+  await languageBox.locator('.lang-btn.active').click();
+  const arabic = languageBox.locator('.lang-btn[data-lang="ar"]');
+  await arabic.click();
+
+  await expect(page.locator('html')).toHaveAttribute('lang', 'ar');
+  await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
+  await expect(arabic).toHaveAttribute('aria-pressed', 'true');
+  await expect(mobileToggle).toHaveAttribute('aria-label', 'فتح القائمة');
+  await expect(languageBox).toHaveAttribute('aria-label', 'تغيير اللغة');
+});
+
+test('FAQ accordion opens and closes', async ({ page }) => {
+  await page.goto('/faq.html', { waitUntil: 'domcontentloaded' });
+
+  const item = page.locator('.fq-item').first();
+  const summary = item.locator('summary');
+
+  await expect(item).toHaveAttribute('open', '');
+
+  await summary.click();
+  await expect(item).not.toHaveAttribute('open', '', { timeout: 2000 });
+
+  await summary.click();
+  await expect(item).toHaveAttribute('open', '');
+});
+
+test('gallery controls change the active slide', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/gallery.html', { waitUntil: 'domcontentloaded' });
+
+  const dots = page.locator('#gDots button');
+  await expect(dots).toHaveCount(10);
+  await expect(dots.nth(0)).toHaveAttribute('aria-current', 'true');
+
+  await page.locator('#gNext').click();
+  await expect(dots.nth(1)).toHaveAttribute('aria-current', 'true');
+});
