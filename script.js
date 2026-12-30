@@ -1,10 +1,4 @@
-(function(){var T=[["Sadra Hand &<br />Shoulder Clinic", "عيادة صدرا<br />لليد والكتف"], ["Home", "الرئيسية"], ["About us", "من نحن"], ["Gallery", "الصور"], ["Contact", "اتصل بنا"], ["Advanced equipment<br />and microsurgery", "أحدث التجهيزات<br />والجراحة المجهرية"], ["Modern treatment for tendon and peripheral nerve injuries, arthritis and shoulder replacement", "أحدث طرق علاج إصابات الأوتار والأعصاب الطرفية والتهاب المفاصل واستبدال مفصل الكتف"], ["Trusted by", "موضع ثقة"], ["over 5,000 patients", "أكثر من ٥٠٠٠ مريض"], ["Sadra Clinic, Tehran", "عيادة صدرا، طهران"], ["Specialist clinic", "عيادة تخصصية"], ["Sadra hand and shoulder surgery", "صدرا لجراحة اليد والكتف"], ["Recovery and a return to movement through precise upper-limb microsurgery and arthroscopy", "التعافي والعودة إلى الحركة عبر الجراحة المجهرية والمنظارية الدقيقة للطرف العلوي"], ["Book online", "احجز عبر الإنترنت"], ["Results we are proud of", "نتائج نفخر بها"], ["Successful surgeries", "عملية ناجحة"], ["Patient satisfaction", "رضا المرضى"], ["Years of experience", "سنوات خبرة"], ["FAQ", "الأسئلة الشائعة"]];
-var sel=['.sh-logo span','nav a:nth-child(1)','nav a:nth-child(2)','nav a:nth-child(3)','nav a:nth-child(5)','.sh-pitch h2','.sh-pitch p','.sh-trust','.sh-trust strong','.sh-place span','h1 span','h1 strong','.sh-sub','.sh-cta','.sh-stats p','.sh-stats li:nth-child(1)','.sh-stats li:nth-child(2)','.sh-stats li:nth-child(3)','nav a:nth-child(4)'];
-var root=document.getElementById('home'),nodes=sel.map(function(q){var e=document.querySelector(/^(nav|\.sh-logo|\.sh-place)/.test(q)?'#siteBar '+q:'#home '+q);return !e?[]:[].filter.call(e.childNodes,function(c){return c.nodeType===3&&c.textContent.trim()||c.nodeName==='BR'})}),fa=nodes.map(function(g){return g.map(function(c){return c.textContent})});
-function paint(){var l=document.documentElement.lang;nodes.forEach(function(g,i){var t=g.filter(function(c){return c.nodeType===3}),f=g.map(function(c,k){return c.nodeType===3?fa[i][k]:null}).filter(function(x){return x!==null}),p=l==='fa'?f:T[i][l==='en'?0:1].split('<br />');t.forEach(function(c,k){c.textContent=p[k]||''})})}
-new MutationObserver(paint).observe(document.documentElement,{attributeFilter:['lang']});paint();})();
 
-;
 
     (function(){
       var T={fa:"رزرو نوبت",en:"Book a visit",ar:"احجز موعداً"},root=document.documentElement,cards=document.querySelectorAll('.mc');
@@ -18,30 +12,7 @@ new MutationObserver(paint).observe(document.documentElement,{attributeFilter:['
     
 ;
 
-    (function(){
-      var ENDPOINT=''; // آدرس سرویس دریافت فرم را اینجا بگذارید
-      var T={
-        fa:{send:'ارسال پیام',wait:'در حال ارسال…',ok:'پیام شما ارسال شد. به‌زودی با شما تماس می‌گیریم.',err:'ارسال نشد. دوباره تلاش کنید یا تماس بگیرید.',mail:'برنامهٔ ایمیل شما باز می‌شود؛ پیام فقط پس از زدن دکمهٔ ارسال در آن فرستاده می‌شود.'},
-        en:{send:'Send message',wait:'Sending…',ok:'Thanks for your message. We will contact you soon.',err:'Not sent. Please try again or call us.',mail:'Your email app will open; the message is only sent once you press send there.'},
-        ar:{send:'إرسال الرسالة',wait:'جارٍ الإرسال…',ok:'تم إرسال رسالتك. سنتواصل معك قريباً.',err:'لم تُرسل. حاول مرة أخرى أو اتصل بنا.',mail:'سيفتح تطبيق البريد، ولا تُرسل الرسالة إلا بعد الضغط على إرسال فيه.'}
-      };
-      var form=document.getElementById('cfForm'),btn=document.getElementById('cfBtn'),out=document.getElementById('cfStatus'),root=document.documentElement,state='';
-      if(!form)return;
-      function paint(){var t=T[root.lang]||T.fa;btn.textContent=btn.disabled?t.wait:t.send;out.textContent=state?t[state]:''}
-      new MutationObserver(paint).observe(root,{attributeFilter:['lang']});
-      form.addEventListener('submit',async function(e){
-        e.preventDefault();
-        var d=new FormData(form);
-        if(!ENDPOINT){
-          location.href='mailto:info@handclinic.ir?subject='+encodeURIComponent(d.get('name'))+'&body='+encodeURIComponent(d.get('message')+'\n\n'+d.get('name')+'\n'+d.get('email'));
-          state='mail';paint();return;
-        }
-        btn.disabled=true;state='';paint();
-        try{var r=await fetch(ENDPOINT,{method:'POST',body:d,headers:{Accept:'application/json'}});if(!r.ok)throw 0;form.reset();state='ok'}catch(x){state='err'}
-        btn.disabled=false;paint();
-      });
-      paint();
-    })();
+
     
 ;
 
@@ -427,49 +398,6 @@ new MutationObserver(paint).observe(document.documentElement,{attributeFilter:['
         document.getElementById('nav')?.classList.remove('open');
       });
     });
-
-    // Scroll reveal for the four feature cards. Replays naturally in both directions.
-    const featureCards = document.querySelectorAll('.feature-card');
-    if ('IntersectionObserver' in window) {
-      const featureObserver = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-          entry.target.classList.toggle('is-visible', entry.isIntersecting);
-        });
-      }, {
-        threshold: 0.18,
-        rootMargin: '0px 0px -35px 0px'
-      });
-
-      featureCards.forEach((card) => featureObserver.observe(card));
-    } else {
-      featureCards.forEach((card) => card.classList.add('is-visible'));
-    }
-
-    // Reveal major page content on scroll in both directions.
-    const revealTargets = document.querySelectorAll(
-      '.section-header, .about-grid, .stat-item, .service-card, .doctor-card, .contact-grid, .cta-inner'
-    );
-    revealTargets.forEach((element, index) => {
-      element.classList.add('scroll-reveal');
-      if (element.matches('.about-grid')) {
-        element.classList.add('from-right');
-      } else if (index % 2 === 1) {
-        element.classList.add('from-left');
-      } else {
-        element.classList.add('from-right');
-      }
-    });
-
-    if ('IntersectionObserver' in window) {
-      const pageRevealObserver = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-          entry.target.classList.toggle('is-in-view', entry.isIntersecting);
-        });
-      }, { threshold: 0.12, rootMargin: '0px 0px -45px 0px' });
-      revealTargets.forEach((element) => pageRevealObserver.observe(element));
-    } else {
-      revealTargets.forEach((element) => element.classList.add('is-in-view'));
-    }
 
     // Init
     var savedLang; try { savedLang = localStorage.getItem('lang'); } catch (e) {}
