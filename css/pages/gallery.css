@@ -12,22 +12,22 @@ body main#gallery.section{padding-top:100px!important;padding-bottom:56px!import
 .g-empty,.g-card img{position:absolute;inset:0;width:100%;height:100%}
 .g-card img{object-fit:cover}
 .g-card img:not([src]){display:none}
-.g-empty{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:#2266FE;border:2px dashed #9dbbff;border-radius:24px}
+.g-empty{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:var(--primary);border:2px dashed #9dbbff;border-radius:24px}
 .g-empty svg{width:56px;height:56px}
 .g-empty span{font:600 13px 'Inter',sans-serif;direction:ltr;color:#56627e}
 .g-card figcaption{position:absolute;inset-inline:0;bottom:0;padding:48px 20px 18px;text-align:center;color:#fff;background:linear-gradient(transparent,rgba(10,24,70,.85))}
 .g-card h3{font-size:1.1rem;font-weight:700}
 
 .g-nav{display:flex;justify-content:center;align-items:center;gap:18px;margin-top:24px}
-.g-btn{width:44px;height:44px;flex:none;border:0;border-radius:50%;background:#2266FE;color:#ffffff;display:grid;place-items:center;cursor:pointer;transition:transform .2s}
+.g-btn{width:44px;height:44px;flex:none;border:0;border-radius:50%;background:var(--primary);color:#ffffff;display:grid;place-items:center;cursor:pointer;transition:transform .2s}
 .g-btn:hover{transform:translateY(-2px)}
 .g-btn svg{width:20px;height:20px}
 [dir="rtl"] .g-btn svg{transform:scaleX(-1)}
 .g-dots{display:flex;gap:4px}
 .g-dots button{width:20px;height:20px;border:0;background:none;display:grid;place-items:center;cursor:pointer;padding:0}
 .g-dots button::before{content:"";width:8px;height:8px;border-radius:99px;background:#a8c2ff;transition:.3s}
-.g-dots button[aria-current="true"]::before{width:20px;background:#2266FE}
-.g-panel button:focus-visible{outline:3px solid #c9a45c;outline-offset:2px}
+.g-dots button[aria-current="true"]::before{width:20px;background:var(--primary)}
+.g-panel button:focus-visible{outline:3px solid var(--accent-gold);outline-offset:2px}
 
 @media(max-width:900px){body main#gallery.section{padding-top:190px!important;padding-inline:12px}}
 @media(max-width:640px){
