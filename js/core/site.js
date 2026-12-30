@@ -1,14 +1,6 @@
 
 
-    (function(){
-      var T={fa:"رزرو نوبت",en:"Book a visit",ar:"احجز موعداً"},root=document.documentElement,cards=document.querySelectorAll('.mc');
-      cards.forEach(function(card){
-        var imgs=card.querySelectorAll('img'),i=0;
-        imgs.forEach(function(m){m.onerror=function(){m.onerror=null;m.src='image/protect1.png';m.style.objectPosition='center'};if(m.complete&&!m.naturalWidth&&m.loading!=='lazy')m.onerror()});
-        card.querySelectorAll('[data-d]').forEach(function(b){b.onclick=function(){imgs[i].classList.remove('on');i=(i+ +b.dataset.d+imgs.length)%imgs.length;imgs[i].classList.add('on')}});
-        card.addEventListener('pointerup',function(e){if(e.pointerType!=='mouse'&&!e.target.closest('button,a')){if(card.classList.toggle('open'))card.focus();else card.blur()}});
-      });
-    })();
+
     
 ;
 
@@ -385,49 +377,3 @@
     // Init
     var savedLang; try { savedLang = localStorage.getItem('lang'); } catch (e) {}
     setLanguage(translations[savedLang] ? savedLang : 'fa');
-  
-;(function(){
-  if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-  var els=document.querySelectorAll('.section .section-header,#about .about-image,#about .about-content>*,.services-grid>.mc,.hang-row>.hang,.cf>div,.cf-card,.footer>*');
-  var io=new IntersectionObserver(function(list){
-    list.filter(function(x){return x.isIntersecting}).forEach(function(x,i){
-      var el=x.target;io.unobserve(el);
-      setTimeout(function(){
-        el.classList.add('rv-on');el.classList.remove('rv');
-        setTimeout(function(){el.classList.remove('rv-on')},1000);
-      },i*150);
-    });
-  },{threshold:.15});
-  var R='90px 0',L='-90px 0',U='0 60px';
-  function set(q,dirs){document.querySelectorAll(q).forEach(function(el,i){el.style.setProperty('--from',dirs[i%dirs.length])})}
-  set('.section .section-header',[R]);
-  set('#about .about-content>*',[R]);
-  set('#about .about-image',[L]);
-  set('.services-grid>.mc',[R,U,L]);
-  set('.hang-row>.hang',[R,U,U,L]);
-  set('.cf>div',[R,L]);
-  set('.footer>*',[U]);
-  els.forEach(function(el){el.classList.add('rv');io.observe(el)});
-})();
-;
-// صفحهٔ فعال در منو: با اسکرول بین «خانه» و «خدمات» جابه‌جا می‌شود
-(function(){
-  var nav=document.querySelector('#siteBar.hd nav'),sec=document.getElementById('services');
-  if(!nav||!sec)return;
-  var home=nav.querySelector('a[href="#home"]'),srv=nav.querySelector('a[href="#services"]');
-  if(!home||!srv)return;
-  function mark(){
-    var r=sec.getBoundingClientRect(),on=r.top<innerHeight*0.5&&r.bottom>innerHeight*0.3;
-    (on?srv:home).setAttribute('aria-current','page');
-    (on?home:srv).removeAttribute('aria-current');
-  }
-  addEventListener('scroll',mark,{passive:true});addEventListener('hashchange',mark);mark();
-})();
-
-;
-// آمار هیرو: نمایش عدد متناسب با زبان
-(function(){
-  var root=document.documentElement,L={fa:'fa-IR',en:'en-US',ar:'ar-EG'};
-  function paint(){document.querySelectorAll('.hx-stats b[data-n]').forEach(function(b){b.textContent=(b.dataset.p||'')+Number(b.dataset.n).toLocaleString(L[root.lang]||'fa-IR')})}
-  new MutationObserver(paint).observe(root,{attributeFilter:['lang']});paint();
-})();
