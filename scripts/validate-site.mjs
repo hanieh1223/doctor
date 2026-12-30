@@ -270,6 +270,15 @@ for (const token of references) {
   if (!definitions.has(token)) errors.push(`Undefined CSS custom property: --${token}`);
 }
 
+const headerStyles = read('css/components/header.css');
+if (/overflow\s*:\s*visible\s*!important/i.test(headerStyles)) {
+  errors.push('Header CSS must not override mobile navigation scrolling with overflow:visible!important');
+}
+if (!/max-height\s*:\s*calc\(100vh\s*-\s*100px\)/i.test(headerStyles) ||
+    !/overflow-y\s*:\s*auto/i.test(headerStyles)) {
+  errors.push('Mobile navigation must retain a bounded, vertically scrollable panel');
+}
+
 const sharedRuntime = read('js/core/site.js');
 const faqRuntime = read('js/pages/faq.js');
 const infoRuntime = read('js/pages/info.js');
