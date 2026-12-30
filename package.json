@@ -2,6 +2,10 @@
   "name": "doctor-clinic-website",
   "private": true,
   "scripts": {
-    "check": "node scripts/validate-site.mjs"
+    "check": "node scripts/validate-site.mjs",
+    "test:e2e": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.1"
   }
 }
