@@ -103,6 +103,17 @@ test('mobile navigation opens, scrolls and closes with Escape', async ({ page })
   await expect(navigation).toBeHidden();
 });
 
+test('compact language selector globe uses its narrow-screen size', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/', { waitUntil: 'domcontentloaded' });
+
+  const width = await page.locator('.hd-lang').evaluate(element =>
+    getComputedStyle(element, '::before').width
+  );
+
+  expect(width).toBe('14px');
+});
+
 test('sticky header updates when scrolling', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto('/', { waitUntil: 'domcontentloaded' });
