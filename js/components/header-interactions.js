@@ -10,6 +10,15 @@
   var languageBox = header.querySelector('.hd-lang');
   var languageButtons = languageBox ? Array.prototype.slice.call(languageBox.querySelectorAll('.lang-btn')) : [];
 
+  function setMenuLabel(open) {
+    if (!menuToggle) return;
+    var dictionaries = window.CLINIC_TRANSLATIONS;
+    var language = document.documentElement.lang || 'fa';
+    var copy = dictionaries && (dictionaries[language] || dictionaries.fa);
+    var key = open ? 'menuCloseLabel' : 'menuOpenLabel';
+    if (copy && copy[key]) menuToggle.setAttribute('aria-label', copy[key]);
+  }
+
   function closeMenu(restoreFocus) {
     if (!nav || !menuToggle) return;
     nav.classList.remove('open');
@@ -19,7 +28,7 @@
       if (trigger) trigger.setAttribute('aria-expanded', 'false');
     });
     menuToggle.setAttribute('aria-expanded', 'false');
-    menuToggle.setAttribute('aria-label', 'باز کردن منو');
+    setMenuLabel(false);
     if (restoreFocus) menuToggle.focus();
   }
 
@@ -28,7 +37,7 @@
       var isOpen = !nav.classList.contains('open');
       nav.classList.toggle('open', isOpen);
       menuToggle.setAttribute('aria-expanded', String(isOpen));
-      menuToggle.setAttribute('aria-label', isOpen ? 'بستن منو' : 'باز کردن منو');
+      setMenuLabel(isOpen);
     });
 
     nav.querySelectorAll('.hd-drop > .hd-drop-trigger').forEach(function (trigger) {
@@ -72,6 +81,11 @@
       if (nav.classList.contains('open')) closeMenu(true);
     });
   }
+
+  setMenuLabel(false);
+  document.addEventListener('clinic:languagechange', function () {
+    setMenuLabel(Boolean(nav && nav.classList.contains('open')));
+  });
 
   function setLanguageMenu(open) {
     if (!languageBox) return;
