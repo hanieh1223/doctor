@@ -66,6 +66,15 @@ for (const page of pages) {
   if (!/<meta\s+name=["']description["']\s+content=["'][^"']+["']/i.test(html)) {
     errors.push(`${page}: missing meta description`);
   }
+  if (/id=["']siteBar["']/.test(html)) {
+    if (!/id=["']mobileToggle["']/.test(html) || !/id=["']nav["']/.test(html)) {
+      errors.push(`${page}: shared header is missing its mobile navigation controls`);
+    }
+    if (!/js\/components\/header-interactions\.js/.test(html)) {
+      errors.push(`${page}: shared header interaction controller is not loaded`);
+    }
+  }
+
   if ((html.match(/<main\b/gi) || []).length !== 1) {
     errors.push(`${page}: expected exactly one main landmark`);
   }
