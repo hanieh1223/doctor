@@ -120,8 +120,8 @@ for (const cssFile of cssFiles) {
   for (const match of css.matchAll(/url\(\s*["']?([^"')]+)["']?\s*\)/gi)) {
     checkReference(match[1], cssFile, 'CSS asset');
   }
-  if (/@media[^{]+\\{\\s*\\}/.test(css.replace(/\\/\\*[\\s\\S]*?\\*\\//g, ''))) {
-    errors.push(`${cssFile}: empty media query block`);
+  if (/@media[^{]+\{\s*\}/.test(css.replace(/\/\*[\s\S]*?\*\//g, ''))) {
+    errors.push(\${cssFile}: empty media query block);
   }
   const withoutComments = css.replace(/\/\*[\s\S]*?\*\//g, '');
   if ((withoutComments.match(/\{/g) || []).length !== (withoutComments.match(/\}/g) || []).length) {
