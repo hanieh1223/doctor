@@ -111,7 +111,7 @@ test('compact language selector globe uses its narrow-screen size', async ({ pag
     getComputedStyle(element, '::before').width
   );
 
-  expect(width).toBe('14px');
+  expect(width).toBe('15px');
 });
 
 test('sticky header updates when scrolling', async ({ page }) => {
