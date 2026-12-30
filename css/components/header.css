@@ -71,7 +71,7 @@
   font-weight: 600;
   white-space: nowrap;
 }
-#siteBar.hd nav a:hover {
+#siteBar.hd nav a:hover, #siteBar.hd nav .hd-drop-trigger:hover {
   color: var(--primary-strong);
 }
 #siteBar.hd .hd-lang {
@@ -117,7 +117,7 @@
   padding: clamp(4px, 0.4vw, 9px);
   border-radius: 99px;
 }
-#siteBar.hd nav a {
+#siteBar.hd nav a, #siteBar.hd nav .hd-drop-trigger {
   display: inline-flex;
   align-items: center;
   height: clamp(36px, 2.8vw, 60px);
@@ -128,12 +128,12 @@
 #siteBar.hd .lang-btn {
   transition: background-color 0.15s, color 0.15s, box-shadow 0.15s;
 }
-#siteBar.hd nav a:hover, #siteBar.hd nav a[aria-current], #siteBar.hd .lang-btn:hover, #siteBar.hd .lang-btn.active {
+#siteBar.hd nav a:hover, #siteBar.hd nav a[aria-current], #siteBar.hd nav .hd-drop-trigger:hover, #siteBar.hd .lang-btn:hover, #siteBar.hd .lang-btn.active {
   background: var(--primary-strong);
   color: var(--white);
   box-shadow: 0 6px 14px -6px var(--shadow-blue-strong);
 }
-#siteBar.hd nav a:focus-visible, #siteBar.hd .lang-btn:focus-visible {
+#siteBar.hd nav a:focus-visible, #siteBar.hd nav .hd-drop-trigger:focus-visible, #siteBar.hd .lang-btn:focus-visible {
   outline: 3px solid var(--blue-500);
   outline-offset: 2px;
 }
@@ -370,8 +370,13 @@
   position:relative;
   display:inline-flex
 }
-.hd-drop>a {
-  cursor:pointer
+.hd-drop > .hd-drop-trigger {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
 }
 .hd-sub {
   display:none;
@@ -419,7 +424,7 @@
 }
 /* کادر سفید بزرگ‌تر در درباره ما */
 /* فلش نوبت‌دهی */
-#siteBar.hd nav .hd-drop>a::after {
+#siteBar.hd nav .hd-drop > .hd-drop-trigger::after {
   content:"";
   display:inline-block;
   position:static;
@@ -548,7 +553,7 @@
 #siteBar.hd nav.open {
     display: flex;
   }
-#siteBar.hd nav > a, #siteBar.hd nav .hd-drop > a {
+#siteBar.hd nav > a, #siteBar.hd nav .hd-drop > .hd-drop-trigger {
     display: block;
     width: 100%;
     padding: 10px 12px;
