@@ -75,6 +75,13 @@ for (const page of pages) {
     }
   }
 
+  if (page === 'index.html' && !/js\/pages\/home\.js/.test(html)) {
+    errors.push('index.html: homepage interaction bundle is missing');
+  }
+  if (page !== 'index.html' && /js\/pages\/home\.js/.test(html)) {
+    errors.push(`${page}: homepage-only bundle must not load on other pages`);
+  }
+
   if ((html.match(/<main\b/gi) || []).length !== 1) {
     errors.push(`${page}: expected exactly one main landmark`);
   }
