@@ -1,42 +1,5 @@
 /* استایل اختصاصی صفحه سوالات متداول (در کنار style.css) */
 
-/* ===== سربرگ صفحه ===== */
-.fq-hero {
-  position: relative;
-  overflow: hidden;
-  text-align: center;
-  color: var(--white);
-  padding: 140px 20px 110px;
-  border-radius: 0 0 32px 32px;
-  background: var(--primary)
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='168' height='97'%3E%3Cpath d='M0 48h28l28-48h56l28 48h28M28 48l28 49h56l28-49' fill='none' stroke='%23fff' stroke-opacity='.07'/%3E%3C/svg%3E");
-}
-.fq-hero h1 {
-  font-family: "Gulzar", serif;
-  font-weight: 400;
-  font-size: clamp(1.8rem, 4vw, 2.6rem);
-  line-height: 2.1;
-}
-.fq-hero p {
-  color: var(--hero-surface-light);
-  font-size: 1.05rem;
-}
-.fq-sq {
-  position: absolute;
-  width: 64px;
-  height: 60px;
-  background: var(--white-12);
-  border-radius: 12px;
-  top: 55%;
-  left: 14%;
-}
-.fq-sq + .fq-sq {
-  width: 40px;
-  height: 38px;
-  top: 68%;
-  left: 10%;
-}
-
 /* ===== چیدمان ===== */
 .fq-wrap {
   max-width: 776px;
@@ -179,19 +142,6 @@
 }
 
 /* ===== واکنش‌گرایی و دسترس‌پذیری ===== */
-@media (max-width: 1150px) {
-  .fq-hero {
-    padding-top: 170px;
-  }
-}
-@media (max-width: 900px) {
-  .fq-hero {
-    padding-top: 210px;
-  }
-  .fq-sq {
-    display: none;
-  }
-}
 @media (prefers-reduced-motion: reduce) {
   .fq-item,
   .fq-item summary::after {
