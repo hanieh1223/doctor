@@ -28,7 +28,7 @@ test.describe('page smoke checks', () => {
 });
 
 test('mobile navigation opens, scrolls and closes with Escape', async ({ page }) => {
-  await page.setViewportSize({ width: 390, height: 360 });
+  await page.setViewportSize({ width: 390, height: 300 });
   await page.goto('/', { waitUntil: 'domcontentloaded' });
 
   const toggle = page.locator('#mobileToggle');
@@ -107,6 +107,7 @@ test('FAQ accordion opens and closes', async ({ page }) => {
   await summary.click();
   await expect(item).toHaveAttribute('open', '');
 
+  await expect(item).not.toHaveClass(/is-animating/);
   await summary.click();
   await expect(item).not.toHaveAttribute('open', '', { timeout: 2000 });
 });
