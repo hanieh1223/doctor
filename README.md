@@ -20,7 +20,8 @@ A static, multi-page clinic website built with semantic HTML, modular CSS and va
 │   ├── base/              # reset, design tokens and typography
 │   ├── components/        # header, footer, buttons, surfaces and shared UI
 │   ├── pages/             # page-specific styles
-│   └── site.css           # shared legacy layout and section styles
+│   ├── shared.css         # minimal structural styles used by internal pages
+│   └── pages/home-layout.css # homepage layout and legacy section styles
 ├── image/                 # image assets
 ├── js/
 │   ├── components/        # shared interactive components
@@ -44,6 +45,7 @@ A static, multi-page clinic website built with semantic HTML, modular CSS and va
 ## Runtime conventions
 
 - Every page loads `css/base/variables.css` before the other stylesheets.
+- Internal pages load `css/shared.css`; the homepage loads `css/pages/home-layout.css` instead. Homepage-only layout rules are no longer downloaded by the eight internal pages.
 - Shared translations are defined in `js/data/translations.js`; `js/core/site.js` owns language selection, persistence, document direction and the `clinic:languagechange` event.
 - `js/components/header-interactions.js` owns shared navigation and language-control interactions.
 - Page-specific behavior is loaded only where needed: `home.js`, `faq.js`, `gallery.js` and `info.js`.
