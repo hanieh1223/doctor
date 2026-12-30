@@ -1,0 +1,18 @@
+/* Shared design tokens — loaded before page and component styles. */
+:root {
+  --primary: #2266FE;
+  --primary-dark: #1D55E8;
+  --primary-light: #4B82FF;
+  --accent: #4B82FF;
+  --navy: #111B3A;
+  --text: #687386;
+  --text-muted: #687386;
+  --white: #FFFFFF;
+  --background: #F7F9FC;
+  --bg: #F7F9FC;
+  --bg-soft: #E8ECF3;
+  --border: #E8ECF3;
+  --shadow: 0 10px 40px -10px rgba(30, 64, 175, 0.15);
+  --radius: 8px;
+  --transition: all 0.28s cubic-bezier(0.2, 0.65, 0.25, 1);
+}
