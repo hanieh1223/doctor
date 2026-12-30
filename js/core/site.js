@@ -35,6 +35,10 @@
     document.querySelectorAll('.lang-btn').forEach(function (button) {
       button.classList.toggle('active', button.dataset.lang === lang);
     });
+
+    document.dispatchEvent(new CustomEvent('clinic:languagechange', {
+      detail: { lang: lang }
+    }));
   }
 
   document.addEventListener('click', function (event) {
