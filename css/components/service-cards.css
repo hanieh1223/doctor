@@ -24,3 +24,7 @@
   .mc:is(:hover,:focus-within,.open) .mc-stats{bottom:66px}
   .mc:is(:hover,:focus-within,.open) .mc-btn{top:292px;background:var(--primary);border-color:var(--primary)}
   @media (prefers-reduced-motion:reduce){.mc *{transition:none!important}}
+
+/* longer service descriptions */
+.services-grid .mc{height:420px}
+.services-grid .mc .mc-syn{-webkit-line-clamp:12;line-height:1.9}
