@@ -18,7 +18,7 @@ test.describe('page smoke checks', () => {
       const pageErrors = [];
       page.on('pageerror', error => pageErrors.push(error.message));
 
-      const response = await page.goto('/' + path);
+      const response = await page.goto('/' + path, { waitUntil: 'domcontentloaded' });
       expect(response && response.ok()).toBeTruthy();
       await expect(page.locator('main h1')).toHaveCount(1);
       await expect(page.locator('main h1')).toBeVisible();
@@ -29,7 +29,7 @@ test.describe('page smoke checks', () => {
 
 test('mobile navigation opens, scrolls and closes with Escape', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 360 });
-  await page.goto('/');
+  await page.goto('/', { waitUntil: 'domcontentloaded' });
 
   const toggle = page.locator('#mobileToggle');
   const navigation = page.locator('#nav');
@@ -55,7 +55,7 @@ test('mobile navigation opens, scrolls and closes with Escape', async ({ page })
 
 test('booking submenu supports keyboard dismissal', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
-  await page.goto('/');
+  await page.goto('/', { waitUntil: 'domcontentloaded' });
 
   const trigger = page.locator('.hd-drop-trigger');
   const submenu = page.locator('#bookingSubmenu');
@@ -72,7 +72,7 @@ test('booking submenu supports keyboard dismissal', async ({ page }) => {
 
 test('language changes update direction and accessible control names', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
-  await page.goto('/');
+  await page.goto('/', { waitUntil: 'domcontentloaded' });
 
   const languageBox = page.locator('.hd-lang');
   const mobileToggle = page.locator('#mobileToggle');
@@ -99,7 +99,7 @@ test('language changes update direction and accessible control names', async ({ 
 });
 
 test('FAQ accordion opens and closes', async ({ page }) => {
-  await page.goto('/faq.html');
+  await page.goto('/faq.html', { waitUntil: 'domcontentloaded' });
 
   const item = page.locator('.fq-item').first();
   const summary = item.locator('summary');
@@ -113,7 +113,7 @@ test('FAQ accordion opens and closes', async ({ page }) => {
 
 test('gallery controls change the active slide', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.goto('/gallery.html');
+  await page.goto('/gallery.html', { waitUntil: 'domcontentloaded' });
 
   const dots = page.locator('#gDots button');
   await expect(dots).toHaveCount(10);
