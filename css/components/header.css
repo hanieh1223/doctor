@@ -359,7 +359,6 @@
   text-decoration: none;
 }
 #siteBar.hd nav {
-  overflow:visible!important
 }
 @media(max-width:1024px) {
   #siteBar.hd nav {
