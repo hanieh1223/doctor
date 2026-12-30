@@ -1529,9 +1529,6 @@ html[dir="ltr"] #home .hx h1 strong { font-size: 4.2vw; }
 .face.back{background:#fff}
 /* about text spacing */
 #about .about-content p{line-height:2.4;margin-bottom:26px}
-/* longer service descriptions */
-.services-grid .mc{height:420px}
-.services-grid .mc .mc-syn{-webkit-line-clamp:12;line-height:1.9}
 
 /* ===== هدر در صفحه‌های داخلی ===== */
 #siteBar.hd a[aria-current="page"] { text-decoration: none; }
