@@ -382,11 +382,10 @@
   padding-top:8px;
   z-index:60
 }
-.hd-drop:hover .hd-sub,.hd-drop:focus-within .hd-sub {
-  display:block;
-}
+.hd-drop:hover .hd-sub,
+.hd-drop:focus-within .hd-sub,
 .hd-drop.open .hd-sub {
-  display:block
+  display: block;
 }
 .hd-sub>div {
   display:grid;
