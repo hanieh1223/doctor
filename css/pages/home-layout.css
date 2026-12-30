@@ -11,16 +11,9 @@
 
 /* Hand icon - top corner on the text side */
 
-50% { transform: translateY(-8px); }
-}
-
 /* Tablet & mobile: image on top (doctors fully visible), text below */
 
 /* ========== FEATURES ========== */
-
-70% { opacity: 1; transform: scale(1.06) rotate(2deg); }
-  100% { transform: scale(1) rotate(0); }
-}
 
 /* ========== SECTION COMMON ========== */
 .section{
