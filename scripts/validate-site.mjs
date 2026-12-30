@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
-import { dirname, join, normalize, resolve, sep } from 'node:path';
+import { dirname, extname, join, normalize, resolve, sep } from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
@@ -162,6 +162,30 @@ for (const page of pages) {
     if (source && !isExternal(source[1]) &&
         (!/\bwidth=["']?\d+/.test(imageTag) || !/\bheight=["']?\d+/.test(imageTag))) {
       errors.push(`${page}: local image is missing intrinsic width/height: ${source[1]}`);
+    }
+  }
+
+  for (const imageMatch of html.matchAll(/<img\\b[^>]*>/gi)) {
+    const source = imageMatch[0].match(/\\bsrc=["']([^"']+)["']/i);
+    if (!source || isExternal(source[1])) continue;
+
+    const imagePath = resolve(root, resolveLocal(source[1], page));
+    if (!existsSync(imagePath)) continue;
+
+    const bytes = readFileSync(imagePath);
+    const extension = extname(imagePath).toLowerCase();
+    const isPng = bytes.length >= 8 &&
+      bytes[0] === 0x89 && bytes[1] === 0x50 && bytes[2] === 0x4e && bytes[3] === 0x47;
+    const isJpeg = bytes.length >= 3 &&
+      bytes[0] === 0xff && bytes[1] === 0xd8 && bytes[2] === 0xff;
+    const isWebp = bytes.length >= 12 &&
+      bytes.toString('ascii', 0, 4) === 'RIFF' &&
+      bytes.toString('ascii', 8, 12) === 'WEBP';
+
+    if ((extension === '.png' && !isPng) ||
+        (['.jpg', '.jpeg', '.jfif'].includes(extension) && !isJpeg) ||
+        (extension === '.webp' && !isWebp)) {
+      errors.push(`${page}: image extension does not match file format: ${source[1]}`);
     }
   }
 
