@@ -1,30 +1,188 @@
-  .mc{position:relative;width:min(320px,100%);height:340px;margin:0 auto;border-radius:22px;overflow:hidden;background:var(--white);box-shadow:0 28px 60px -24px rgba(15,23,42,.45);color:var(--white);text-align:start}
-  .mc *{box-sizing:border-box}
-  .mc>*{position:absolute;transition:all 1.3s cubic-bezier(.22,.8,.2,1)}
-  .mc-frame{inset:0 0 auto;height:100%;overflow:hidden;background:var(--navy)}
-  .mc-frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--x) 25%;opacity:0;transition:opacity 1.2s,object-position 1.3s}
-  .mc-frame img.on{opacity:1}
-  .mc-frame:after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(8,15,30,.75),transparent 40%,transparent 55%,rgba(8,15,30,.85));transition:opacity .9s}
-  .mc-ctl{position:absolute;bottom:10px;left:0;right:0;z-index:1;display:flex;justify-content:center;gap:8px;opacity:0;visibility:hidden;transition:.3s}
-  .mc-ctl button{width:30px;height:30px;border:0;border-radius:99px;background:rgba(15,23,42,.6);color:var(--white);cursor:pointer;font-size:18px}
-  .mc-head{top:22px;inset-inline-start:22px;width:calc(100% - 44px)}
-  .mc h3{margin:0;font-size:19px;line-height:1.6;color:inherit}
-  .mc small{font-size:12px;opacity:.75}
-  .mc-syn{top:204px;inset-inline:19px;margin:0;font-size:13px;line-height:1.7;color:var(--text);opacity:0;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
-  .mc-stats{bottom:22px;inset-inline:22px;display:flex;justify-content:space-between;margin:0}
-  .mc-stats b{display:block;font-size:16px}
-  .mc-btn{top:280px;inset-inline-end:20px;width:116px;height:36px;display:grid;place-items:center;border-radius:99px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.4);color:var(--white);font-size:13px;text-decoration:none}
-  .mc:is(:hover,:focus-within,.open){color:var(--navy)}
-  .mc:is(:hover,:focus-within,.open) .mc-frame{top:7px;left:7px;right:7px;height:130px;border-radius:15px}
-  .mc:is(:hover,:focus-within,.open) .mc-frame:after{opacity:0}
-  .mc:is(:hover,:focus-within,.open) .mc-frame img{object-position:50% 25%}
-  .mc:is(:hover,:focus-within,.open) .mc-head{top:144px;inset-inline-start:19px;width:calc(100% - 38px)}
-  .mc:is(:hover,:focus-within,.open) h3{font-size:18px}
-  .mc:is(:hover,:focus-within,.open) .mc-syn{opacity:1;transition-delay:.7s}
-  .mc:is(:hover,:focus-within,.open) .mc-stats{bottom:66px}
-  .mc:is(:hover,:focus-within,.open) .mc-btn{top:292px;background:var(--primary);border-color:var(--primary)}
-  @media (prefers-reduced-motion:reduce){.mc *{transition:none!important}}
-
-/* longer service descriptions */
-.services-grid .mc{height:420px}
-.services-grid .mc .mc-syn{-webkit-line-clamp:12;line-height:1.9}
+.mc {
+  position:relative;
+  width:min(320px,100%);
+  height:340px;
+  margin:0 auto;
+  border-radius:22px;
+  overflow:hidden;
+  background:var(--white);
+  box-shadow:0 28px 60px -24px rgba(15,23,42,.45);
+  color:var(--white);
+  text-align:start
+}
+.mc * {
+  box-sizing:border-box
+}
+.mc>* {
+  position:absolute;
+  transition:all 1.3s cubic-bezier(.22,.8,.2,1)
+}
+.mc-frame {
+  inset:0 0 auto;
+  height:100%;
+  overflow:hidden;
+  background:var(--navy)
+}
+.mc-frame img {
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:var(--x) 25%;
+  opacity:0;
+  transition:opacity 1.2s,object-position 1.3s
+}
+.mc-frame img.on {
+  opacity:1
+}
+.mc-frame:after {
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(rgba(8,15,30,.75),transparent 40%,transparent 55%,rgba(8,15,30,.85));
+  transition:opacity .9s
+}
+.mc-ctl {
+  position:absolute;
+  bottom:10px;
+  left:0;
+  right:0;
+  z-index:1;
+  display:flex;
+  justify-content:center;
+  gap:8px;
+  opacity:0;
+  visibility:hidden;
+  transition:.3s
+}
+.mc-ctl button {
+  width:30px;
+  height:30px;
+  border:0;
+  border-radius:99px;
+  background:rgba(15,23,42,.6);
+  color:var(--white);
+  cursor:pointer;
+  font-size:18px
+}
+.mc-head {
+  top:22px;
+  inset-inline-start:22px;
+  width:calc(100% - 44px)
+}
+.mc h3 {
+  margin:0;
+  font-size:19px;
+  line-height:1.6;
+  color:inherit
+}
+.mc small {
+  font-size:12px;
+  opacity:.75
+}
+.mc-syn {
+  top:204px;
+  inset-inline:19px;
+  margin:0;
+  font-size:13px;
+  line-height:1.7;
+  color:var(--text);
+  opacity:0;
+  display:-webkit-box;
+  -webkit-box-orient:vertical;
+  -webkit-line-clamp:3;
+  overflow:hidden
+}
+.mc-stats {
+  bottom:22px;
+  inset-inline:22px;
+  display:flex;
+  justify-content:space-between;
+  margin:0
+}
+.mc-stats b {
+  display:block;
+  font-size:16px
+}
+.mc-btn {
+  top:280px;
+  inset-inline-end:20px;
+  width:116px;
+  height:36px;
+  display:grid;
+  place-items:center;
+  border-radius:99px;
+  background:rgba(255,255,255,.16);
+  border:1px solid rgba(255,255,255,.4);
+  color:var(--white);
+  font-size:13px;
+  text-decoration:none
+}
+.mc:is(:hover,:focus-within,.open) {
+  color:var(--navy)
+}
+.mc:is(:hover,:focus-within,.open) .mc-frame {
+  top:7px;
+  left:7px;
+  right:7px;
+  height:130px;
+  border-radius:15px
+}
+.mc:is(:hover,:focus-within,.open) .mc-frame:after {
+  opacity:0
+}
+.mc:is(:hover,:focus-within,.open) .mc-frame img {
+  object-position:50% 25%
+}
+.mc:is(:hover,:focus-within,.open) .mc-head {
+  top:144px;
+  inset-inline-start:19px;
+  width:calc(100% - 38px)
+}
+.mc:is(:hover,:focus-within,.open) h3 {
+  font-size:18px
+}
+.mc:is(:hover,:focus-within,.open) .mc-syn {
+  opacity:1;
+  transition-delay:.7s
+}
+.mc:is(:hover,:focus-within,.open) .mc-stats {
+  bottom:66px
+}
+.mc:is(:hover,:focus-within,.open) .mc-btn {
+  top:292px;
+  background:var(--primary);
+  border-color:var(--primary)
+}
+@media (prefers-reduced-motion:reduce) {
+  .mc * {
+    transition:none!important
+  }
+}
+/* Long descriptions fit without clipping. */ .services-grid .mc {
+  height: 390px;
+}
+.services-grid .mc .mc-syn {
+  -webkit-line-clamp: 12;
+  line-height: 1.9;
+}
+/* Homepage card sizing and content refinements. */ .services-grid .mc .mc-head {
+  top:14px!important;
+  inset-inline:12px!important;
+  width:auto!important;
+  text-align:center
+}
+.services-grid .mc {
+  height:390px
+}
+.services-grid .mc:is(:hover,:focus-within,.open) .mc-frame {
+  height:190px!important
+}
+.services-grid .mc:is(:hover,:focus-within,.open) .mc-syn {
+  top:232px!important
+}
+.services-grid .mc .mc-syn {
+  font-size:12.5px;
+  line-height:1.7
+}
