@@ -31,7 +31,7 @@
     });
 
     document.addEventListener('click', function (event) {
-      if (!header.contains(event.target)) closeMenu(false);
+      if (!nav.contains(event.target) && !menuToggle.contains(event.target)) closeMenu(false);
     });
 
     window.addEventListener('resize', function () {
