@@ -271,6 +271,10 @@ for (const token of references) {
 }
 
 const headerStyles = read('css/components/header.css');
+if (headerStyles.lastIndexOf('@media (max-width: 420px)') <
+    headerStyles.lastIndexOf('#siteBar.hd .hd-lang::before {')) {
+  errors.push('Narrow-screen language globe dimensions must override the compact base dimensions');
+}
 if (/overflow\s*:\s*visible\s*!important/i.test(headerStyles)) {
   errors.push('Header CSS must not override mobile navigation scrolling with overflow:visible!important');
 }
