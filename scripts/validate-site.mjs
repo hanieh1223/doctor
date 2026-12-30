@@ -295,6 +295,13 @@ for (const page of pages) {
   }
 }
 
+const galleryRuntime = read('js/pages/gallery.js');
+if (!galleryRuntime.includes('document.hidden') ||
+    !galleryRuntime.includes('visibilitychange') ||
+    !galleryRuntime.includes('handleMotionChange')) {
+  errors.push('Gallery autoplay must pause when the document is hidden or reduced motion is enabled');
+}
+
 const sharedRuntime = read('js/core/site.js');
 const faqRuntime = read('js/pages/faq.js');
 const infoRuntime = read('js/pages/info.js');
