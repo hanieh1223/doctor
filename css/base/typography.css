@@ -1,0 +1,17 @@
+/* Global document typography and direction-aware font stack. */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Vazirmatn', 'Inter', system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--navy);
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+body[dir="ltr"] {
+  font-family: 'Inter', 'Vazirmatn', system-ui, sans-serif;
+}
+
