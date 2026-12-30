@@ -279,6 +279,22 @@ if (!/max-height\s*:\s*calc\(100vh\s*-\s*100px\)/i.test(headerStyles) ||
   errors.push('Mobile navigation must retain a bounded, vertically scrollable panel');
 }
 
+const sharedTranslations = read('js/data/translations.js');
+for (const key of ['menuOpenLabel', 'menuCloseLabel']) {
+  const count = (sharedTranslations.match(new RegExp(key + ':', 'g')) || []).length;
+  if (count !== 3) errors.push(`Shared ${key} must be defined for Persian, English and Arabic`);
+}
+const headerInteractions = read('js/components/header-interactions.js');
+if (/setAttribute\\(['"]aria-label["'],\s*['"][^'"]*[آ-ی][^'"]*['"]\\)/.test(headerInteractions)) {
+  errors.push('Header interaction labels must use the active language dictionary, not hardcoded Persian');
+}
+for (const page of pages) {
+  const html = read(page);
+  if (!/id=["']mobileToggle["'][^>]*data-i18n-aria-label=["']menuOpenLabel["']/.test(html)) {
+    errors.push(`${page}: mobile navigation button must expose its translated accessible label`);
+  }
+}
+
 const sharedRuntime = read('js/core/site.js');
 const faqRuntime = read('js/pages/faq.js');
 const infoRuntime = read('js/pages/info.js');
