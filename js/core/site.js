@@ -382,47 +382,6 @@
       btn.addEventListener('click', () => setLanguage(btn.dataset.lang));
     });
 
-    // Accessible responsive navigation
-    const menuToggle = document.getElementById('mobileToggle');
-    const nav = document.getElementById('nav');
-    if (menuToggle && nav) {
-      const closeMenu = () => {
-        nav.classList.remove('open');
-        menuToggle.setAttribute('aria-expanded', 'false');
-        menuToggle.setAttribute('aria-label', 'باز کردن منو');
-      };
-      menuToggle.addEventListener('click', () => {
-        const isOpen = nav.classList.toggle('open');
-        menuToggle.setAttribute('aria-expanded', String(isOpen));
-        menuToggle.setAttribute('aria-label', isOpen ? 'بستن منو' : 'باز کردن منو');
-      });
-      nav.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMenu));
-      document.addEventListener('keydown', event => {
-        if (event.key === 'Escape') {
-          closeMenu();
-          menuToggle.focus();
-        }
-      });
-      document.addEventListener('click', event => {
-        if (!nav.contains(event.target) && !menuToggle.contains(event.target)) closeMenu();
-      });
-      window.addEventListener('resize', () => {
-        if (window.innerWidth > 1024) closeMenu();
-      });
-    }
-
-    // Header scroll
-    window.addEventListener('scroll', () => {
-      document.getElementById('header')?.classList.toggle('scrolled', window.scrollY > 40);
-    });
-
-    // Smooth active nav
-    document.querySelectorAll('.nav a').forEach(link => {
-      link.addEventListener('click', () => {
-        document.getElementById('nav')?.classList.remove('open');
-      });
-    });
-
     // Init
     var savedLang; try { savedLang = localStorage.getItem('lang'); } catch (e) {}
     setLanguage(translations[savedLang] ? savedLang : 'fa');
@@ -465,50 +424,6 @@
   addEventListener('scroll',mark,{passive:true});addEventListener('hashchange',mark);mark();
 })();
 
-;
-// زبان‌ها: اول فقط زبان انتخاب‌شده دیده می‌شود و با کلیک باز می‌شود
-(function(){
-  var box=document.querySelector('#siteBar.hd .hd-lang');
-  if(!box)return;
-  function set(open){
-    box.classList.toggle('open',open);
-    box.querySelectorAll('.lang-btn').forEach(function(b){
-      if(b.classList.contains('active'))b.setAttribute('aria-expanded',open);else b.removeAttribute('aria-expanded');
-    });
-  }
-  box.addEventListener('click',function(e){
-    var b=e.target.closest('.lang-btn');
-    if(!b)return;
-    set(!box.classList.contains('open'));
-  });
-  document.addEventListener('click',function(e){if(!box.contains(e.target))set(false)});
-  document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false)});
-  set(false);
-})();
-
-;
-// ظاهر هدر: ثابت‌شدن هنگام اسکرول
-(function(){
-  var bar=document.querySelector('#siteBar.hd');
-  if(!bar)return;
-  var box=bar.querySelector('.hd-lang');
-  if(box)box.addEventListener('click',function(e){if(!e.target.closest('.lang-btn')){e.stopPropagation();box.querySelector('.lang-btn.active')?.click()}});
-  function stick(){bar.classList.toggle('stuck',innerWidth>1024&&scrollY>140)}
-  addEventListener('scroll',stick,{passive:true});addEventListener('resize',stick);stick();
-})();
-
-;
-// فلش کوچک و راهنمای دکمهٔ زبان
-(function(){
-  var box=document.querySelector('#siteBar.hd .hd-lang');
-  if(!box)return;
-  var T={fa:'تغییر زبان / Language',en:'Change language',ar:'تغيير اللغة / Language'},root=document.documentElement;
-  var arrow=document.createElement('span');
-  arrow.className='lang-arrow';arrow.setAttribute('aria-hidden','true');
-  box.appendChild(arrow);box.setAttribute('role','group');
-  function paint(){var t=T[root.lang]||T.fa;box.title=t;box.setAttribute('aria-label',t)}
-  new MutationObserver(paint).observe(root,{attributeFilter:['lang']});paint();
-})();
 ;
 // آمار هیرو: نمایش عدد متناسب با زبان
 (function(){
