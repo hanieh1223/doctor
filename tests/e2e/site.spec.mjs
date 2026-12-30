@@ -178,6 +178,22 @@ test('language changes update direction and accessible control names', async ({ 
   await expect(languageBox).toHaveAttribute('aria-label', 'تغيير اللغة');
 });
 
+test('FAQ accordion responds to reduced-motion preference changes', async ({ page }) => {
+  await page.goto('/faq.html', { waitUntil: 'domcontentloaded' });
+
+  const item = page.locator('.fq-item').nth(1);
+  const summary = item.locator('summary');
+  await expect(item).not.toHaveAttribute('open', '');
+
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await summary.click();
+  await expect(item).toHaveAttribute('open', '');
+
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await summary.click();
+  await expect(item).not.toHaveAttribute('open', '', { timeout: 2000 });
+});
+
 test('FAQ accordion opens and closes', async ({ page }) => {
   await page.goto('/faq.html', { waitUntil: 'domcontentloaded' });
 
