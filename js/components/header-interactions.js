@@ -13,6 +13,11 @@
   function closeMenu(restoreFocus) {
     if (!nav || !menuToggle) return;
     nav.classList.remove('open');
+    nav.querySelectorAll('.hd-drop.open').forEach(function (dropdown) {
+      dropdown.classList.remove('open');
+      var trigger = dropdown.querySelector(':scope > a');
+      if (trigger) trigger.setAttribute('aria-expanded', 'false');
+    });
     menuToggle.setAttribute('aria-expanded', 'false');
     menuToggle.setAttribute('aria-label', 'باز کردن منو');
     if (restoreFocus) menuToggle.focus();
@@ -26,7 +31,19 @@
       menuToggle.setAttribute('aria-label', isOpen ? 'بستن منو' : 'باز کردن منو');
     });
 
+    nav.querySelectorAll('.hd-drop > a').forEach(function (trigger) {
+      if (!trigger.hasAttribute('href')) trigger.setAttribute('aria-expanded', 'false');
+    });
+
     nav.addEventListener('click', function (event) {
+      var trigger = event.target.closest('.hd-drop > a');
+      if (trigger && !trigger.hasAttribute('href')) {
+        event.preventDefault();
+        var dropdown = trigger.closest('.hd-drop');
+        var expanded = dropdown.classList.toggle('open');
+        trigger.setAttribute('aria-expanded', String(expanded));
+        return;
+      }
       if (event.target.closest('a')) closeMenu(false);
     });
 
