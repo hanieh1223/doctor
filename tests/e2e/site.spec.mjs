@@ -136,6 +136,17 @@ test('offscreen homepage and gallery images use deferred loading', async ({ page
   }
 });
 
+test('all lazy-loaded images decode asynchronously', async ({ page }) => {
+  for (const path of pages) {
+    await page.goto('/' + path, { waitUntil: 'domcontentloaded' });
+    const images = page.locator('img[loading="lazy"]');
+
+    for (let index = 0; index < await images.count(); index += 1) {
+      await expect(images.nth(index)).toHaveAttribute('decoding', 'async');
+    }
+  }
+});
+
 test('sticky header updates when scrolling', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto('/', { waitUntil: 'domcontentloaded' });
