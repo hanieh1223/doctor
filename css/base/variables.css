@@ -85,6 +85,14 @@
   --white-92: rgba(255, 255, 255, 0.92);
   --overlay-deep: rgba(10, 24, 70, 0.85);
   --black: #000000;
+  --navy-40: rgba(17, 27, 58, 0.4);
+  --navy-33: rgba(17, 27, 58, 0.33);
+  --primary-25: rgba(34, 102, 254, 0.25);
+  --primary-dark-33: rgba(29, 85, 232, 0.33);
+  --primary-light-40: rgba(75, 130, 255, 0.4);
+  --primary-light-28: rgba(75, 130, 255, 0.28);
+  --primary-light-25: rgba(75, 130, 255, 0.25);
+  --primary-light-20: rgba(75, 130, 255, 0.2);
   --hero-surface-bright: #f8fbff;
   --hero-blue-soft: #b9ddfb;
   --hero-blue-mid: #d2e8fc;
