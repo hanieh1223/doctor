@@ -5,49 +5,42 @@
 .face.back a{align-self:center;padding:3px 16px;font-size:.8rem;line-height:2;border-radius:99px;text-decoration:none}
 
 
-
 .services-grid .mc .mc-head{top:14px!important;inset-inline:12px!important;width:auto!important;text-align:center}
 .services-grid .mc:is(:hover,:focus-within,.open) .mc-head{top:198px!important}
-#siteBar.hd nav{overflow:visible!important}
-@media(max-width:1024px){#siteBar.hd nav{flex-wrap:wrap}}
-.hd-drop{position:relative;display:inline-flex}
-.hd-drop>a{cursor:pointer}
-.hd-sub{display:none;position:absolute;top:100%;right:50%;transform:translateX(50%);padding-top:8px;z-index:60}
-.hd-drop:hover .hd-sub,.hd-drop:focus-within .hd-sub{display:block}
-.hd-sub>div{display:grid;gap:4px;padding:6px;background:var(--white);border:1px solid var(--border);border-radius:16px;box-shadow:0 16px 36px -16px var(--navy-40)}
-#siteBar.hd .hd-sub a{white-space:nowrap;font-size:14px;color:var(--navy);height:40px;padding:0 16px}
-#siteBar.hd .hd-sub a:hover{background:var(--primary-strong);color:var(--white)}
+#siteBar.hd nav
+@media(max-width:1024px){#siteBar.hd nav}
+.hd-drop
+.hd-drop>a
+.hd-sub
+.hd-drop:hover .hd-sub,.hd-drop:focus-within .hd-sub
+.hd-sub>div
+#siteBar.hd .hd-sub a
+#siteBar.hd .hd-sub a:hover
 
 /* کادر سرتیترها */
 #about .section-label,#services .section-label,#doctors .section-label{background:var(--white)!important;color:var(--primary-strong)!important;border:1px solid var(--border)!important;border-radius:999px!important;padding:2px 14px!important;box-shadow:0 8px 20px -12px var(--navy-33)}
 /* اندازه یکسان هیرو در همه صفحه‌ها */
 
 
-
-
-
-
 /* محتوای بالاتر */
 
 
-
 /* منو و زبان: سفید بدون حالت شیشه‌ای */
-#siteBar.hd nav,#siteBar.hd .hd-lang{background:var(--white)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;border:1px solid var(--border)!important;box-shadow:0 10px 30px -14px var(--navy-33)!important}
-
+#siteBar.hd nav,#siteBar.hd .hd-lang
 
 
 /* کادر سفید بزرگ‌تر در درباره ما */
 
 
 /* فلش نوبت‌دهی */
-#siteBar.hd nav .hd-drop>a::after{content:"";display:inline-block;position:static;width:6px;height:6px;margin-inline-start:8px;margin-top:-4px;background:none;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);opacity:1}
+#siteBar.hd nav .hd-drop>a::after
 /* تصویر بزرگ‌تر کارت‌های خدمات هنگام هاور */
 .services-grid .mc{height:390px}
 .services-grid .mc:is(:hover,:focus-within,.open) .mc-frame{height:190px!important}
 .services-grid .mc:is(:hover,:focus-within,.open) .mc-head{top:198px!important}
 .services-grid .mc:is(:hover,:focus-within,.open) .mc-syn{top:232px!important}
 /* لوگوی هدر */
-#siteBar.hd .hd-logo img{object-fit:contain}
+#siteBar.hd .hd-logo img
 
 /* هیرو صفحه اصلی */
 #home .hx h1{font-family:'Gulzar',serif;font-size:clamp(1.7rem,2.8vw,3.6rem);font-weight:400;line-height:2;color:var(--navy);margin:0;animation:hx-up .8s both}
@@ -61,8 +54,8 @@ html[dir="ltr"] .hx-cta .chev{transform:scaleX(-1)}
 #home .hx .hx-body{display:flex;flex-direction:column;align-items:flex-start;text-align:start}
 @media(min-width:1025px){
 #home .hx .hx-body{top:13.5vw;right:6vw;width:42vw}
-#siteBar.hd .hd-logo>span{display:flex;flex-direction:row;gap:.3em;white-space:nowrap}
-#siteBar.hd .hd-logo>span>span{font-size:clamp(15px,1.2vw,23px)!important;font-weight:800!important}
+#siteBar.hd .hd-logo>span
+#siteBar.hd .hd-logo>span>span
 
 }
 @media(max-width:1024px){#home .hx .hx-body{align-items:center;text-align:center}}
