@@ -1,6 +1,4 @@
 /* ========== BRAND LOGO ========== */
-
-
 .hero-hand-icon img{
   width: 70%;
   height: 70%;
@@ -173,7 +171,7 @@ body[dir="ltr"] .hero-hand-icon{
   }
 
   /* fade the bottom edge of the image into the text area */
-  .hero-bg::after{
+.hero-bg::after{
     content: '';
     position: absolute;
     left: 0;
@@ -773,9 +771,7 @@ body[dir="ltr"] .hero-hand-icon{
   }
 
   /* keep the header on one line so it doesn't cover the hero image */
-
-
-  .hero-bg{ margin-top: 3.7rem; }
+.hero-bg{ margin-top: 3.7rem; }
 
   .hero-hand-icon{ top: 4.8rem; }
 }
@@ -961,12 +957,7 @@ body[dir="ltr"] .hero-hand-icon{
 
 
 html{scroll-behavior:smooth;scroll-padding-top:90px}
-#siteBar:not(.hd){position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:1000;display:flex;align-items:center;gap:28px;width:max-content;max-width:calc(100% - 20px);padding:8px 14px;border-radius:99px;border:1px solid rgba(255,255,255,.5);background:var(--primary);color:var(--white);box-shadow:0 10px 30px -10px rgba(15,23,42,.45)}
-#siteBar:not(.hd) a{color:var(--white);text-decoration:none;white-space:nowrap}
-#siteBar:not(.hd) .sh-logo{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:800;line-height:1.4}
-#siteBar:not(.hd) .sh-logo i{font:normal 800 24px/1 sans-serif;width:34px;height:34px;border-radius:50%;background:var(--white);color:var(--primary);display:grid;place-items:center}
-#siteBar:not(.hd) nav{display:flex;gap:22px;font-size:14px;overflow-x:auto;min-width:0}
-@media(max-width:900px){#siteBar:not(.hd){flex-direction:column;gap:6px;border-radius:20px;width:calc(100% - 20px)}#siteBar:not(.hd) nav{max-width:100%;gap:14px;font-size:12px}html{scroll-padding-top:120px}#home .sh-tools{padding-top:120px}}
+@media(max-width:900px){html{scroll-padding-top:120px}#home .sh-tools{padding-top:120px}}
 @media(min-width:901px){#home .sh-tools,
 #home .sh-place{top:92px}}
 body .section:not(#about){padding-top:36px!important;padding-bottom:36px!important}
@@ -974,19 +965,9 @@ body #about{padding-bottom:36px!important}
 body .section .section-header{margin-bottom:20px!important}
 #about .about-content{padding-top:28px}
 #about .about-more{border-radius:99px}
-
-
-#siteBar:not(.hd) .sh-place,
-#siteBar:not(.hd) .sh-tools{position:static;display:flex;align-items:center;gap:6px;white-space:nowrap}
-#siteBar:not(.hd) .sh-place{font-size:12px}
-#siteBar:not(.hd) svg{width:16px;height:16px;flex:none}
-#siteBar:not(.hd) .sh-tools{direction:ltr}
-#siteBar:not(.hd) .sh-tools a,
-#siteBar:not(.hd) .sh-tools .lang-btn{width:32px;height:32px;padding:0;border-radius:50%;border:1px solid rgba(255,255,255,.45);background:transparent;color:var(--white);font:600 12px/1 inherit;font-family:inherit;display:grid;place-items:center;cursor:pointer}
-#siteBar:not(.hd) .sh-tools .lang-btn.active{background:var(--white);color:var(--primary)}
-@media(max-width:1150px){#siteBar:not(.hd){flex-wrap:wrap;justify-content:center;width:calc(100% - 20px);border-radius:20px;gap:8px 18px}html{scroll-padding-top:130px}}
-@media(max-width:900px){#home .sh-info{padding-top:150px}#siteBar:not(.hd){flex-direction:row}#siteBar:not(.hd) nav{order:4;width:100%;justify-content:center}}
-@media(max-width:900px){#siteBar:not(.hd) nav{flex-wrap:wrap;overflow:visible;gap:4px 12px}}
+@media(max-width:1150px){html{scroll-padding-top:130px}}
+@media(max-width:900px){#home .sh-info{padding-top:150px}}
+@media(max-width:900px){}
 
 .rv{opacity:0!important;translate:var(--from,0 60px)}
 html,
