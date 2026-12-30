@@ -1,53 +1,110 @@
-// ترجمه‌های صفحه سوالات متداول. متن فارسی مستقیماً در faq.html است.
-(function(){
-  var T = window.CLINIC_FAQ_TRANSLATIONS;
-  if (!T) return;;
-  var els=document.querySelectorAll('[data-fq]');
-  var fa=[].map.call(els,function(e){return e.innerHTML});
+/* FAQ translations and accordion interactions. */
+(function () {
+  'use strict';
 
-  function paintLanguage(lang){
-    if(lang!=='en'&&lang!=='ar')lang='fa';
-    els.forEach(function(element,index){
-      element.innerHTML=lang==='fa'?fa[index]:T[lang][element.dataset.fq];
+  var translations = window.CLINIC_FAQ_TRANSLATIONS;
+  if (!translations) {
+    console.error('FAQ translations were not loaded.');
+    return;
+  }
+
+  var translatedElements = document.querySelectorAll('[data-fq]');
+  var defaultContent = Array.prototype.map.call(translatedElements, function (element) {
+    return element.innerHTML;
+  });
+
+  function paintLanguage(language) {
+    if (language !== 'en' && language !== 'ar') language = 'fa';
+
+    translatedElements.forEach(function (element, index) {
+      element.innerHTML = language === 'fa'
+        ? defaultContent[index]
+        : translations[language][element.dataset.fq];
     });
   }
 
-  document.addEventListener('clinic:languagechange',function(event){
-    paintLanguage(event.detail&&event.detail.lang);
+  document.addEventListener('clinic:languagechange', function (event) {
+    paintLanguage(event.detail && event.detail.lang);
   });
-  paintLanguage(document.documentElement.lang||'fa');
+  paintLanguage(document.documentElement.lang || 'fa');
 
-  // انیمیشن باز و بسته شدن آکاردیون (در هر لحظه فقط یکی باز است)
-  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)');
-  var items=[].map.call(document.querySelectorAll('.fq-item'),function(item){
-    var summary=item.querySelector('summary'),answer=item.querySelector('.fq-answer'),anim=null;
-    function isOpen(){return item.open&&!item.classList.contains('is-closing')}
-    function toggle(opening){
-      if(reduce.matches||!item.animate){item.open=opening;return}
-      var from=item.offsetHeight; // پیش از cancel تا کلیک پشت‌سرهم پرش نداشته باشد
-      if(anim)anim.cancel();
-      answer.getAnimations().forEach(function(a){a.cancel()});
-      item.classList.add('is-animating');
-      item.classList.toggle('is-closing',!opening);
-      if(opening)item.open=true;
-      var to=opening?item.offsetHeight:summary.offsetHeight+item.offsetHeight-item.clientHeight;
-      anim=item.animate({height:[from+'px',to+'px']},{duration:350,easing:'ease'});
-      answer.animate({opacity:opening?[0,1]:[1,0]},{duration:350,easing:'ease',fill:opening?'none':'forwards'});
-      anim.onfinish=function(){
-        if(!opening)item.open=false;
-        answer.getAnimations().forEach(function(a){a.cancel()});
-        item.classList.remove('is-animating','is-closing');
-        anim=null;
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var accordionItems = Array.prototype.map.call(
+    document.querySelectorAll('.fq-item'),
+    function (item) {
+      var summary = item.querySelector('summary');
+      var answer = item.querySelector('.fq-answer');
+      var animation = null;
+
+      function isOpen() {
+        return item.open && !item.classList.contains('is-closing');
+      }
+
+      function toggle(opening) {
+        if (!summary || !answer || reduceMotion || typeof item.animate !== 'function') {
+          item.open = opening;
+          return;
+        }
+
+        // Measure before cancelling so rapid repeated clicks do not jump.
+        var fromHeight = item.offsetHeight;
+        if (animation) animation.cancel();
+        answer.getAnimations().forEach(function (activeAnimation) {
+          activeAnimation.cancel();
+        });
+
+        item.classList.add('is-animating');
+        item.classList.toggle('is-closing', !opening);
+
+        if (opening) item.open = true;
+
+        var toHeight = opening
+          ? item.offsetHeight
+          : summary.offsetHeight + item.offsetHeight - item.clientHeight;
+
+        animation = item.animate(
+          { height: [fromHeight + 'px', toHeight + 'px'] },
+          { duration: 350, easing: 'ease' }
+        );
+
+        answer.animate(
+          { opacity: opening ? [0, 1] : [1, 0] },
+          { duration: 350, easing: 'ease', fill: opening ? 'none' : 'forwards' }
+        );
+
+        animation.onfinish = function () {
+          if (!opening) item.open = false;
+
+          answer.getAnimations().forEach(function (activeAnimation) {
+            activeAnimation.cancel();
+          });
+
+          item.classList.remove('is-animating', 'is-closing');
+          animation = null;
+        };
+      }
+
+      if (summary) {
+        summary.addEventListener('click', function (event) {
+          event.preventDefault();
+
+          var opening = !isOpen();
+          if (opening) {
+            accordionItems.forEach(function (otherItem) {
+              if (otherItem !== item && otherItem.isOpen()) {
+                otherItem.toggle(false);
+              }
+            });
+          }
+
+          toggle(opening);
+        });
+      }
+
+      return {
+        isOpen: isOpen,
+        toggle: toggle
       };
     }
-    return {summary:summary,isOpen:isOpen,toggle:toggle};
-  });
-  items.forEach(function(it){
-    it.summary.addEventListener('click',function(ev){
-      ev.preventDefault();
-      var opening=!it.isOpen();
-      if(opening)items.forEach(function(other){if(other!==it&&other.isOpen())other.toggle(false)});
-      it.toggle(opening);
-    });
-  });
+  );
 })();
