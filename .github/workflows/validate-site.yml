@@ -24,7 +24,7 @@ jobs:
         run: npm install --no-audit --no-fund
       - name: Validate HTML, assets, CSS and JavaScript
         run: npm run check
-      - name: Install Chromium for browser tests
+      - name: Install Chromium, Firefox and WebKit for browser tests
         run: npx playwright install --with-deps chromium firefox webkit
       - name: Run browser smoke and interaction tests
         run: npm run test:e2e
