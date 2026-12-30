@@ -31,7 +31,7 @@
   var bar=document.querySelector('#siteBar.hd');
   if(!bar)return;
   var box=bar.querySelector('.hd-lang');
-  box.addEventListener('click',function(e){if(!e.target.closest('.lang-btn')){e.stopPropagation();box.querySelector('.lang-btn.active').click()}});
+  box.addEventListener('click',function(e){if(!e.target.closest('.lang-btn')){e.stopPropagation();box.querySelector('.lang-btn.active')?.click()}});
   function stick(){bar.classList.toggle('stuck',innerWidth>1024&&scrollY>140)}
   addEventListener('scroll',stick,{passive:true});addEventListener('resize',stick);stick();
 })();
