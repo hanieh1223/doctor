@@ -39,7 +39,8 @@
   --space-16: 4rem;
 
   /* Typography */
-  --font-body: "Vazirmatn", "Inter", sans-serif;
+  --font-body: "Vazirmatn", system-ui, sans-serif;
+  --font-latin: "Inter", system-ui, sans-serif;
   --font-display: "Gulzar", var(--font-body);
   --text-xs: 0.75rem;
   --text-sm: 0.875rem;
@@ -48,6 +49,25 @@
   --text-xl: 1.25rem;
   --text-2xl: 1.5rem;
   --text-3xl: 1.875rem;
+  --text-2xs: 0.8rem;
+  --text-caption: 0.85rem;
+  --text-small: 0.9rem;
+  --text-body-sm: 0.95rem;
+  --text-body-lg: 1.05rem;
+  --text-heading-sm: 1.1rem;
+  --text-heading-md: 1.2rem;
+  --text-heading-lg: 1.3rem;
+  --text-display-sm: 1.6rem;
+  --text-display-md: 1.8rem;
+  --text-display-lg: 2.2rem;
+
+  /* Shared layout dimensions */
+  --content-width: 1200px;
+  --content-width-wide: 1300px;
+  --control-height: 44px;
+  --icon-size-sm: 18px;
+  --icon-size: 24px;
+  --icon-size-lg: 28px;
 
   /* Extended palette for page-specific surfaces and overlays */
   --hero-surface: #d3dffa;
