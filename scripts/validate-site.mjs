@@ -165,8 +165,8 @@ for (const page of pages) {
     }
   }
 
-  for (const imageMatch of html.matchAll(/<img\\b[^>]*>/gi)) {
-    const source = imageMatch[0].match(/\\bsrc=["']([^"']+)["']/i);
+  for (const imageMatch of html.matchAll(/<img\b[^>]*>/gi)) {
+    const source = imageMatch[0].match(/\bsrc=["']([^"']+)["']/i);
     if (!source || isExternal(source[1])) continue;
 
     const imagePath = resolve(root, resolveLocal(source[1], page));
