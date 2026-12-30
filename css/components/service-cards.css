@@ -6,7 +6,7 @@
   border-radius:22px;
   overflow:hidden;
   background:var(--white);
-  box-shadow:0 28px 60px -24px rgba(15,23,42,.45);
+  box-shadow:0 28px 60px -24px var(--color-rgba-15-23-42-p45);
   color:var(--white);
   text-align:start
 }
@@ -40,7 +40,7 @@
   content:"";
   position:absolute;
   inset:0;
-  background:linear-gradient(rgba(8,15,30,.75),transparent 40%,transparent 55%,rgba(8,15,30,.85));
+  background:linear-gradient(var(--color-rgba-8-15-30-p75),transparent 40%,transparent 55%,var(--color-rgba-8-15-30-p85));
   transition:opacity .9s
 }
 .mc-ctl {
@@ -61,7 +61,7 @@
   height:30px;
   border:0;
   border-radius:99px;
-  background:rgba(15,23,42,.6);
+  background:var(--color-rgba-15-23-42-p6);
   color:var(--white);
   cursor:pointer;
   font-size:18px
@@ -73,19 +73,19 @@
 }
 .mc h3 {
   margin:0;
-  font-size:19px;
+  font-size: var(--font-size-19px);
   line-height:1.6;
   color:inherit
 }
 .mc small {
-  font-size:12px;
+  font-size: var(--font-size-12px);
   opacity:.75
 }
 .mc-syn {
   top:204px;
   inset-inline:19px;
   margin:0;
-  font-size:13px;
+  font-size: var(--font-size-13px);
   line-height:1.7;
   color:var(--text);
   opacity:0;
@@ -113,10 +113,10 @@
   display:grid;
   place-items:center;
   border-radius:99px;
-  background:rgba(255,255,255,.16);
-  border:1px solid rgba(255,255,255,.4);
+  background:var(--color-rgba-255-255-255-p16);
+  border:1px solid var(--color-rgba-255-255-255-p4);
   color:var(--white);
-  font-size:13px;
+  font-size: var(--font-size-13px);
   text-decoration:none
 }
 .mc:is(:hover,:focus-within,.open) {
@@ -183,6 +183,6 @@
   top:232px!important
 }
 .services-grid .mc .mc-syn {
-  font-size:12.5px;
+  font-size: var(--font-size-12p5px);
   line-height:1.7
 }
