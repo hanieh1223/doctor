@@ -56,7 +56,20 @@
     });
 
     document.addEventListener('keydown', function (event) {
-      if (event.key === 'Escape' && nav.classList.contains('open')) closeMenu(true);
+      if (event.key !== 'Escape') return;
+
+      var openDropdown = nav.querySelector('.hd-drop.open');
+      if (openDropdown) {
+        openDropdown.classList.remove('open');
+        var trigger = openDropdown.querySelector(':scope > .hd-drop-trigger');
+        if (trigger) {
+          trigger.setAttribute('aria-expanded', 'false');
+          trigger.focus();
+        }
+        return;
+      }
+
+      if (nav.classList.contains('open')) closeMenu(true);
     });
   }
 
