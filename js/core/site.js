@@ -32,8 +32,16 @@
       }
     });
 
+    document.querySelectorAll('[data-i18n-aria-label]').forEach(function (element) {
+      var key = element.getAttribute('data-i18n-aria-label');
+      if (Object.prototype.hasOwnProperty.call(translation, key)) {
+        element.setAttribute('aria-label', translation[key]);
+      }
+    });
+
     document.querySelectorAll('.lang-btn').forEach(function (button) {
       button.classList.toggle('active', button.dataset.lang === lang);
+      button.setAttribute('aria-pressed', String(button.dataset.lang === lang));
     });
 
     document.dispatchEvent(new CustomEvent('clinic:languagechange', {
