@@ -1182,9 +1182,9 @@ html[dir="ltr"] #home .hx h1 strong { font-size: 4.2vw; }
 }
 /* narrow desktop: menu moves to its own row */
 @media (max-width: 1200px) and (min-width: 1025px) {
-  #siteBar.hd { grid-template-columns: 1fr 1fr; }
-  #siteBar.hd nav { grid-row: 2; grid-column: 1 / -1; justify-self: center; }
-  #siteBar.hd .hd-lang { grid-row: 1; grid-column: 2; }
+  
+  
+  
 }
 @media (max-width: 1024px) {
   
@@ -1241,13 +1241,7 @@ html[dir="ltr"] #home .hx h1 strong { font-size: 4.2vw; }
 
 /* only the menu follows the scroll; the logo and language button stay at the top (desktop) */
 @media (min-width: 1025px) {
-  #siteBar.hd nav {
-    position: fixed;
-    top: calc(1.6vw + clamp(42px, 4.1vw, 88px) / 2);
-    left: 50%;
-    width: max-content;
-    translate: -50% -50%;
-  }
+  
 }
 @media (min-width: 1201px) {
   
@@ -1352,7 +1346,7 @@ html[dir="ltr"] #home .hx h1 strong { font-size: 4.2vw; }
 }
 /* خوانایی لوگو روی پس‌زمینهٔ آبی صفحهٔ سوالات */
 @media (min-width: 1025px) {
-  body:has(.fq-hero) #siteBar.hd .hd-logo { background: var(--white-94); border-radius: 999px; padding-block: 4px; padding-inline: 8px 16px; }
+  
 }
 
 /* عکس جدید «درباره ما»: بدون قاب و بدون برش */
