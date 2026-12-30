@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/png" href="logo-mark.png" />
+  <title>مرکز تخصصی جراحی دست و شانه | Hand & Shoulder Clinic</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+<link href="https://fonts.googleapis.com/css2?family=Gulzar&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="faq.css">
+<link rel="stylesheet" href="theme.css">
+</head>
+<body dir="rtl" lang="fa">
+
+  <!-- HEADER -->
+  <header class="hd" id="siteBar">
+    <a class="hd-logo" href="#home">
+      <img src="image/logo.png" alt="" width="68" height="68" />
+      <span><span data-i18n="logoLine1">کلینیک جراحی</span><span data-i18n="logoLine2">دست و شانه</span></span>
+    </a>
+    <nav aria-label="منوی اصلی">
+      <a href="#home" aria-current="page" data-i18n="menuHome">خانه</a>
+      <a href="about.html" data-i18n="navAbout">درباره ما</a>
+      <div class="hd-drop"><a tabindex="0" aria-haspopup="true" data-i18n="menuBooking">نوبت‌دهی</a><div class="hd-sub"><div><!-- لینک سایت نوبت‌دهی را جای # بگذارید --><a href="#" data-i18n="bookUrgent">نوبت‌دهی فوری</a><a href="#" data-i18n="bookIns">نوبت‌دهی بیمه‌های طرف قرارداد</a></div></div></div>
+      <a href="gallery.html" data-i18n="navGallery">تصاویر</a>
+      <a href="faq.html" data-i18n="menuFaq">سوالات متداول</a>
+      <a href="contact.html" data-i18n="navContact">تماس با ما</a>
+    </nav>
+    <div class="hd-lang" dir="ltr"><button type="button" class="lang-btn active" data-lang="fa">Fa</button><button type="button" class="lang-btn" data-lang="en">En</button><button type="button" class="lang-btn" data-lang="ar">Ar</button></div>
+  </header>
+
+  <!-- HERO -->
+  <div class="sh-wrap" id="home">
+    <section class="hx" aria-labelledby="hx-title">
+      <picture><source media="(max-width: 1024px)" srcset="hero-doctor-mobile.webp" width="700" height="636" /><img class="hx-bg" src="hero-doctor.webp" width="1344" height="756" alt="جراح دست و شانه" fetchpriority="high" /></picture>
+      <div class="hx-body">
+<h1 id="hx-title" data-i18n="heroTitle">جراحی فوق تخصصی دست و شانه</h1>
+<p class="hx-sub" data-i18n="heroSub">تشخیص و درمان پیشرفته بیماری‌ها و آسیب‌های دست، مچ، آرنج و شانه</p>
+<p class="hx-note" data-i18n="heroNote">توسط تیم پزشکان فوق تخصص با بهره‌گیری از جدیدترین روش‌های روز دنیا</p>
+<!-- برای تغییر آمار فقط عدد data-n را عوض کنید. بازدید و جراحی فعلاً عدد نمونه‌اند -->
+<ul class="hx-stats">
+<li><b dir="ltr" data-n="12000" data-p="+"></b><span data-i18n="statVisits">بازدید سایت</span></li>
+<li><b dir="ltr" data-n="3500" data-p="+"></b><span data-i18n="statSurgery">جراحی موفق</span></li>
+<li><b dir="ltr" data-n="15" data-p="+"></b><span data-i18n="statYears">سال تجربه</span></li>
+<li><b dir="ltr" data-n="4"></b><span data-i18n="statDocs">جراح متخصص</span></li>
+</ul>
+</div>
+</section>
+  </div>
+
+  <!-- ABOUT -->
+  <section class="section about" id="about">
+    <div class="about-grid">
+      <div class="about-image">
+        <img src="./image/about.png" alt="درباره مرکز" />
+      </div>
+      <div class="about-content">
+        <span class="section-label" data-i18n="aboutLabel">درباره ما</span>
+        <h2 data-i18n="aboutTitle">تخصص در جراحی دست، شانه و اندام فوقانی</h2>
+        <p data-i18n="aboutP1">مرکز تخصصی جراحی دست و شانه با بهره‌گیری از تیمی مجرب از جراحان ارتوپد فوق‌تخصص، پیشرفته‌ترین روش‌های تشخیصی و درمانی را در اختیار بیماران قرار می‌دهد. تمرکز ما بر مشکلات دست، مچ، آرنج و شانه است.</p>
+        <p data-i18n="aboutP2">ما معتقدیم هر بیمار داستان منحصربه‌فردی دارد و درمان باید متناسب با شرایط فردی او طراحی شود. از آسیب‌های ورزشی تا بیماری‌های مزمن، در کنار شما هستیم.</p>
+        <a class="about-more" href="#services" data-i18n="navServices">خدمات ما</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES (moved out of hero) -->
+<section class="section doctors" id="doctors">
+    <div class="section-header">
+      <span class="section-label" data-i18n="doctorsLabel">تیم پزشکی</span>
+      <h2 data-i18n="doctorsTitle">جراحان متخصص ما</h2>
+      <p data-i18n="doctorsDesc">تیمی از بهترین فوق‌تخصص‌های جراحی دست و شانه</p>
+    </div>
+    <div class="hang-row">
+      <div class="hang" tabindex="0" onclick="this.classList.toggle('flip')" onkeydown="if(event.key==='Enter')this.classList.toggle('flip')">
+        <div class="hang-inner">
+          <div class="face front"><div class="photo"><img src="doctor1.webp" alt="" loading="lazy"></div>
+            <h3 data-i18n="doc1Name">دکتر محمد قریشیان</h3><div class="specialty" data-i18n="doc1Spec">فوق‌تخصص جراحی دست و اعصاب محیطی</div></div>
+          <div class="face back"><img class="avatar" src="doctor1.webp" alt="" loading="lazy">
+            <h3 data-i18n="doc1Name">دکتر محمد قریشیان</h3><div class="specialty" data-i18n="doc1Spec">فوق‌تخصص جراحی دست و اعصاب محیطی</div>
+            <p data-i18n="doc1Desc">بیش از ۱۵ سال تجربه در جراحی‌های پیچیده دست و میکروسکوپی</p><a href="doctor1.html" data-i18n="aboutDoctor" onclick="event.stopPropagation()">درباره دکتر</a></div>
+        </div>
+      </div>
+      <div class="hang" tabindex="0" onclick="this.classList.toggle('flip')" onkeydown="if(event.key==='Enter')this.classList.toggle('flip')">
+        <div class="hang-inner">
+          <div class="face front"><div class="photo"><img src="doctor2.webp" alt="" loading="lazy"></div>
+            <h3 data-i18n="doc2Name">دکتر عباس عبدلی</h3><div class="specialty" data-i18n="doc2Spec">فوق‌تخصص جراحی شانه و آرنج</div></div>
+          <div class="face back"><img class="avatar" src="doctor2.webp" alt="" loading="lazy">
+            <h3 data-i18n="doc2Name">دکتر عباس عبدلی</h3><div class="specialty" data-i18n="doc2Spec">فوق‌تخصص جراحی شانه و آرنج</div>
+            <p data-i18n="doc2Desc">متخصص آرتروسکوپی و تعویض مفصل شانه با نتایج درخشان</p><a href="doctor2.html" data-i18n="aboutDoctor" onclick="event.stopPropagation()">درباره دکتر</a></div>
+        </div>
+      </div>
+      <div class="hang" tabindex="0" onclick="this.classList.toggle('flip')" onkeydown="if(event.key==='Enter')this.classList.toggle('flip')">
+        <div class="hang-inner">
+          <div class="face front"><div class="photo"><img src="doctor3.webp" alt="" loading="lazy"></div>
+            <h3 data-i18n="doc3Name">دکتر کوثر کوثری پور</h3><div class="specialty" data-i18n="doc3Spec">فوق‌تخصص جراحی اندام فوقانی</div></div>
+          <div class="face back"><img class="avatar" src="doctor3.webp" alt="" loading="lazy">
+            <h3 data-i18n="doc3Name">دکتر کوثر کوثری پور</h3><div class="specialty" data-i18n="doc3Spec">فوق‌تخصص جراحی اندام فوقانی</div>
+            <p data-i18n="doc3Desc">تخصص در آسیب‌های ورزشی و ترمیم تاندون‌ها و رباط‌ها</p><a href="doctor3.html" data-i18n="aboutDoctor" onclick="event.stopPropagation()">درباره دکتر</a></div>
+        </div>
+      </div>
+      <div class="hang" tabindex="0" onclick="this.classList.toggle('flip')" onkeydown="if(event.key==='Enter')this.classList.toggle('flip')">
+        <div class="hang-inner">
+          <div class="face front"><div class="photo"><img src="doctor4.webp" alt="" loading="lazy"></div>
+            <h3 data-i18n="doc4Name">دکتر سید حسین سعید</h3><div class="specialty" data-i18n="doc4Spec">تخصص (تکمیل شود)</div></div>
+          <div class="face back"><img class="avatar" src="doctor4.webp" alt="" loading="lazy">
+            <h3 data-i18n="doc4Name">دکتر سید حسین سعید</h3><div class="specialty" data-i18n="doc4Spec">تخصص (تکمیل شود)</div>
+            <p data-i18n="doc4Desc">معرفی کوتاه (تکمیل شود)</p><a href="doctor4.html" data-i18n="aboutDoctor" onclick="event.stopPropagation()">درباره دکتر</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- TREATMENT PATH -->
+  <section class="section tp" id="path">
+    <div class="section-header">
+      <span class="section-label" data-i18n="tpLabel">مسیر درمان</span>
+      <h2 data-i18n="tpTitle">درمان شما در چهار مرحله</h2>
+    </div>
+    <ol class="tp-list">
+      <li>
+        <span class="tp-num" aria-hidden="true"></span>
+        <h3 data-i18n="tp1Title">دریافت نوبت</h3>
+        <p data-i18n="tp1Desc">نوبت فوری یا نوبت بیمه‌های طرف قرارداد را دریافت کنید.</p>
+      </li>
+      <li>
+        <span class="tp-num" aria-hidden="true"></span>
+        <h3 data-i18n="tp2Title">معاینه و تشخیص</h3>
+        <p data-i18n="tp2Desc">پزشک علائم شما را بررسی می‌کند و در صورت نیاز تصویربرداری یا آزمایش درخواست می‌دهد.</p>
+      </li>
+      <li>
+        <span class="tp-num" aria-hidden="true"></span>
+        <h3 data-i18n="tp3Title">درمان</h3>
+        <p data-i18n="tp3Desc">روش مناسب، دارویی، غیرجراحی یا جراحی، با مشورت شما انتخاب می‌شود.</p>
+      </li>
+      <li>
+        <span class="tp-num" aria-hidden="true"></span>
+        <h3 data-i18n="tp4Title">توانبخشی و پیگیری</h3>
+        <p data-i18n="tp4Desc">با فیزیوتراپی و ویزیت‌های پیگیری، حرکت و قدرت به‌تدریج برمی‌گردد.</p>
+      </li>
+    </ol>
+  </section>
+  <!-- SERVICES -->
+  <section class="section" id="services">
+    <div class="section-header">
+      <span class="section-label" data-i18n="servicesLabel">خدمات ما</span>
+      <h2 data-i18n="servicesTitle">خدمات تخصصی مرکز</h2>
+      <p data-i18n="servicesDesc">طیف کامل خدمات تشخیصی، درمانی و جراحی برای دست، مچ، آرنج و شانه</p>
+    </div>
+    <div class="services-grid">
+      <article id="srv-hand" class="mc" tabindex="0">
+        <div class="mc-frame"><img class="on" src="image/protect1.png" alt="" style="--x:50%" loading="lazy"></div>
+        <div class="mc-head"><h3 data-i18n="srv1Title">جراحی دست و مچ</h3></div>
+        <p class="mc-syn" data-i18n="srv1Desc">درمان سندرم تونل کارپال، آسیب تاندون، شکستگی‌ها و ناهنجاری‌های مادرزادی با تکنیک‌های میکروسکوپی. همچنین مشکلاتی مانند انگشت ماشه‌ای، کیست مچ و آسیب اعصاب بررسی می‌شود. هدف، کاهش درد و بازگرداندن حس، قدرت و حرکت دقیق انگشتان است.</p>
+      </article>
+      <article id="srv-shoulder" class="mc" tabindex="0">
+        <div class="mc-frame"><img class="on" src="image/protect2.png" alt="" style="--x:50%" loading="lazy"></div>
+        <div class="mc-head"><h3 data-i18n="srv2Title">جراحی شانه و آرنج</h3></div>
+        <p class="mc-syn" data-i18n="srv2Desc">آرتروسکوپی شانه، ترمیم پارگی روتاتور کاف، دررفتگی مکرر و تعویض مفصل شانه. مشکلاتی مانند خشکی شانه، آرنج تنیس‌بازان و شکستگی‌ها نیز ارزیابی می‌شود. برنامه توانبخشی به بازیابی دامنه حرکت و قدرت کمک می‌کند.</p>
+      </article>
+      <article id="srv-sport" class="mc" tabindex="0">
+        <div class="mc-frame"><img class="on" src="image/protect3.png" alt="" style="--x:50%" loading="lazy"></div>
+        <div class="mc-head"><h3 data-i18n="srv3Title">آسیب‌های ورزشی</h3></div>
+        <p class="mc-syn" data-i18n="srv3Desc">تشخیص و درمان تخصصی آسیب‌های ورزشی اندام فوقانی با بازگشت سریع به فعالیت. کشیدگی و پارگی رباط، آسیب تاندون و دررفتگی از موارد شایع هستند. بازگشت به تمرین مرحله‌به‌مرحله برنامه‌ریزی می‌شود تا خطر آسیب دوباره کمتر شود.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- DOCTORS -->
+  
+
+  <!-- CTA -->
+
+  <!-- FOOTER -->
+  <footer class="ft">
+<div class="ft-grid">
+<a class="ft-logo" href="index.html#home"><img src="image/logo.png" alt="کلینیک دست و شانه صدرا"></a>
+<nav class="ft-nav" aria-label="دسترسی سریع">
+<div><h4 data-i18n="footerLinks">دسترسی سریع</h4><ul>
+<li><a href="index.html#home" data-i18n="navHome">صفحه اصلی</a></li>
+<li><a href="about.html" data-i18n="navAbout">درباره ما</a></li>
+<li><a href="gallery.html" data-i18n="navGallery">تصاویر</a></li>
+<li><a href="faq.html" data-i18n="menuFaq">سوالات متداول</a></li>
+<li><a href="contact.html" data-i18n="navContact">تماس با ما</a></li>
+</ul></div>
+<div><h4 data-i18n="ftServices">خدمات و نوبت‌دهی</h4><ul>
+<li><a href="index.html#services" data-i18n="navServices">خدمات ما</a></li>
+<li><a href="index.html#srv-hand" data-i18n="srv1Title">جراحی دست و مچ</a></li>
+<li><a href="index.html#srv-shoulder" data-i18n="srv2Title">جراحی شانه و آرنج</a></li>
+<li><a href="index.html#srv-sport" data-i18n="srv3Title">آسیب‌های ورزشی</a></li>
+<!-- لینک سایت نوبت‌دهی را جای # بگذارید -->
+<li><a href="#" data-i18n="bookUrgent">نوبت‌دهی فوری</a></li>
+<li><a href="#" data-i18n="bookIns">نوبت‌دهی بیمه‌های طرف قرارداد</a></li>
+</ul></div>
+<div><h4 data-i18n="navDoctors">تیم پزشکی</h4><ul>
+<li><a href="index.html#doctors" data-i18n="doctorsTitle">جراحان متخصص ما</a></li>
+<li><a href="doctor1.html" data-i18n="doc1Name">دکتر محمد قریشیان</a></li>
+<li><a href="doctor2.html" data-i18n="doc2Name">دکتر عباس عبدلی</a></li>
+<li><a href="doctor3.html" data-i18n="doc3Name">دکتر کوثر کوثری پور</a></li>
+<li><a href="doctor4.html" data-i18n="doc4Name">دکتر سید حسین سعید</a></li>
+</ul></div>
+</nav>
+<a class="ft-loc" href="https://maps.google.com/maps?q=%DA%A9%D9%84%DB%8C%D9%86%DB%8C%DA%A9%20%D8%AF%D8%B3%D8%AA%20%D9%88%20%D8%B4%D8%A7%D9%86%D9%87%20%D8%B5%D8%AF%D8%B1%D8%A7%D8%8C%20%D8%A8%D9%84%D9%88%D8%A7%D8%B1%20%D8%B7%D8%A7%D9%84%D9%82%D8%A7%D9%86%DB%8C%D8%8C%20%DB%8C%D8%B2%D8%AF" target="_blank" rel="noopener">
+<span class="ft-addr"><span data-i18n="footerAddr">یزد، خیابان طالقانی</span><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a8 8 0 0 0-8 8c0 6 8 12 8 12s8-6 8-12a8 8 0 0 0-8-8zm0 11a3 3 0 1 1 0-6 3 3 0 0 1 0 6z"/></svg></span>
+<img src="image/footer.png" alt="نقشه موقعیت کلینیک" loading="lazy">
+</a>
+</div>
+<div class="ft-copy" data-i18n="copyright">© ۱۴۰۴ مرکز جراحی دست و شانه. تمامی حقوق محفوظ است.</div>
+</footer>
+  <script src="script.js"></script>
+</body>
+</html>
