@@ -383,6 +383,9 @@
   z-index:60
 }
 .hd-drop:hover .hd-sub,.hd-drop:focus-within .hd-sub {
+  display:block;
+}
+.hd-drop.open .hd-sub {
   display:block
 }
 .hd-sub>div {
