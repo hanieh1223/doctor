@@ -149,30 +149,30 @@ for (const page of pages) {
     errors.push(`${page}: expected exactly one main landmark`);
   }
 
-  if ((html.match(/<h1\\b/gi) || []).length !== 1) {
+  if ((html.match(/<h1\b/gi) || []).length !== 1) {
     errors.push(`${page}: expected exactly one primary h1 heading`);
   }
 
-  for (const imageMatch of html.matchAll(/<img\\b[^>]*>/gi)) {
+  for (const imageMatch of html.matchAll(/<img\b[^>]*>/gi)) {
     const imageTag = imageMatch[0];
-    if (!/\\balt\\s*=/.test(imageTag)) {
+    if (!/\balt\s*=/.test(imageTag)) {
       errors.push(`${page}: image is missing an alt attribute: ${imageTag.slice(0, 100)}`);
     }
-    const source = imageTag.match(/\\bsrc=["']([^"']+)["']/i);
+    const source = imageTag.match(/\bsrc=["']([^"']+)["']/i);
     if (source && !isExternal(source[1]) &&
-        (!/\\bwidth=["']?\\d+/.test(imageTag) || !/\\bheight=["']?\\d+/.test(imageTag))) {
+        (!/\bwidth=["']?\d+/.test(imageTag) || !/\bheight=["']?\d+/.test(imageTag))) {
       errors.push(`${page}: local image is missing intrinsic width/height: ${source[1]}`);
     }
   }
 
-  for (const linkMatch of html.matchAll(/<a\\b[^>]*target=["']_blank["'][^>]*>/gi)) {
-    if (!/\\brel=["'][^"']*\\bnoopener\\b[^"']*["']/i.test(linkMatch[0])) {
+  for (const linkMatch of html.matchAll(/<a\b[^>]*target=["']_blank["'][^>]*>/gi)) {
+    if (!/\brel=["'][^"']*\bnoopener\b[^"']*["']/i.test(linkMatch[0])) {
       errors.push(`${page}: target=_blank link must include rel=noopener`);
     }
   }
 
-  for (const buttonMatch of html.matchAll(/<button\\b[^>]*>/gi)) {
-    if (!/\\btype=["'](?:button|submit|reset)["']/i.test(buttonMatch[0])) {
+  for (const buttonMatch of html.matchAll(/<button\b[^>]*>/gi)) {
+    if (!/\btype=["'](?:button|submit|reset)["']/i.test(buttonMatch[0])) {
       errors.push(`${page}: button must declare an explicit type`);
     }
   }
