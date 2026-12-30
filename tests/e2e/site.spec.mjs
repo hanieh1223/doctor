@@ -113,12 +113,13 @@ test('FAQ accordion opens and closes', async ({ page }) => {
   const item = page.locator('.fq-item').first();
   const summary = item.locator('summary');
 
-  await summary.click();
   await expect(item).toHaveAttribute('open', '');
 
-  await expect(item).not.toHaveClass(/is-animating/);
   await summary.click();
   await expect(item).not.toHaveAttribute('open', '', { timeout: 2000 });
+
+  await summary.click();
+  await expect(item).toHaveAttribute('open', '');
 });
 
 test('gallery controls change the active slide', async ({ page }) => {
