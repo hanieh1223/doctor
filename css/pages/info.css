@@ -100,7 +100,6 @@ body{background:var(--white)}
 .tl-head{padding-block:24px 16px}
 .tl-head h1{font-size:clamp(1.6rem,3vw,2.2rem)}
 .tl-head p{font-size: var(--text-body-lg);line-height:2}
-.tl-card{border:0}
 .tl-text h3{font-size: var(--text-heading-lg);margin-bottom:4px}
 .tl-text p{font-size: var(--text-body-lg);line-height:2}
 .tl-date{font-size:.9rem}
