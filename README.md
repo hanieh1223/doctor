@@ -62,7 +62,7 @@ npm run check
 npm run test:e2e
 ```
 
-The dependency-free validator checks the nine pages, metadata, landmarks, duplicate IDs, local asset references, image formats and dimensions, shared header/footer consistency, translation key parity, script/style ownership, CSS custom properties and JavaScript syntax. Playwright then runs real Chromium checks for page loading, JavaScript errors, mobile navigation scrolling, keyboard dismissal, language accessibility labels, FAQ accordion behavior and gallery controls.
+The dependency-free validator checks the nine pages, metadata, landmarks, duplicate IDs, local asset references, image formats and dimensions, shared header/footer consistency, translation key parity, script/style ownership, CSS custom properties and JavaScript syntax. Playwright then runs real Chromium, Firefox and WebKit checks for page loading, JavaScript errors, mobile navigation scrolling, keyboard dismissal, language accessibility labels, FAQ accordion behavior and gallery controls.
 
 GitHub Actions runs the static checks and Chromium browser suite on pushes to `main` and on pull requests.
 
