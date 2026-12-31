@@ -40,20 +40,41 @@
       var summary = item.querySelector('summary');
       var answer = item.querySelector('.fq-answer');
       var animation = null;
+      var targetOpen = item.open;
+
+      function finishImmediately() {
+        if (animation) {
+          animation.cancel();
+          animation = null;
+        }
+
+        if (answer && typeof answer.getAnimations === 'function') {
+          answer.getAnimations().forEach(function (activeAnimation) {
+            activeAnimation.cancel();
+          });
+        }
+
+        item.classList.remove('is-animating', 'is-closing');
+        item.open = targetOpen;
+      }
 
       function isOpen() {
         return item.open && !item.classList.contains('is-closing');
       }
 
       function toggle(opening) {
+        targetOpen = opening;
         if (!summary || !answer || reduceMotion || typeof item.animate !== 'function') {
-          item.open = opening;
+          finishImmediately();
           return;
         }
 
         // Measure before cancelling so rapid repeated clicks do not jump.
         var fromHeight = item.offsetHeight;
-        if (animation) animation.cancel();
+        if (animation) {
+          animation.cancel();
+          animation = null;
+        }
         answer.getAnimations().forEach(function (activeAnimation) {
           activeAnimation.cancel();
         });
@@ -78,7 +99,7 @@
         );
 
         animation.onfinish = function () {
-          if (!opening) item.open = false;
+          item.open = targetOpen;
 
           answer.getAnimations().forEach(function (activeAnimation) {
             activeAnimation.cancel();
@@ -86,6 +107,7 @@
 
           item.classList.remove('is-animating', 'is-closing');
           animation = null;
+          targetOpen = item.open;
         };
       }
 
@@ -108,7 +130,8 @@
 
       return {
         isOpen: isOpen,
-        toggle: toggle
+        toggle: toggle,
+        finishImmediately: finishImmediately
       };
     }
   );
@@ -116,6 +139,11 @@
   if (motionQuery) {
     var handleMotionChange = function (event) {
       reduceMotion = event.matches;
+      if (reduceMotion) {
+        accordionItems.forEach(function (item) {
+          item.finishImmediately();
+        });
+      }
     };
 
     if (typeof motionQuery.addEventListener === 'function') {

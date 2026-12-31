@@ -246,6 +246,23 @@ test('FAQ accordion opens and closes', async ({ page }) => {
   await expect(item).toHaveAttribute('open', '');
 });
 
+test('FAQ stops an active animation when reduced motion is enabled', async ({ page }) => {
+  await page.goto('/faq.html', { waitUntil: 'domcontentloaded' });
+
+  const item = page.locator('.fq-item').nth(1);
+  const summary = item.locator('summary');
+
+  await summary.click();
+  await expect(item).toHaveAttribute('open', '');
+  await expect(item).toHaveClass(/is-animating/);
+
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await expect(item).not.toHaveClass(/is-animating/);
+
+  await summary.click();
+  await expect(item).not.toHaveAttribute('open', '');
+});
+
 test('gallery controls change the active slide', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/gallery.html', { waitUntil: 'domcontentloaded' });
